@@ -10,13 +10,13 @@ parameters:
     -
       message: '#^Unused Syntatis\\FeatureFlipper\\.*::hook$#'
     -
-      message: '#^(Unused|Property) Syntatis\\FeatureFlipper\\Features\\AdminBar\\RegisteredMenu.*$#'
-      path: app/Features/AdminBar/RegisteredMenu.php
-    -
       message: '#^Unused Syntatis\\FeatureFlipper\\Helpers\\Option\:\:.*$#'
       path: app/Helpers/Option.php
     -
       identifier: shipmonk.checkedExceptionInYieldingMethod
+    -
+      message: '#^Unused Syntatis\\FeatureFlipper\\Providers\\InlineDataServiceProvider\:\:register$#'
+      path: app/Providers/InlineDataServiceProvider.php
 
   ## syntatis/phpstan-psr-11
   syntatis:
