@@ -62,6 +62,11 @@ final class SettingPage implements Hookable
 
 	public function addMenu(): void
 	{
+		// WordPress requires a non-falsy menu slug; "0" is not a valid slug.
+		if ($this->appName === '0') {
+			return;
+		}
+
 		add_submenu_page(
 			'options-general.php', // Parent slug.
 			__('Features Settings', 'syntatis-feature-flipper'),

@@ -61,7 +61,7 @@ final class PostEmbed implements Hookable
 	 */
 	public function disableResponseData(array $data)
 	{
-		if (defined('REST_REQUEST') && REST_REQUEST) {
+		if (defined('REST_REQUEST') && (bool) REST_REQUEST) {
 			return false;
 		}
 
