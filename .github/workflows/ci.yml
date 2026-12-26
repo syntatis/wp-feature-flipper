@@ -74,7 +74,7 @@ jobs:
 
     strategy:
       fail-fast: true
-      max-parallel: 2
+      max-parallel: 4
       matrix:
         php-version:
           - "7.4"
@@ -85,7 +85,7 @@ jobs:
           - "8.4"
           - "8.5"
           - "8.6"
-        wp-core-version:
+        wp-version:
           - "latest"
           - "wordpress-6.6.12"
 
@@ -118,7 +118,7 @@ jobs:
         run: |
           jq -n \
              --arg phpVersion "${{ matrix.php-version }}" \
-             --arg wpCoreVersion "https://wordpress.org/${{ matrix.wp-core-version }}.zip" \
+             --arg wpCoreVersion "https://wordpress.org/${{ matrix.wp-version }}.zip" \
             '{"phpVersion":$phpVersion, "core":$wpCoreVersion}' \
             > .wp-env.override.json
           npx wp-env start
