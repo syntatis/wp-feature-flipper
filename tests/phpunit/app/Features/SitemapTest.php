@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Syntatis\Tests\Features;
 
 use SFFV\Codex\Foundation\Hooks\Hook;
+use Syntatis\FeatureFlipper\Contracts\InlineDataProvider;
 use Syntatis\FeatureFlipper\Features\Sitemap;
 use Syntatis\FeatureFlipper\Helpers\Option;
 use Syntatis\FeatureFlipper\InlineData;
@@ -37,10 +38,10 @@ final class SitemapTest extends WPTestCase
 		parent::tear_down();
 	}
 
-	/** @testdox should have the inline data callback attached to hooks */
+	/** @testdox should implement the inline data provider */
 	public function testHook(): void
 	{
-		$this->assertSame(10, $this->hook->hasFilter('syntatis/feature_flipper/inline_data', [$this->instance, 'filterInlineData']));
+		$this->assertInstanceOf(InlineDataProvider::class, $this->instance);
 	}
 
 	/** @testdox should enable the built-in sitemap by default */
@@ -69,17 +70,17 @@ final class SitemapTest extends WPTestCase
 	}
 
 	/** @testdox should add the Sitemap state to the inline data of the "site" tab */
-	public function testFilterInlineData(): void
+	public function testInlineData(): void
 	{
 		$_GET['tab'] = 'security';
 
-		$data = $this->instance->filterInlineData(new InlineData());
+		$data = $this->instance->inlineData(new InlineData());
 
 		$this->assertFalse(isset($data['features']['sitemap']));
 
 		$_GET['tab'] = 'site';
 
-		$data = $this->instance->filterInlineData(new InlineData());
+		$data = $this->instance->inlineData(new InlineData());
 
 		$this->assertSame(
 			['isManagedByOthers' => false],
@@ -88,13 +89,13 @@ final class SitemapTest extends WPTestCase
 	}
 
 	/** @testdox should flag the sitemap as managed by a third-party plugin */
-	public function testFilterInlineDataManagedByThirdParty(): void
+	public function testInlineDataManagedByThirdParty(): void
 	{
 		add_filter('wp_sitemaps_enabled', '__return_false', 10);
 
 		$_GET['tab'] = 'site';
 
-		$data = $this->instance->filterInlineData(new InlineData());
+		$data = $this->instance->inlineData(new InlineData());
 
 		$this->assertSame(
 			['isManagedByOthers' => true],
@@ -103,13 +104,13 @@ final class SitemapTest extends WPTestCase
 	}
 
 	/** @testdox should not flag the sitemap when only Feature Flipper disabled it */
-	public function testFilterInlineDataNotManagedByOption(): void
+	public function testInlineDataNotManagedByOption(): void
 	{
 		Option::update('sitemap', false);
 
 		$_GET['tab'] = 'site';
 
-		$data = $this->instance->filterInlineData(new InlineData());
+		$data = $this->instance->inlineData(new InlineData());
 
 		$this->assertSame(
 			['isManagedByOthers' => false],

@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Syntatis\FeatureFlipper\Providers;
 
 use SFFV\Codex\Abstracts\ServiceProvider;
-use SFFV\Pimple\Container;
 use Syntatis\FeatureFlipper\InlineData;
 use Syntatis\FeatureFlipper\InlineDataCollection;
 
@@ -16,12 +15,9 @@ final class InlineDataServiceProvider extends ServiceProvider
 {
 	public function register(): void
 	{
-		$this->container[InlineDataCollection::class] = static fn (): InlineDataCollection => new InlineDataCollection();
-		$this->container[InlineData::class] = static function (Container $container): InlineData {
-			/** @var InlineDataCollection $collection */
-			$collection = $container[InlineDataCollection::class];
+		$collection = new InlineDataCollection();
 
-			return new InlineData($collection->all());
-		};
+		$this->container[InlineDataCollection::class] = static fn (): InlineDataCollection => $collection;
+		$this->container[InlineData::class] = static fn (): InlineData => new InlineData($collection->all());
 	}
 }

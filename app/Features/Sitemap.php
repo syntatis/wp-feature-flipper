@@ -7,6 +7,7 @@ namespace Syntatis\FeatureFlipper\Features;
 use ArrayAccess;
 use SFFV\Codex\Contracts\Hookable;
 use SFFV\Codex\Foundation\Hooks\Hook;
+use Syntatis\FeatureFlipper\Contracts\InlineDataProvider;
 use Syntatis\FeatureFlipper\Helpers\Option;
 
 use function array_merge;
@@ -17,7 +18,7 @@ use const PHP_INT_MAX;
 /**
  * Controls the built-in XML sitemap in WordPress.
  */
-final class Sitemap implements Hookable
+final class Sitemap implements Hookable, InlineDataProvider
 {
 	public function hook(Hook $hook): void
 	{
@@ -34,8 +35,6 @@ final class Sitemap implements Hookable
 			static fn (bool $enabled): bool => $enabled && Option::isOn('sitemap'),
 			PHP_INT_MAX,
 		);
-
-		$hook->addFilter('syntatis/feature_flipper/inline_data', [$this, 'filterInlineData']);
 	}
 
 	/**
@@ -50,7 +49,7 @@ final class Sitemap implements Hookable
 	 *
 	 * @phpstan-return ArrayAccess<string,mixed>
 	 */
-	public function filterInlineData(ArrayAccess $data): ArrayAccess
+	public function inlineData(ArrayAccess $data): ArrayAccess
 	{
 		$tab = $_GET['tab'] ?? null;
 

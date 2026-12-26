@@ -18,12 +18,8 @@ parameters:
     -
       identifier: shipmonk.checkedExceptionInYieldingMethod
     -
-      identifier: shipmonk.checkedExceptionInCallable
-    -
-      identifier: shipmonk.deadMethod
+      message: '#^Unused Syntatis\\FeatureFlipper\\Providers\\InlineDataServiceProvider\:\:register$#'
       path: app/Providers/InlineDataServiceProvider.php
-    -
-      identifier: WPCompat.parameterNotAvailable.wpenqueuescript.args
 
   ## syntatis/phpstan-psr-11
   syntatis:

@@ -8,6 +8,7 @@ use SFFV\Pimple\Container;
 use SFFV\Pimple\Psr11\Container as Psr11Container;
 use Syntatis\FeatureFlipper\Features\AdminBar\AdminBar;
 use Syntatis\FeatureFlipper\Features\Autosave;
+use Syntatis\FeatureFlipper\Features\Sitemap;
 use Syntatis\FeatureFlipper\Features\TrashRetention;
 use Syntatis\FeatureFlipper\InlineDataCollection;
 use Syntatis\FeatureFlipper\Modules\Modules;
@@ -37,5 +38,6 @@ class ModulesTest extends WPTestCase
 		$this->assertContains(Autosave::class, $classes);
 		$this->assertContains(TrashRetention::class, $classes);
 		$this->assertContains(AdminBar::class, $classes);
+		$this->assertContains(Sitemap::class, $classes);
 	}
 }
