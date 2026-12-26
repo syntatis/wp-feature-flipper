@@ -40,6 +40,7 @@ final class SettingPage implements Hookable
 	/** @phpstan-var non-empty-string */
 	private string $appName;
 
+	/** @phpstan-var non-empty-string */
 	private string $scriptHandle;
 
 	private string $inlineData = '';
@@ -67,6 +68,11 @@ final class SettingPage implements Hookable
 
 	public function addMenu(): void
 	{
+		// WordPress requires a non-falsy menu slug; "0" is not a valid slug.
+		if ($this->appName === '0') {
+			return;
+		}
+
 		add_submenu_page(
 			'options-general.php', // Parent slug.
 			__('Features Settings', 'syntatis-feature-flipper'),
