@@ -47,7 +47,6 @@ final class SettingPage implements Hookable
 
 	public function __construct(ContainerInterface $container)
 	{
-		/** @var Settings $settings */
 		$settings = $container->get(Settings::class);
 		Option::primeCache($settings);
 
