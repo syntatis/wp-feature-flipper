@@ -85,7 +85,7 @@ jobs:
           - "8.4"
         wp-core-version:
           - "latest"
-          - "wordpress-6.4.6"
+          - "wordpress-6.6.12"
 
     steps:
       - name: Checkout code

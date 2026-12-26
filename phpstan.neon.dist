@@ -24,7 +24,7 @@ parameters:
 
   ## johnbillion/wp-compat
   WPCompat:
-    requiresAtLeast: '6.4'
+    requiresAtLeast: '6.6'
 
   ## shipmonk/phpstan-rules
   shipmonkRules:
