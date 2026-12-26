@@ -24,7 +24,7 @@
 	},
 	"dependencies": {
 		"@syntatis/kubrick": "^0.3.0",
-		"@wordpress/api-fetch": "^7.53.0",
+		"@wordpress/api-fetch": "^8.4.1",
 		"@wordpress/dom-ready": "^4.53.0",
 		"@wordpress/element": "^8.8.0",
 		"@wordpress/i18n": "^6.20.0",
