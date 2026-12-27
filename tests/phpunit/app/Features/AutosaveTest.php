@@ -11,10 +11,8 @@ use Syntatis\FeatureFlipper\Features\Autosave;
 use Syntatis\FeatureFlipper\Helpers\Option;
 use Syntatis\FeatureFlipper\InlineData;
 use Syntatis\Tests\WPTestCase;
-use WP_Scripts;
 
 use function implode;
-use function is_object;
 
 use const PHP_INT_MAX;
 use const PHP_VERSION_ID;
@@ -25,10 +23,6 @@ use const PHP_VERSION_ID;
  */
 class AutosaveTest extends WPTestCase
 {
-	/**
-	 * Stores the original `WP_Scripts` instance.
-	 */
-	private ?WP_Scripts $wpScripts;
 	private Hook $hook;
 	private Autosave $instance;
 
@@ -36,9 +30,6 @@ class AutosaveTest extends WPTestCase
 	public function set_up(): void
 	{
 		parent::set_up();
-
-		$wpScripts = $GLOBALS['wp_scripts'] ?? null;
-		$this->wpScripts = is_object($wpScripts) ? clone $wpScripts : null;
 
 		$this->hook = new Hook();
 		$this->instance = new Autosave();
@@ -60,9 +51,6 @@ class AutosaveTest extends WPTestCase
 		unset($_GET['tab']);
 
 		parent::tear_down();
-
-		// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
-		$GLOBALS['wp_scripts'] = $this->wpScripts;
 	}
 
 	/** @testdox should have the callbacks attached to hooks */
@@ -70,9 +58,20 @@ class AutosaveTest extends WPTestCase
 	{
 		$this->assertSame(PHP_INT_MAX, $this->hook->hasAction('init', [$this->instance, 'deregisterScripts']));
 		$this->assertSame(PHP_INT_MAX, $this->hook->hasFilter('block_editor_settings_all', [$this->instance, 'filterBlockEditorSettings']));
-		$this->assertSame(PHP_INT_MAX, $this->hook->hasAction('enqueue_block_editor_assets', [$this->instance, 'clearLocalAutosaveStorage']));
 		$this->assertSame(10, $this->hook->hasFilter(Option::hook('sanitize:autosave_interval'), [$this->instance, 'sanitize']));
 		$this->assertInstanceOf(InlineDataProvider::class, $this->instance);
+	}
+
+	/** @testdox should not clear browser autosave backups when the feature is off */
+	public function testNoLocalAutosaveStorageClearing(): void
+	{
+		Option::update('autosave', false);
+
+		do_action('enqueue_block_editor_assets');
+
+		$data = implode('', (array) wp_scripts()->get_data('wp-edit-post', 'after'));
+
+		$this->assertStringNotContainsString('wp-autosave-', $data);
 	}
 
 	/** @testdox should default to the WordPress interval of 60 seconds */
@@ -130,22 +129,6 @@ class AutosaveTest extends WPTestCase
 			],
 			$this->instance->filterBlockEditorSettings(['someSetting' => 'value']),
 		);
-	}
-
-	/** @testdox should clear the local autosave backups when the feature is off */
-	public function testClearLocalAutosaveStorage(): void
-	{
-		$this->instance->clearLocalAutosaveStorage();
-
-		$onData = implode('', (array) wp_scripts()->get_data('wp-edit-post', 'after'));
-		$this->assertStringNotContainsString('wp-autosave-', $onData);
-
-		Option::update('autosave', false);
-
-		$this->instance->clearLocalAutosaveStorage();
-
-		$offData = implode('', (array) wp_scripts()->get_data('wp-edit-post', 'after'));
-		$this->assertStringContainsString('wp-autosave-', $offData);
 	}
 
 	/** @testdox should add the Autosave values to the inline data */

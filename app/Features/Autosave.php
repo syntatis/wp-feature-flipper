@@ -45,7 +45,6 @@ final class Autosave implements Hookable, InlineDataProvider
 	{
 		$hook->addAction('init', [$this, 'deregisterScripts'], PHP_INT_MAX);
 		$hook->addFilter('block_editor_settings_all', [$this, 'filterBlockEditorSettings'], PHP_INT_MAX);
-		$hook->addAction('enqueue_block_editor_assets', [$this, 'clearLocalAutosaveStorage'], PHP_INT_MAX);
 		$hook->addFilter(Option::hook('sanitize:autosave_interval'), [$this, 'sanitize'], 10, 1);
 
 		/**
@@ -82,6 +81,10 @@ final class Autosave implements Hookable, InlineDataProvider
 	 * are disabled. The browser backup is what triggers the "backup of this
 	 * post in your browser" notice, so it must be turned off as well.
 	 *
+	 * Existing backups are left untouched. The editor stores them by post,
+	 * so clearing them on editor load would also discard recoverable work
+	 * for posts the user is not editing.
+	 *
 	 * @param array<string,mixed> $settings The block editor settings.
 	 *
 	 * @return array<string,mixed>
@@ -96,36 +99,6 @@ final class Autosave implements Hookable, InlineDataProvider
 		$settings['localAutosaveInterval'] = 0;
 
 		return $settings;
-	}
-
-	/**
-	 * Clear the browser's local autosave backups when the feature is off.
-	 *
-	 * The block editor keeps a backup of the edited post in `sessionStorage`.
-	 * When autosave is disabled, the plugin will clear existing backups to
-	 * prevent the "backup of this post in your ..." notice to appear in
-	 * the block editor.
-	 */
-	public function clearLocalAutosaveStorage(): void
-	{
-		if (Option::isOn('autosave')) {
-			return;
-		}
-
-		wp_add_inline_script(
-			'wp-edit-post',
-			<<<'JS'
-			try {
-				Object.keys(window.sessionStorage)
-					.filter(function (key) {
-						return key.indexOf('wp-autosave-') === 0;
-					})
-					.forEach(function (key) {
-						window.sessionStorage.removeItem(key);
-					});
-			} catch (e) {}
-			JS,
-		);
 	}
 
 	/**
