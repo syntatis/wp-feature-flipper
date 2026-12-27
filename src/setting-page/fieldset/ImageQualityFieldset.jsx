@@ -3,12 +3,17 @@ import { SwitchFieldset } from './SwitchFieldset';
 import { TextField } from '@syntatis/kubrick';
 import { Fieldset, useSettingsContext } from '../form';
 import { useState } from '@wordpress/element';
+import { collectLockSources } from '../utils/locks';
 
 export const ImageQualityFieldset = () => {
-	const { getOption, getOptionName } = useSettingsContext();
+	const { getOption, getOptionLock, getOptionName } = useSettingsContext();
 	const [ values, setValues ] = useState( {
 		jpegCompression: getOption( 'jpeg_compression' ),
 	} );
+	const lockedSources = collectLockSources( getOptionLock, [
+		'jpeg_compression',
+		'jpeg_compression_quality',
+	] );
 
 	return (
 		<Fieldset
@@ -30,6 +35,7 @@ export const ImageQualityFieldset = () => {
 					'If switched off, the image with JPEG format will be uploaded with the original quality.',
 					'syntatis-feature-flipper'
 				) }
+				lockedSources={ lockedSources }
 				onChange={ ( value ) => {
 					setValues( ( currentValues ) => {
 						return {
@@ -58,7 +64,7 @@ export const ImageQualityFieldset = () => {
 											'The value must be at least %s percent.',
 											'syntatis-feature-flipper'
 										),
-										10,
+										10
 									);
 								}
 
@@ -69,7 +75,7 @@ export const ImageQualityFieldset = () => {
 											'The value must be at most %s percent.',
 											'syntatis-feature-flipper'
 										),
-										100,
+										100
 									);
 								}
 
@@ -79,6 +85,9 @@ export const ImageQualityFieldset = () => {
 							name={ getOptionName( 'jpeg_compression_quality' ) }
 							defaultValue={ getOption(
 								'jpeg_compression_quality'
+							) }
+							isDisabled={ Boolean(
+								getOptionLock( 'jpeg_compression_quality' )
 							) }
 							className="code"
 							prefix={

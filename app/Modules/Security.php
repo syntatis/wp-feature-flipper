@@ -10,11 +10,9 @@ use SFFV\Codex\Foundation\Hooks\Hook;
 use SFFV\Psr\Container\ContainerInterface;
 use Syntatis\FeatureFlipper\Features\HttpExternalRequests;
 use Syntatis\FeatureFlipper\Features\PasswordReset;
+use Syntatis\FeatureFlipper\Helpers\NativeConstant;
 use Syntatis\FeatureFlipper\Helpers\Option;
 use WP_Error;
-
-use function define;
-use function defined;
 
 final class Security implements Hookable, Extendable
 {
@@ -27,8 +25,8 @@ final class Security implements Hookable, Extendable
 			$hook->removeAction('wp_head', 'rsd_link');
 		}
 
-		if (! Option::isOn('file_edit') && ! defined('DISALLOW_FILE_EDIT')) {
-			define('DISALLOW_FILE_EDIT', true);
+		if (! Option::isOn('file_edit')) {
+			NativeConstant::set('DISALLOW_FILE_EDIT', true);
 		}
 
 		$hook->addFilter('wp_is_application_passwords_available', static function ($available) {

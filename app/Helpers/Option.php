@@ -8,6 +8,7 @@ use InvalidArgumentException;
 use SFFV\Codex\Facades\Config;
 use SFFV\Codex\Settings\Settings;
 use Syntatis\FeatureFlipper\Concerns\DontInstantiate;
+use Syntatis\FeatureFlipper\FeatureConfiguration;
 
 use function array_diff;
 use function array_filter;
@@ -29,12 +30,22 @@ final class Option
 	/**
 	 * Retrieve the value of the plugin option.
 	 *
+	 * A value defined by a WordPress constant or the
+	 * `SYNTATIS_FEATURE_FLIPPER` constant takes precedence over the
+	 * value stored in the database.
+	 *
 	 * @phpstan-param non-empty-string $name
 	 *
 	 * @return mixed
 	 */
 	public static function get(string $name)
 	{
+		$resolved = FeatureConfiguration::resolve($name);
+
+		if ($resolved !== null) {
+			return $resolved['value'];
+		}
+
 		return get_option(self::name($name));
 	}
 
@@ -191,7 +202,7 @@ final class Option
 	 */
 	public static function hook(string $name): string
 	{
-		$matched = preg_match('/^(:?(?<namespace>[a-z]+)\:)?(?<option>[a-z_]+)$/i', $name, $matches);
+		$matched = preg_match('/^(:?(?<namespace>[a-z_]+)\:)?(?<option>[a-z_]+)$/i', $name, $matches);
 
 		if ($matched === false) {
 			throw new InvalidArgumentException('Failed to parse the option name.');
@@ -207,7 +218,7 @@ final class Option
 		$namespace = $matches['namespace'] ?? '';
 
 		if ($namespace !== '') {
-			if (! in_array($namespace, ['default', 'update', 'add', 'delete', 'sanitize'], true)) {
+			if (! in_array($namespace, ['default', 'update', 'add', 'delete', 'sanitize', 'pre_update'], true)) {
 				throw new InvalidArgumentException('Invalid namespace.');
 			}
 

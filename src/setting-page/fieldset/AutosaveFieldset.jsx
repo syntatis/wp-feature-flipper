@@ -3,19 +3,24 @@ import { __, sprintf } from '@wordpress/i18n';
 import { useState } from '@wordpress/element';
 import { Switch, TextField } from '@syntatis/kubrick';
 import { useSettingsContext } from '../form';
-import { HelpContent, HelpTip } from '../components';
+import { HelpContent, HelpTip, LockedHelp } from '../components';
+import { collectLockSources } from '../utils/locks';
 import styles from './styles.module.scss';
 
 export const AutosaveFieldset = () => {
-	const { getOption, inputProps, labelProps, inlineData } =
+	const { getOption, getOptionLock, inputProps, labelProps, inlineData } =
 		useSettingsContext();
 
 	const autosave = inlineData.features?.autosave || {};
-	const isLocked = autosave.isLocked === true;
-	const lockedInterval = Number( autosave.interval );
 	const defaultInterval = Number( autosave.defaultInterval );
 	const minInterval = Number( autosave.minInterval );
 	const maxInterval = Number( autosave.maxInterval );
+	const intervalLock = getOptionLock( 'autosave_interval' );
+	const enabledLock = getOptionLock( 'autosave' );
+	const lockedSources = collectLockSources( getOptionLock, [
+		'autosave',
+		'autosave_interval',
+	] );
 
 	const option = getOption( 'autosave_interval' );
 	const parsed = Number( option );
@@ -32,21 +37,8 @@ export const AutosaveFieldset = () => {
 						{ __( 'Autosave', 'syntatis-feature-flipper' ) }
 					</label>
 					<HelpTip>
-						{ isLocked ? (
-							<HelpContent>
-								<p>
-									{ __(
-										'This setting is currently disabled, since it is manually managed by the "AUTOSAVE_INTERVAL" constant.',
-										'syntatis-feature-flipper'
-									) }
-								</p>
-								<p>
-									{ __(
-										'To manage the autosave interval here, remove or update the constant.',
-										'syntatis-feature-flipper'
-									) }
-								</p>
-							</HelpContent>
+						{ lockedSources.length > 0 ? (
+							<LockedHelp sources={ lockedSources } />
 						) : (
 							<HelpContent readmore="https://developer.wordpress.org/advanced-administration/wordpress/wp-config/#modify-autosave-interval">
 								<p>
@@ -72,6 +64,7 @@ export const AutosaveFieldset = () => {
 					{ ...inputProps( 'autosave' ) }
 					defaultSelected={ isEnabled }
 					onChange={ setEnabled }
+					isDisabled={ Boolean( enabledLock ) }
 					label={ __(
 						'Enable autosave',
 						'syntatis-feature-flipper'
@@ -88,7 +81,7 @@ export const AutosaveFieldset = () => {
 							type="number"
 							min={ minInterval }
 							max={ maxInterval }
-							defaultValue={ isLocked ? lockedInterval : interval }
+							defaultValue={ interval }
 							onChange={ ( value ) => {
 								const parsedValue = Number( value );
 
@@ -96,7 +89,7 @@ export const AutosaveFieldset = () => {
 									setInterval( parsedValue );
 								}
 							} }
-							isDisabled={ isLocked }
+							isDisabled={ Boolean( intervalLock ) }
 							validationBehavior="aria"
 							validate={ ( value ) => {
 								const parsedValue = Number( value );
@@ -111,7 +104,7 @@ export const AutosaveFieldset = () => {
 											'The value must be at least %s seconds.',
 											'syntatis-feature-flipper'
 										),
-										minInterval,
+										minInterval
 									);
 								}
 
@@ -122,7 +115,7 @@ export const AutosaveFieldset = () => {
 											'The value must be at most %s seconds.',
 											'syntatis-feature-flipper'
 										),
-										maxInterval,
+										maxInterval
 									);
 								}
 

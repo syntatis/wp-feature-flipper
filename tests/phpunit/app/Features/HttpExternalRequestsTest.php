@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Syntatis\Tests\Features;
 
-use ReflectionProperty;
 use SFFV\Codex\Foundation\Hooks\Hook;
 use Syntatis\FeatureFlipper\Contracts\InlineDataProvider;
 use Syntatis\FeatureFlipper\Features\HttpExternalRequests;
@@ -14,8 +13,6 @@ use Syntatis\Tests\WPTestCase;
 
 use function define;
 use function defined;
-
-use const PHP_VERSION_ID;
 
 /**
  * @group feature-external-http-requests
@@ -48,15 +45,8 @@ class HttpExternalRequestsTest extends WPTestCase
 
 	private static function resetStaticState(): void
 	{
-		foreach (['constantDefinedByPlugin', 'hostsDefinedByPlugin'] as $property) {
-			$reflection = new ReflectionProperty(HttpExternalRequests::class, $property);
-
-			if (PHP_VERSION_ID < 80100) {
-				$reflection->setAccessible(true);
-			}
-
-			$reflection->setValue(null, false);
-		}
+		self::markNativeConstantDefinedByPlugin('WP_HTTP_BLOCK_EXTERNAL', false);
+		self::markNativeConstantDefinedByPlugin('WP_ACCESSIBLE_HOSTS', false);
 	}
 
 	/** @testdox should have the callbacks attached to hooks */

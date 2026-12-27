@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Syntatis\Tests\Features;
 
-use ReflectionProperty;
 use SFFV\Codex\Foundation\Hooks\Hook;
 use Syntatis\FeatureFlipper\Contracts\InlineDataProvider;
 use Syntatis\FeatureFlipper\Features\Autosave;
@@ -19,7 +18,6 @@ use function implode;
 use function post_type_supports;
 
 use const PHP_INT_MAX;
-use const PHP_VERSION_ID;
 
 /**
  * @group feature-autosave
@@ -38,15 +36,6 @@ class AutosaveTest extends WPTestCase
 		$this->hook = new Hook();
 		$this->instance = new Autosave();
 		$this->instance->hook($this->hook);
-
-		// Reset the state captured during the plugin bootstrap and hook registration.
-		$reflection = new ReflectionProperty(Autosave::class, 'wasPredefined');
-
-		if (PHP_VERSION_ID < 80100) {
-			$reflection->setAccessible(true);
-		}
-
-		$reflection->setValue(null, false);
 	}
 
 	// phpcs:ignore PSR1.Methods.CamelCapsMethodName.NotCamelCaps -- WordPress convention.
@@ -227,13 +216,18 @@ class AutosaveTest extends WPTestCase
 	public function testHookRespectsPredefinedConstant(): void
 	{
 		Option::update('autosave_interval', 30);
+		self::markNativeConstantDefinedByPlugin('AUTOSAVE_INTERVAL', false);
 
-		$hook = new Hook();
-		$this->instance->hook($hook);
+		try {
+			$hook = new Hook();
+			$this->instance->hook($hook);
 
-		$this->assertSame(60, AUTOSAVE_INTERVAL);
-		$this->assertTrue(Autosave::hasExplicitConfig());
-		$this->assertSame(60, Autosave::effectiveInterval());
+			$this->assertSame(60, AUTOSAVE_INTERVAL);
+			$this->assertTrue(Autosave::hasExplicitConfig());
+			$this->assertSame(60, Autosave::effectiveInterval());
+		} finally {
+			self::markNativeConstantDefinedByPlugin('AUTOSAVE_INTERVAL', true);
+		}
 	}
 
 	/**

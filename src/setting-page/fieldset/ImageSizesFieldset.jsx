@@ -4,15 +4,18 @@ import { TextField } from '@syntatis/kubrick';
 import { SwitchFieldset } from './SwitchFieldset';
 import { Fieldset, useSettingsContext } from '../form';
 import { HelpContent } from '../components';
+import { collectLockSources } from '../utils/locks';
 
 const MIN_THRESHOLD = 1;
 const MAX_THRESHOLD = 10000;
 
 export const ImageSizesFieldset = () => {
-	const { getOption, getOptionName } = useSettingsContext();
-	const [ isEnabled, setEnabled ] = useState(
-		getOption( 'big_image_size' )
-	);
+	const { getOption, getOptionLock, getOptionName } = useSettingsContext();
+	const [ isEnabled, setEnabled ] = useState( getOption( 'big_image_size' ) );
+	const lockedSources = collectLockSources( getOptionLock, [
+		'big_image_size',
+		'big_image_size_threshold',
+	] );
 
 	return (
 		<Fieldset
@@ -34,11 +37,10 @@ export const ImageSizesFieldset = () => {
 					'If switched off, WordPress will not scale down images that exceed the specified threshold.',
 					'syntatis-feature-flipper'
 				) }
+				lockedSources={ lockedSources }
 				onChange={ setEnabled }
 				help={
-					<HelpContent
-						readmore="https://developer.wordpress.org/reference/hooks/big_image_size_threshold/"
-					>
+					<HelpContent readmore="https://developer.wordpress.org/reference/hooks/big_image_size_threshold/">
 						<p>
 							{ __(
 								'Since WordPress 5.3, images wider or taller than the threshold are automatically scaled down when uploaded, while the original image is kept in the uploads directory.',
@@ -81,7 +83,7 @@ export const ImageSizesFieldset = () => {
 											'The value must be at least %s px.',
 											'syntatis-feature-flipper'
 										),
-										MIN_THRESHOLD,
+										MIN_THRESHOLD
 									);
 								}
 
@@ -92,7 +94,7 @@ export const ImageSizesFieldset = () => {
 											'The value must be at most %s px.',
 											'syntatis-feature-flipper'
 										),
-										MAX_THRESHOLD,
+										MAX_THRESHOLD
 									);
 								}
 
@@ -101,6 +103,9 @@ export const ImageSizesFieldset = () => {
 							name={ getOptionName( 'big_image_size_threshold' ) }
 							defaultValue={ getOption(
 								'big_image_size_threshold'
+							) }
+							isDisabled={ Boolean(
+								getOptionLock( 'big_image_size_threshold' )
 							) }
 							className="code"
 							prefix={

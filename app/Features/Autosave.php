@@ -8,12 +8,11 @@ use ArrayAccess;
 use SFFV\Codex\Contracts\Hookable;
 use SFFV\Codex\Foundation\Hooks\Hook;
 use Syntatis\FeatureFlipper\Contracts\InlineDataProvider;
+use Syntatis\FeatureFlipper\Helpers\NativeConstant;
 use Syntatis\FeatureFlipper\Helpers\Option;
 
 use function array_merge;
-use function constant;
 use function ctype_digit;
-use function define;
 use function defined;
 use function get_post_types_by_support;
 use function is_array;
@@ -41,9 +40,6 @@ final class Autosave implements Hookable, InlineDataProvider
 	/** The maximum autosave interval, in seconds, that can be configured. */
 	private const MAX_INTERVAL = 3600;
 
-	/** Whether `AUTOSAVE_INTERVAL` was already defined before this plugin. */
-	private static bool $wasPredefined = false;
-
 	public function hook(Hook $hook): void
 	{
 		$hook->addAction('init', [$this, 'deregisterScripts'], PHP_INT_MAX);
@@ -57,13 +53,11 @@ final class Autosave implements Hookable, InlineDataProvider
 		 * `wp-config.php`) instead of overriding it.
 		 */
 		if (defined('AUTOSAVE_INTERVAL')) {
-			self::$wasPredefined = true;
-
 			return;
 		}
 
 		if (Option::isOn('autosave')) {
-			define('AUTOSAVE_INTERVAL', self::effectiveInterval());
+			NativeConstant::set('AUTOSAVE_INTERVAL', self::effectiveInterval());
 		}
 	}
 
@@ -141,7 +135,7 @@ final class Autosave implements Hookable, InlineDataProvider
 	 */
 	public static function hasExplicitConfig(): bool
 	{
-		return self::$wasPredefined;
+		return NativeConstant::isExternallyDefined('AUTOSAVE_INTERVAL');
 	}
 
 	/**
@@ -149,12 +143,6 @@ final class Autosave implements Hookable, InlineDataProvider
 	 */
 	public static function effectiveInterval(): int
 	{
-		if (self::$wasPredefined && defined('AUTOSAVE_INTERVAL')) {
-			$interval = constant('AUTOSAVE_INTERVAL');
-
-			return is_int($interval) ? $interval : self::DEFAULT_INTERVAL;
-		}
-
 		return self::normalize(Option::get('autosave_interval')) ?? self::DEFAULT_INTERVAL;
 	}
 

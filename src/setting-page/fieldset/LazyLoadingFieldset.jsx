@@ -4,14 +4,22 @@ import { Checkbox, TextField } from '@syntatis/kubrick';
 import { SwitchFieldset } from './SwitchFieldset';
 import { useSettingsContext } from '../form';
 import { HelpContent } from '../components';
+import { collectLockSources } from '../utils/locks';
 import styles from './LazyLoadingFieldset.module.scss';
 
 export const LazyLoadingFieldset = () => {
-	const { getOption, getOptionName } = useSettingsContext();
+	const { getOption, getOptionLock, getOptionName } = useSettingsContext();
 	const [ isEnabled, setEnabled ] = useState( getOption( 'lazy_loading' ) );
 	const [ isCustomThreshold, setCustomThreshold ] = useState(
 		getOption( 'lazy_loading_threshold_enabled' )
 	);
+	const lockedSources = collectLockSources( getOptionLock, [
+		'lazy_loading',
+		'lazy_loading_images',
+		'lazy_loading_iframes',
+		'lazy_loading_threshold_enabled',
+		'lazy_loading_threshold',
+	] );
 
 	return (
 		<SwitchFieldset
@@ -43,6 +51,7 @@ export const LazyLoadingFieldset = () => {
 				</HelpContent>
 			}
 			onChange={ setEnabled }
+			lockedSources={ lockedSources }
 		>
 			{ isEnabled && (
 				<div className={ styles.details }>
@@ -50,6 +59,9 @@ export const LazyLoadingFieldset = () => {
 						label={ __( 'Images', 'syntatis-feature-flipper' ) }
 						name={ getOptionName( 'lazy_loading_images' ) }
 						defaultSelected={ getOption( 'lazy_loading_images' ) }
+						isDisabled={ Boolean(
+							getOptionLock( 'lazy_loading_images' )
+						) }
 						description={ __(
 							'Add the "loading" attribute to images.',
 							'syntatis-feature-flipper'
@@ -59,6 +71,9 @@ export const LazyLoadingFieldset = () => {
 						label={ __( 'Iframes', 'syntatis-feature-flipper' ) }
 						name={ getOptionName( 'lazy_loading_iframes' ) }
 						defaultSelected={ getOption( 'lazy_loading_iframes' ) }
+						isDisabled={ Boolean(
+							getOptionLock( 'lazy_loading_iframes' )
+						) }
 						description={ __(
 							'Add the "loading" attribute to iframes.',
 							'syntatis-feature-flipper'
@@ -75,6 +90,9 @@ export const LazyLoadingFieldset = () => {
 						) }
 						defaultSelected={ isCustomThreshold }
 						onChange={ setCustomThreshold }
+						isDisabled={ Boolean(
+							getOptionLock( 'lazy_loading_threshold_enabled' )
+						) }
 						description={ __(
 							'Set how many of the first content media elements are loaded eagerly before lazy loading applies.',
 							'syntatis-feature-flipper'
@@ -91,7 +109,14 @@ export const LazyLoadingFieldset = () => {
 								defaultValue={ getOption(
 									'lazy_loading_threshold'
 								) }
-								isDisabled={ ! isCustomThreshold }
+								isDisabled={
+									! isCustomThreshold ||
+									Boolean(
+										getOptionLock(
+											'lazy_loading_threshold'
+										)
+									)
+								}
 								validationBehavior="aria"
 								validate={ ( value ) => {
 									const parsedValue = Number( value );

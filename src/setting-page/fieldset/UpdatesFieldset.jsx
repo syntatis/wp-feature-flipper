@@ -2,7 +2,8 @@ import { __ } from '@wordpress/i18n';
 import { Checkbox, Switch } from '@syntatis/kubrick';
 import { useSettingsContext } from '../form';
 import { useState } from '@wordpress/element';
-import { Details } from '../components';
+import { Details, HelpTip, LockedHelp } from '../components';
+import { collectLockSources } from '../utils/locks';
 import styles from './UpdatesFieldset.module.scss';
 
 const OPTION_KEYS = [
@@ -17,19 +18,26 @@ const OPTION_KEYS = [
 ];
 
 export const UpdatesFieldset = () => {
-	const { inputProps, getOption } = useSettingsContext();
+	const { inputProps, getOption, getOptionLock } = useSettingsContext();
 	const [ values, setValues ] = useState(
 		OPTION_KEYS.reduce( ( acc, key ) => {
 			acc[ key ] = getOption( key );
 			return acc;
 		}, {} )
 	);
+	const locks = OPTION_KEYS.reduce( ( acc, key ) => {
+		acc[ key ] = getOptionLock( key );
+		return acc;
+	}, {} );
+	const lockedSources = collectLockSources( getOptionLock, OPTION_KEYS );
 
 	function changeValues( keys, value ) {
 		setValues( ( currentValues ) => {
 			const newValues = { ...currentValues };
 			keys.forEach( ( key ) => {
-				newValues[ key ] = value;
+				if ( ! locks[ key ] ) {
+					newValues[ key ] = value;
+				}
 			} );
 			return newValues;
 		} );
@@ -39,6 +47,11 @@ export const UpdatesFieldset = () => {
 		<tr>
 			<th scope="row">
 				<span>{ __( 'Updates', 'syntatis-feature-flipper' ) }</span>
+				{ lockedSources.length > 0 && (
+					<HelpTip>
+						<LockedHelp sources={ lockedSources } />
+					</HelpTip>
+				) }
 			</th>
 			<td>
 				<div className={ styles.inputGroup }>
@@ -46,6 +59,7 @@ export const UpdatesFieldset = () => {
 						<Switch
 							{ ...inputProps( 'updates' ) }
 							isSelected={ values.updates }
+							isDisabled={ Boolean( locks.updates ) }
 							onChange={ ( checked ) => {
 								changeValues( OPTION_KEYS, checked );
 							} }
@@ -73,6 +87,7 @@ export const UpdatesFieldset = () => {
 								} }
 								isSelected={ values.auto_updates }
 								isReadOnly={ ! values.updates }
+								isDisabled={ Boolean( locks.auto_updates ) }
 								defaultSelected={ values.auto_updates }
 								description={ __(
 									'Enable automatic updates for WordPress core, plugins, and themes.',
@@ -117,6 +132,9 @@ export const UpdatesFieldset = () => {
 												);
 											} }
 											isReadOnly={ ! values.updates }
+											isDisabled={ Boolean(
+												locks.update_core
+											) }
 											isSelected={
 												values.updates &&
 												values.update_core
@@ -142,7 +160,10 @@ export const UpdatesFieldset = () => {
 													);
 												} }
 												isDisabled={
-													! values.auto_updates
+													! values.auto_updates ||
+													Boolean(
+														locks.auto_update_core
+													)
 												}
 												isSelected={
 													values.auto_update_core &&
@@ -190,6 +211,9 @@ export const UpdatesFieldset = () => {
 												'syntatis-feature-flipper'
 											) }
 											isReadOnly={ ! values.updates }
+											isDisabled={ Boolean(
+												locks.update_plugins
+											) }
 											isSelected={
 												values.update_plugins &&
 												values.updates
@@ -210,7 +234,10 @@ export const UpdatesFieldset = () => {
 													'auto_update_plugins'
 												) }
 												isDisabled={
-													! values.auto_updates
+													! values.auto_updates ||
+													Boolean(
+														locks.auto_update_plugins
+													)
 												}
 												isSelected={
 													values.auto_update_plugins &&
@@ -252,6 +279,9 @@ export const UpdatesFieldset = () => {
 										<Checkbox
 											{ ...inputProps( 'update_themes' ) }
 											isReadOnly={ ! values.updates }
+											isDisabled={ Boolean(
+												locks.update_themes
+											) }
 											isSelected={
 												values.update_themes &&
 												values.updates
@@ -280,7 +310,10 @@ export const UpdatesFieldset = () => {
 													'auto_update_themes'
 												) }
 												isDisabled={
-													! values.auto_updates
+													! values.auto_updates ||
+													Boolean(
+														locks.auto_update_themes
+													)
 												}
 												isSelected={
 													values.auto_update_themes &&

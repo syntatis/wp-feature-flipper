@@ -3,10 +3,11 @@ import { SwitchFieldset } from './SwitchFieldset';
 import { useState } from '@wordpress/element';
 import { Checkbox, TextField } from '@syntatis/kubrick';
 import { useSettingsContext } from '../form';
+import { collectLockSources } from '../utils/locks';
 import styles from './CommentsFieldset.module.scss';
 
 export const CommentsFieldset = () => {
-	const { getOption, getOptionName } = useSettingsContext();
+	const { getOption, getOptionLock, getOptionName } = useSettingsContext();
 	const [ isEnabled, setEnabled ] = useState( getOption( 'comments' ) );
 	const [ isMinEnabled, setMinEnabled ] = useState(
 		getOption( 'comment_min_length_enabled' )
@@ -16,6 +17,13 @@ export const CommentsFieldset = () => {
 	);
 	const minChars = getOption( 'comment_min_length' );
 	const maxChars = getOption( 'comment_max_length' );
+	const lockedSources = collectLockSources( getOptionLock, [
+		'comments',
+		'comment_min_length_enabled',
+		'comment_min_length',
+		'comment_max_length_enabled',
+		'comment_max_length',
+	] );
 
 	return (
 		<SwitchFieldset
@@ -28,6 +36,7 @@ export const CommentsFieldset = () => {
 				'syntatis-feature-flipper'
 			) }
 			onChange={ setEnabled }
+			lockedSources={ lockedSources }
 		>
 			{ isEnabled && (
 				<div className={ styles.details }>
@@ -40,6 +49,9 @@ export const CommentsFieldset = () => {
 						name={ getOptionName( 'comment_min_length_enabled' ) }
 						onChange={ setMinEnabled }
 						defaultSelected={ isMinEnabled }
+						isDisabled={ Boolean(
+							getOptionLock( 'comment_min_length_enabled' )
+						) }
 						description={ __(
 							'Apply minimum number of characters required to post a comment.',
 							'syntatis-feature-flipper'
@@ -62,7 +74,7 @@ export const CommentsFieldset = () => {
 												'The value must be at least %s characters.',
 												'syntatis-feature-flipper'
 											),
-											1,
+											1
 										);
 									}
 
@@ -72,6 +84,9 @@ export const CommentsFieldset = () => {
 								defaultValue={ minChars }
 								type="number"
 								isReadOnly={ ! isMinEnabled }
+								isDisabled={ Boolean(
+									getOptionLock( 'comment_min_length' )
+								) }
 								suffix={ __(
 									'characters',
 									'syntatis-feature-flipper'
@@ -84,6 +99,9 @@ export const CommentsFieldset = () => {
 						label={ __(
 							'Maximum length:',
 							'syntatis-feature-flipper'
+						) }
+						isDisabled={ Boolean(
+							getOptionLock( 'comment_max_length_enabled' )
 						) }
 						name={ getOptionName( 'comment_max_length_enabled' ) }
 						onChange={ setMaxEnabled }
@@ -110,7 +128,7 @@ export const CommentsFieldset = () => {
 												'The value must be at least %s characters.',
 												'syntatis-feature-flipper'
 											),
-											1,
+											1
 										);
 									}
 
@@ -120,6 +138,9 @@ export const CommentsFieldset = () => {
 								defaultValue={ maxChars }
 								type="number"
 								isReadOnly={ ! isMaxEnabled }
+								isDisabled={ Boolean(
+									getOptionLock( 'comment_max_length' )
+								) }
 								suffix={ __(
 									'characters',
 									'syntatis-feature-flipper'

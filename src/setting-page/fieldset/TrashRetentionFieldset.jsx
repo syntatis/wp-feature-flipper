@@ -1,17 +1,24 @@
+/* eslint-disable jsx-a11y/label-has-associated-control -- Handled by the `labelProps` */
 import { __, sprintf } from '@wordpress/i18n';
 import { useState } from '@wordpress/element';
 import { Switch, TextField } from '@syntatis/kubrick';
 import { useSettingsContext } from '../form';
-import { HelpContent, HelpTip } from '../components';
+import { HelpContent, HelpTip, LockedHelp } from '../components';
 import styles from './styles.module.scss';
 
 export const TrashRetentionFieldset = () => {
-	const { getOption, getOptionName, labelProps, inputProps, inlineData } =
-		useSettingsContext();
+	const {
+		getOption,
+		getOptionLock,
+		getOptionName,
+		labelProps,
+		inputProps,
+		inlineData,
+	} = useSettingsContext();
 
 	const trashRetention = inlineData.features?.trashRetention || {};
-	const isLocked = trashRetention.isLocked === true;
-	const lockedDays = Number( trashRetention.days );
+	const lockSource = getOptionLock( 'trash_retention' );
+	const isLocked = Boolean( lockSource );
 	const defaultDays = Number( trashRetention.defaultDays );
 	const maxDays = Number( trashRetention.maxDays );
 
@@ -22,7 +29,7 @@ export const TrashRetentionFieldset = () => {
 	const [ days, setDays ] = useState( initialDays );
 	const [ isEnabled, setEnabled ] = useState( option !== 0 );
 
-	const isSelected = isLocked ? lockedDays !== 0 : isEnabled;
+	const isSelected = isLocked ? parsed !== 0 : isEnabled;
 
 	return (
 		<tr>
@@ -33,33 +40,20 @@ export const TrashRetentionFieldset = () => {
 					</label>
 					<HelpTip>
 						{ isLocked ? (
-							<HelpContent>
-								<p>
-									{ __(
-											'This setting is currently disabled, since it is manually managed by the "EMPTY_TRASH_DAYS" constant.',
-											'syntatis-feature-flipper'
-										) }
-								</p>
-								<p>
-									{ __(
-											'To manage Trash retention here, remove or update the constant.',
-											'syntatis-feature-flipper'
-										) }
-								</p>
-							</HelpContent>
+							<LockedHelp sources={ [ lockSource ] } />
 						) : (
 							<HelpContent readmore="https://developer.wordpress.org/advanced-administration/wordpress/wp-config/#empty-trash">
 								<p>
 									{ __(
-											'WordPress keeps deleted posts and comments in the Trash for 30 days by default.',
-											'syntatis-feature-flipper'
-										) }
+										'WordPress keeps deleted posts and comments in the Trash for 30 days by default.',
+										'syntatis-feature-flipper'
+									) }
 								</p>
 								<p>
 									{ __(
-											'You can change how long items remain in the Trash before they are permanently deleted, or disable the Trash so that deleted content is removed immediately.',
-											'syntatis-feature-flipper'
-										) }
+										'You can change how long items remain in the Trash before they are permanently deleted, or disable the Trash so that deleted content is removed immediately.',
+										'syntatis-feature-flipper'
+									) }
 								</p>
 							</HelpContent>
 						) }
@@ -88,7 +82,7 @@ export const TrashRetentionFieldset = () => {
 							type="number"
 							min={ 1 }
 							max={ maxDays }
-							defaultValue={ isLocked ? lockedDays : days }
+							defaultValue={ days }
 							onChange={ ( value ) => {
 								const parsedValue = Number( value );
 
@@ -114,7 +108,7 @@ export const TrashRetentionFieldset = () => {
 											'The value must be at least %s days.',
 											'syntatis-feature-flipper'
 										),
-										1,
+										1
 									);
 								}
 
@@ -125,19 +119,17 @@ export const TrashRetentionFieldset = () => {
 											'The value must be at most %s days.',
 											'syntatis-feature-flipper'
 										),
-										maxDays,
+										maxDays
 									);
 								}
 
 								return undefined;
 							} }
 							suffix={ __( 'days', 'syntatis-feature-flipper' ) }
-							description={
-								__(
-									'Choose how long deleted content should remain in the Trash before it is permanently deleted.',
-									'syntatis-feature-flipper'
-								)
-							}
+							description={ __(
+								'Choose how long deleted content should remain in the Trash before it is permanently deleted.',
+								'syntatis-feature-flipper'
+							) }
 						/>
 					</div>
 				) : (

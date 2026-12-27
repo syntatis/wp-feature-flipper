@@ -15,11 +15,10 @@ use Syntatis\FeatureFlipper\Features\Feeds;
 use Syntatis\FeatureFlipper\Features\Gutenberg;
 use Syntatis\FeatureFlipper\Features\PostEmbed;
 use Syntatis\FeatureFlipper\Features\TrashRetention;
+use Syntatis\FeatureFlipper\Helpers\NativeConstant;
 use Syntatis\FeatureFlipper\Helpers\Option;
 
 use function array_filter;
-use function define;
-use function defined;
 use function is_array;
 use function is_numeric;
 use function is_string;
@@ -58,8 +57,8 @@ final class General implements Hookable, Extendable
 		 * When revisions are disabled, force the maximum revisions to 0 to prevent
 		 * WordPress from creating any revisions.
 		 */
-		if (! Option::isOn('revisions') && ! defined('WP_POST_REVISIONS')) {
-			define('WP_POST_REVISIONS', 0);
+		if (! Option::isOn('revisions')) {
+			NativeConstant::set('WP_POST_REVISIONS', 0);
 		}
 
 		$hook->addFilter(

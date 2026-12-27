@@ -88,7 +88,7 @@ class UpdatesTest extends WPTestCase
 	/**
 	 * @preserveGlobalState disabled
 	 * @runInSeparateProcess
-	 * @testdox should disable the updater while preserving an existing constant
+	 * @testdox should preserve an explicit constant and let it override the option
 	 */
 	public function testAutomaticUpdaterWithExplicitConfig(): void
 	{
@@ -97,7 +97,8 @@ class UpdatesTest extends WPTestCase
 		$this->instance->hook($this->hook);
 
 		$this->assertFalse(AUTOMATIC_UPDATER_DISABLED);
-		$this->assertTrue((new WP_Automatic_Updater())->is_disabled());
+		$this->assertTrue(Option::isOn('auto_updates'));
+		$this->assertFalse((new WP_Automatic_Updater())->is_disabled());
 	}
 
 	/** @testdox should return default values */

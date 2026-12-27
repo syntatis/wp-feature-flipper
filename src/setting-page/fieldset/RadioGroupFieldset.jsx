@@ -1,7 +1,7 @@
 /* eslint-disable jsx-a11y/label-has-associated-control -- Handled by the `labelProps` */
 import { Radio, RadioGroup } from '@syntatis/kubrick';
 import { useSettingsContext } from '../form';
-import { HelpTip } from '../components';
+import { HelpTip, LockedHelp } from '../components';
 import styles from './styles.module.scss';
 
 export const RadioGroupFieldset = ( {
@@ -17,14 +17,21 @@ export const RadioGroupFieldset = ( {
 	options,
 	orientation,
 } ) => {
-	const { labelProps, inputProps, getOption } = useSettingsContext();
+	const { labelProps, inputProps, getOption, getOptionLock } =
+		useSettingsContext();
+	const lockSource = getOptionLock( name );
+	const effectiveHelp = lockSource ? (
+		<LockedHelp sources={ [ lockSource ] } />
+	) : (
+		help
+	);
 
 	return (
 		<tr>
 			<th scope="row">
 				<span className={ styles.label }>
 					<label { ...labelProps( id ) }>{ title }</label>
-					{ help && <HelpTip>{ help }</HelpTip> }
+					{ effectiveHelp && <HelpTip>{ effectiveHelp }</HelpTip> }
 				</span>
 			</th>
 			<td>
@@ -38,7 +45,7 @@ export const RadioGroupFieldset = ( {
 					} }
 					defaultValue={ getOption( name ) }
 					description={ description }
-					isDisabled={ isDisabled }
+					isDisabled={ isDisabled || Boolean( lockSource ) }
 					isSelected={ isSelected }
 					orientation={ orientation }
 				>
