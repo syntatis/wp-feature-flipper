@@ -8,6 +8,7 @@ This repository is the **Feature Flipper** WordPress plugin. Users can toggle co
 - [app](app): application classes under `Syntatis\FeatureFlipper\`.
   - [app/Modules](app/Modules): feature groups — `Admin`, `Advanced`, `General`, `Media`, `Security`, `Site`.
   - [app/Features](app/Features): individual feature implementations.
+  - [app/Abilities](app/Abilities): WordPress Abilities API integration for MCP clients.
   - [app/Helpers](app/Helpers): static helper classes.
   - [app/Concerns](app/Concerns): traits; [app/Contracts](app/Contracts): interfaces.
 - [inc](inc): bootstrap wiring, configuration, settings, and views.

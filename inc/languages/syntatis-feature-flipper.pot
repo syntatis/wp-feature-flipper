@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-27T14:57:05+00:00\n"
+"POT-Creation-Date: 2026-12-27T15:49:02+00:00\n"
 "Project-Id-Version: Feature Flipper 2.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-feature-flipper\n"
 "X-Domain: syntatis-feature-flipper\n"
@@ -16,6 +16,7 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: syntatis-feature-flipper.php:11
+#: app/Abilities/FeatureAbilities.php:56
 msgid "Feature Flipper"
 msgstr ""
 
@@ -37,6 +38,417 @@ msgstr ""
 #. Author URI of the plugin
 #: syntatis-feature-flipper.php:18
 msgid "https://github.com/tfirdaus"
+msgstr ""
+
+#: app/Abilities/FeatureAbilities.php:57
+msgid "Inspect and manage Feature Flipper settings."
+msgstr ""
+
+#: app/Abilities/FeatureAbilities.php:68
+msgid "List features"
+msgstr ""
+
+#: app/Abilities/FeatureAbilities.php:69
+msgid "Lists the Feature Flipper features with their state, supported options, and whether they can be modified."
+msgstr ""
+
+#: app/Abilities/FeatureAbilities.php:81
+msgid "Get feature"
+msgstr ""
+
+#: app/Abilities/FeatureAbilities.php:82
+msgid "Retrieves the current configuration of a Feature Flipper feature, including its options, defaults, and locked state."
+msgstr ""
+
+#: app/Abilities/FeatureAbilities.php:95
+msgid "Update feature"
+msgstr ""
+
+#: app/Abilities/FeatureAbilities.php:96
+msgid "Updates one or more options of a Feature Flipper feature, including enabling or disabling the feature."
+msgstr ""
+
+#: app/Abilities/FeatureAbilities.php:132
+#: app/Abilities/FeatureAbilities.php:142
+#: app/Abilities/FeatureAbilities.php:184
+msgid "The feature identifier is required."
+msgstr ""
+
+#. translators: %s: Feature identifier.
+#: app/Abilities/FeatureAbilities.php:154
+#: app/Abilities/FeatureCatalog.php:129
+#, php-format
+msgid "The feature \"%s\" does not exist."
+msgstr ""
+
+#: app/Abilities/FeatureAbilities.php:174
+msgid "The feature identifier and options are required."
+msgstr ""
+
+#: app/Abilities/FeatureAbilities.php:194
+msgid "The feature options must be an object."
+msgstr ""
+
+#: app/Abilities/FeatureAbilities.php:246
+#: app/Abilities/FeatureAbilities.php:264
+msgid "The feature identifier, for example \"autosave\"."
+msgstr ""
+
+#: app/Abilities/FeatureAbilities.php:271
+msgid "The option values to update, keyed by option name."
+msgstr ""
+
+#: app/Abilities/FeatureCatalog.php:139
+msgid "At least one feature option must be provided."
+msgstr ""
+
+#. translators: 1: Option name, 2: Feature identifier.
+#: app/Abilities/FeatureCatalog.php:158
+#, php-format
+msgid "The option \"%1$s\" is not supported by the feature \"%2$s\"."
+msgstr ""
+
+#. translators: 1: Option name, 2: Source that locks the option.
+#: app/Abilities/FeatureCatalog.php:174
+#, php-format
+msgid "The option \"%1$s\" is locked by %2$s and cannot be modified."
+msgstr ""
+
+#. translators: 1: Option name, 2: Validation error message.
+#: app/Abilities/FeatureCatalog.php:189
+#: app/Abilities/FeatureCatalog.php:204
+#, php-format
+msgid "Invalid value for option \"%1$s\": %2$s"
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:30
+#: src/setting-page/fieldset/GutenbergFieldset.jsx:68
+msgid "Block Editor"
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:31
+msgid "Controls the block editor and the post types where it is enabled."
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:38
+#: src/setting-page/tabs/GeneralTab.jsx:33
+msgid "Block-based Widgets"
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:39
+msgid "Controls whether the block-based widgets editor is used instead of classic widgets."
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:46
+#: src/setting-page/fieldset/RevisionsFieldset.jsx:24
+msgid "Revisions"
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:47
+msgid "Controls post revisions and the maximum number of revisions kept per post."
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:54
+#: src/setting-page/tabs/GeneralTab.jsx:89
+msgid "Self-ping"
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:55
+msgid "Controls whether WordPress sends pingbacks to posts on the same site."
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:62
+#: src/setting-page/tabs/GeneralTab.jsx:60
+msgid "Post Embed"
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:63
+msgid "Controls whether other sites can embed posts from this site."
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:70
+#: src/setting-page/fieldset/CommentsFieldset.jsx:32
+msgid "Comments"
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:71
+msgid "Controls WordPress comments and comment length limits."
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:78
+#: src/setting-page/tabs/GeneralTab.jsx:124
+msgid "Feeds"
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:79
+msgid "Controls whether RSS and Atom feeds are available."
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:86
+#: src/setting-page/fieldset/TrashRetentionFieldset.jsx:39
+msgid "Trash Retention"
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:87
+msgid "Sets how many days trashed content is kept before permanent deletion. A value of 0 disables the Trash."
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:94
+#: src/setting-page/fieldset/AutosaveFieldset.jsx:37
+msgid "Autosave"
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:95
+msgid "Controls whether WordPress automatically saves post edits and how often."
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:104
+#: src/setting-page/fieldset/DashboardWidgetsFieldset.jsx:26
+msgid "Dashboard Widgets"
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:105
+msgid "Controls which widgets are shown on the WordPress dashboard."
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:112
+#: src/setting-page/tabs/AdminTab.jsx:70
+msgid "Footer Text"
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:113
+msgid "Controls the footer text shown in the WordPress admin area."
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:120
+#: src/setting-page/tabs/AdminTab.jsx:53
+msgid "View Transitions"
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:121
+msgid "Controls the animated page transitions in the WordPress admin area."
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:128
+#: src/setting-page/fieldset/AdminBarFieldset.jsx:21
+#: src/setting-page/tabs/AdminTab.jsx:89
+msgid "Admin Bar"
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:129
+msgid "Controls the WordPress admin bar, its menu items, howdy text, and environment type display."
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:138
+#: src/setting-page/tabs/MediaTab.jsx:17
+msgid "Attachment Page"
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:139
+msgid "Controls whether dedicated attachment pages are enabled for media files."
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:146
+#: src/setting-page/tabs/MediaTab.jsx:61
+msgid "Attachment Slug"
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:147
+msgid "Controls whether attachment slugs are based on the original file name or randomized."
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:154
+#: src/setting-page/tabs/MediaTab.jsx:93
+msgid "Media Infinite Scroll"
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:155
+msgid "Controls infinite scrolling in the Media Library."
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:162
+#: src/setting-page/fieldset/ImageQualityFieldset.jsx:20
+msgid "Image Quality"
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:163
+msgid "Controls JPEG compression and the quality of uploaded JPEG images."
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:170
+#: src/setting-page/fieldset/ImageSizesFieldset.jsx:31
+msgid "Big Image Size"
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:171
+msgid "Controls whether large uploaded images are scaled down and the maximum size threshold."
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:180
+#: src/setting-page/tabs/SiteTab.jsx:30
+msgid "Sitemap"
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:181
+msgid "Controls the built-in XML sitemap."
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:188
+#: src/setting-page/tabs/SiteTab.jsx:16
+msgid "Search"
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:189
+msgid "Controls whether visitors can search site content."
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:196
+#: src/setting-page/tabs/SiteTab.jsx:68
+msgid "Emojis"
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:197
+msgid "Controls the emoji detection script, styles, and images."
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:204
+#: src/setting-page/tabs/SiteTab.jsx:85
+msgid "Scripts Version"
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:205
+msgid "Controls whether version query strings are added to script and style URLs."
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:212
+msgid "jQuery Migrate"
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:213
+msgid "Controls whether the jQuery Migrate script is loaded."
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:220
+#: src/setting-page/fieldset/LazyLoadingFieldset.jsx:28
+msgid "Lazy Loading"
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:221
+msgid "Controls native lazy loading for images and iframes and the number of eagerly loaded media elements."
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:228
+#: src/setting-page/tabs/SiteTab.jsx:132
+msgid "RSD Link"
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:229
+msgid "Controls the Really Simple Discovery link in the site's HTML head."
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:236
+#: src/setting-page/tabs/SiteTab.jsx:162
+msgid "Generator Tag"
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:237
+msgid "Controls the WordPress version generator meta tag."
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:244
+#: src/setting-page/tabs/SiteTab.jsx:191
+msgid "Shortlink"
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:245
+msgid "Controls the shortlink header and link in the site's HTML head."
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:254
+#: src/setting-page/tabs/SecurityTab.jsx:127
+msgid "Password Reset"
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:255
+msgid "Controls whether users can reset their passwords."
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:262
+msgid "XML-RPC"
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:263
+msgid "Controls the XML-RPC endpoint."
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:270
+#: src/setting-page/tabs/SecurityTab.jsx:24
+msgid "File Editor"
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:271
+msgid "Controls the built-in theme and plugin file editor."
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:278
+#: src/setting-page/tabs/SecurityTab.jsx:92
+msgid "API Authentication"
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:279
+msgid "Controls whether REST API requests require authentication."
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:286
+#: src/setting-page/tabs/SecurityTab.jsx:140
+msgid "Application Passwords"
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:287
+msgid "Controls whether application passwords are available."
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:294
+#: src/setting-page/fieldset/HttpExternalRequestsFieldset.jsx:49
+msgid "External HTTP Requests"
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:295
+msgid "Controls outbound HTTP requests and the hosts that remain accessible."
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:304
+#: src/setting-page/tabs/AdvancedTab.jsx:31
+msgid "Mailing"
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:305
+msgid "Controls whether WordPress sends outgoing email."
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:312
+msgid "Cron"
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:313
+msgid "Controls the WP-Cron scheduled task system."
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:320
+#: src/setting-page/fieldset/UpdatesFieldset.jsx:49
+msgid "Updates"
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:321
+msgid "Controls WordPress core, plugin, and theme updates, automatic updates, and update notifications."
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:328
+msgid "Heartbeat"
+msgstr ""
+
+#: app/Abilities/FeatureMetadata.php:329
+msgid "Controls the Heartbeat API and its admin and post editor intervals."
 msgstr ""
 
 #: app/Features/CommentLength.php:63
@@ -166,11 +578,6 @@ msgstr ""
 msgid "Helpful information"
 msgstr ""
 
-#: src/setting-page/fieldset/AdminBarFieldset.jsx:21
-#: src/setting-page/tabs/AdminTab.jsx:89
-msgid "Admin Bar"
-msgstr ""
-
 #: src/setting-page/fieldset/AdminBarFieldset.jsx:22
 msgid "Show the Admin Bar on the front end"
 msgstr ""
@@ -189,10 +596,6 @@ msgstr ""
 
 #: src/setting-page/fieldset/AdminBarFieldset.jsx:46
 msgid "Unchecked menu items will be removed from the Admin Bar."
-msgstr ""
-
-#: src/setting-page/fieldset/AutosaveFieldset.jsx:37
-msgid "Autosave"
 msgstr ""
 
 #: src/setting-page/fieldset/AutosaveFieldset.jsx:45
@@ -231,10 +634,6 @@ msgstr ""
 msgid "Shorter intervals can help reduce the amount of work lost if an editing session is interrupted, while longer intervals can reduce the frequency of autosave requests."
 msgstr ""
 
-#: src/setting-page/fieldset/CommentsFieldset.jsx:32
-msgid "Comments"
-msgstr ""
-
 #: src/setting-page/fieldset/CommentsFieldset.jsx:33
 msgid "Enable comments"
 msgstr ""
@@ -271,10 +670,6 @@ msgstr ""
 msgid "Apply maximum number of characters required to post a comment."
 msgstr ""
 
-#: src/setting-page/fieldset/DashboardWidgetsFieldset.jsx:26
-msgid "Dashboard Widgets"
-msgstr ""
-
 #: src/setting-page/fieldset/DashboardWidgetsFieldset.jsx:27
 msgid "Enable Dashboard widgets"
 msgstr ""
@@ -297,10 +692,6 @@ msgstr ""
 
 #: src/setting-page/fieldset/GutenbergFieldset.jsx:32
 msgid "Post Types"
-msgstr ""
-
-#: src/setting-page/fieldset/GutenbergFieldset.jsx:68
-msgid "Block Editor"
 msgstr ""
 
 #: src/setting-page/fieldset/GutenbergFieldset.jsx:69
@@ -375,10 +766,6 @@ msgstr ""
 msgid "Enable request on the post editor once every"
 msgstr ""
 
-#: src/setting-page/fieldset/HttpExternalRequestsFieldset.jsx:49
-msgid "External HTTP Requests"
-msgstr ""
-
 #: src/setting-page/fieldset/HttpExternalRequestsFieldset.jsx:60
 msgid "WordPress makes outbound HTTP requests to external services for updates, translations, Site Health checks, and other integrations."
 msgstr ""
@@ -407,10 +794,6 @@ msgstr ""
 
 #: src/setting-page/fieldset/HttpExternalRequestsFieldset.jsx:114
 msgid "Enter one host per line. Wildcard entries, such as \"*.wordpress.org\", are supported."
-msgstr ""
-
-#: src/setting-page/fieldset/ImageQualityFieldset.jsx:20
-msgid "Image Quality"
 msgstr ""
 
 #: src/setting-page/fieldset/ImageQualityFieldset.jsx:21
@@ -448,10 +831,6 @@ msgstr ""
 
 #: src/setting-page/fieldset/ImageSizesFieldset.jsx:23
 msgid "Settings to control the size of the uploaded images."
-msgstr ""
-
-#: src/setting-page/fieldset/ImageSizesFieldset.jsx:31
-msgid "Big Image Size"
 msgstr ""
 
 #: src/setting-page/fieldset/ImageSizesFieldset.jsx:32
@@ -496,10 +875,6 @@ msgstr ""
 
 #: src/setting-page/fieldset/ImageSizesFieldset.jsx:120
 msgid "Big image threshold in pixels"
-msgstr ""
-
-#: src/setting-page/fieldset/LazyLoadingFieldset.jsx:28
-msgid "Lazy Loading"
 msgstr ""
 
 #: src/setting-page/fieldset/LazyLoadingFieldset.jsx:29
@@ -562,10 +937,6 @@ msgstr ""
 msgid "media"
 msgstr ""
 
-#: src/setting-page/fieldset/RevisionsFieldset.jsx:24
-msgid "Revisions"
-msgstr ""
-
 #: src/setting-page/fieldset/RevisionsFieldset.jsx:25
 msgid "Enable post revisions"
 msgstr ""
@@ -606,10 +977,6 @@ msgstr ""
 msgid "Leave empty to keep all revisions, or enter the maximum number of revisions to keep."
 msgstr ""
 
-#: src/setting-page/fieldset/TrashRetentionFieldset.jsx:39
-msgid "Trash Retention"
-msgstr ""
-
 #: src/setting-page/fieldset/TrashRetentionFieldset.jsx:47
 msgid "WordPress keeps deleted posts and comments in the Trash for 30 days by default."
 msgstr ""
@@ -644,10 +1011,6 @@ msgstr ""
 
 #: src/setting-page/fieldset/TrashRetentionFieldset.jsx:129
 msgid "Choose how long deleted content should remain in the Trash before it is permanently deleted."
-msgstr ""
-
-#: src/setting-page/fieldset/UpdatesFieldset.jsx:49
-msgid "Updates"
 msgstr ""
 
 #: src/setting-page/fieldset/UpdatesFieldset.jsx:66
@@ -778,20 +1141,12 @@ msgstr ""
 msgid "If switched off, notification message will not be shown when update is available."
 msgstr ""
 
-#: src/setting-page/tabs/AdminTab.jsx:53
-msgid "View Transitions"
-msgstr ""
-
 #: src/setting-page/tabs/AdminTab.jsx:57
 msgid "Enable animated page transitions"
 msgstr ""
 
 #: src/setting-page/tabs/AdminTab.jsx:61
 msgid "If switched off, the animated transition between admin page is disabled, and navigation falls back to standard page loads."
-msgstr ""
-
-#: src/setting-page/tabs/AdminTab.jsx:70
-msgid "Footer Text"
 msgstr ""
 
 #: src/setting-page/tabs/AdminTab.jsx:71
@@ -874,10 +1229,6 @@ msgstr ""
 msgid "Please be cautious when changing these settings as they can affect the functionality of the site."
 msgstr ""
 
-#: src/setting-page/tabs/AdvancedTab.jsx:31
-msgid "Mailing"
-msgstr ""
-
 #: src/setting-page/tabs/AdvancedTab.jsx:32
 msgid "Enable sending emails"
 msgstr ""
@@ -914,10 +1265,6 @@ msgstr ""
 msgid "When disabling this feature, it is recommended to set up a server cron job as the replacement to trigger WP-Cron."
 msgstr ""
 
-#: src/setting-page/tabs/GeneralTab.jsx:33
-msgid "Block-based Widgets"
-msgstr ""
-
 #: src/setting-page/tabs/GeneralTab.jsx:37
 msgid "Enable the block-based widgets"
 msgstr ""
@@ -928,10 +1275,6 @@ msgstr ""
 
 #: src/setting-page/tabs/GeneralTab.jsx:47
 msgid "The current theme in-use does not support block-based widgets."
-msgstr ""
-
-#: src/setting-page/tabs/GeneralTab.jsx:60
-msgid "Post Embed"
 msgstr ""
 
 #: src/setting-page/tabs/GeneralTab.jsx:61
@@ -948,10 +1291,6 @@ msgstr ""
 
 #: src/setting-page/tabs/GeneralTab.jsx:81
 msgid "If switched off, other sites will not be able to embed content from your site, and vice-versa."
-msgstr ""
-
-#: src/setting-page/tabs/GeneralTab.jsx:89
-msgid "Self-ping"
 msgstr ""
 
 #: src/setting-page/tabs/GeneralTab.jsx:90
@@ -974,10 +1313,6 @@ msgstr ""
 msgid "However, WordPress also sends pingbacks for internal links within the same site by default, which can result in unnecessary and sometimes annoying self-pings. Disabling self-pingbacks can help keep your comments section clean and relevant."
 msgstr ""
 
-#: src/setting-page/tabs/GeneralTab.jsx:124
-msgid "Feeds"
-msgstr ""
-
 #: src/setting-page/tabs/GeneralTab.jsx:125
 msgid "Enable RSS feeds"
 msgstr ""
@@ -992,10 +1327,6 @@ msgstr ""
 
 #: src/setting-page/tabs/GeneralTab.jsx:142
 msgid "Disabling feeds can help prevent content scraping and reduce server load."
-msgstr ""
-
-#: src/setting-page/tabs/MediaTab.jsx:17
-msgid "Attachment Page"
 msgstr ""
 
 #: src/setting-page/tabs/MediaTab.jsx:21
@@ -1022,10 +1353,6 @@ msgstr ""
 msgid "When the attachment page is disabled, it will automatically redirect visitors to the homepage when they try to access it."
 msgstr ""
 
-#: src/setting-page/tabs/MediaTab.jsx:61
-msgid "Attachment Slug"
-msgstr ""
-
 #: src/setting-page/tabs/MediaTab.jsx:65
 msgid "Enable default media file slug"
 msgstr ""
@@ -1042,10 +1369,6 @@ msgstr ""
 msgid "When disabled, WordPress will generate a random slug for the attachment page."
 msgstr ""
 
-#: src/setting-page/tabs/MediaTab.jsx:93
-msgid "Media Infinite Scroll"
-msgstr ""
-
 #: src/setting-page/tabs/MediaTab.jsx:97
 msgid "Enable the infinite scroll on the media library"
 msgstr ""
@@ -1056,10 +1379,6 @@ msgstr ""
 
 #: src/setting-page/tabs/MediaTab.jsx:108
 msgid "Starting with WordPress 5.8, infinite scrolling is disabled by default in the Media Library. This setting allows you to reenable it."
-msgstr ""
-
-#: src/setting-page/tabs/SecurityTab.jsx:24
-msgid "File Editor"
 msgstr ""
 
 #: src/setting-page/tabs/SecurityTab.jsx:25
@@ -1094,10 +1413,6 @@ msgstr ""
 msgid "However, due to security vulnerabilities, it's generally recommended to disable it in favor of the more secure WordPress REST API."
 msgstr ""
 
-#: src/setting-page/tabs/SecurityTab.jsx:92
-msgid "API Authentication"
-msgstr ""
-
 #: src/setting-page/tabs/SecurityTab.jsx:96
 msgid "Enable REST API Authentication"
 msgstr ""
@@ -1118,20 +1433,12 @@ msgstr ""
 msgid "Settings to manage password policy on your site."
 msgstr ""
 
-#: src/setting-page/tabs/SecurityTab.jsx:127
-msgid "Password Reset"
-msgstr ""
-
 #: src/setting-page/tabs/SecurityTab.jsx:128
 msgid "Enable Password Reset"
 msgstr ""
 
 #: src/setting-page/tabs/SecurityTab.jsx:132
 msgid "If switched off, users will not be able to reset their passwords."
-msgstr ""
-
-#: src/setting-page/tabs/SecurityTab.jsx:140
-msgid "Application Passwords"
 msgstr ""
 
 #: src/setting-page/tabs/SecurityTab.jsx:144
@@ -1154,20 +1461,12 @@ msgstr ""
 msgid "If you don't use any third-party applications that require this feature, it's generally safe to disable it."
 msgstr ""
 
-#: src/setting-page/tabs/SiteTab.jsx:16
-msgid "Search"
-msgstr ""
-
 #: src/setting-page/tabs/SiteTab.jsx:17
 msgid "Enable public content search"
 msgstr ""
 
 #: src/setting-page/tabs/SiteTab.jsx:21
 msgid "If switched off, the end users will not be able to use search to find posts, pages, or other content on the site."
-msgstr ""
-
-#: src/setting-page/tabs/SiteTab.jsx:30
-msgid "Sitemap"
 msgstr ""
 
 #: src/setting-page/tabs/SiteTab.jsx:31
@@ -1194,10 +1493,6 @@ msgstr ""
 msgid "Settings to control the scripts, styles, and images loaded on the site."
 msgstr ""
 
-#: src/setting-page/tabs/SiteTab.jsx:68
-msgid "Emojis"
-msgstr ""
-
 #: src/setting-page/tabs/SiteTab.jsx:69
 msgid "Enable the built-in emojis"
 msgstr ""
@@ -1208,10 +1503,6 @@ msgstr ""
 
 #: src/setting-page/tabs/SiteTab.jsx:77
 msgid "While Emojis are fun, if you're not using it in your posts or pages, you might want to consider disabling them to reduce the number of requests from the additional scripts and styles require to load them."
-msgstr ""
-
-#: src/setting-page/tabs/SiteTab.jsx:85
-msgid "Scripts Version"
 msgstr ""
 
 #: src/setting-page/tabs/SiteTab.jsx:89
@@ -1242,10 +1533,6 @@ msgstr ""
 msgid "Settings to control the metadata added in the HTML document head section of the site."
 msgstr ""
 
-#: src/setting-page/tabs/SiteTab.jsx:132
-msgid "RSD Link"
-msgstr ""
-
 #: src/setting-page/tabs/SiteTab.jsx:133
 msgid "Enable RSD link"
 msgstr ""
@@ -1262,10 +1549,6 @@ msgstr ""
 msgid "Note that this action only removes the link itself, not the underlying RSD endpoint. To fully disable the endpoint, you can turn off XML-RPC from \"Security › XML-RPC\"."
 msgstr ""
 
-#: src/setting-page/tabs/SiteTab.jsx:162
-msgid "Generator Tag"
-msgstr ""
-
 #: src/setting-page/tabs/SiteTab.jsx:163
 msgid "Add the generator meta tag"
 msgstr ""
@@ -1280,10 +1563,6 @@ msgstr ""
 
 #: src/setting-page/tabs/SiteTab.jsx:180
 msgid "Removing this tag can help protect your site from such threats."
-msgstr ""
-
-#: src/setting-page/tabs/SiteTab.jsx:191
-msgid "Shortlink"
 msgstr ""
 
 #: src/setting-page/tabs/SiteTab.jsx:192
