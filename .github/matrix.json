@@ -1,0 +1,40 @@
+{
+	"full": {
+		"php": [
+			"7.4",
+			"8.0",
+			"8.1",
+			"8.2",
+			"8.3",
+			"8.4",
+			"8.5",
+			"8.6"
+		],
+		"wp": [
+			"latest",
+			"wordpress-6.6.12"
+		],
+		"exclude": [
+			{
+				"php-version": "8.6",
+				"wp-version": "wordpress-6.6.12"
+			}
+		]
+	},
+	"fast": {
+		"php": [
+			"7.4",
+			"8.6"
+		],
+		"wp": [
+			"latest",
+			"wordpress-6.6.12"
+		],
+		"exclude": [
+			{
+				"php-version": "8.6",
+				"wp-version": "wordpress-6.6.12"
+			}
+		]
+	}
+}
