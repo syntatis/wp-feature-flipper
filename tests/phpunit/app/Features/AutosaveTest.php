@@ -11,10 +11,12 @@ use Syntatis\FeatureFlipper\Features\Autosave;
 use Syntatis\FeatureFlipper\Helpers\Option;
 use Syntatis\FeatureFlipper\InlineData;
 use Syntatis\Tests\WPTestCase;
-use WP_Scripts;
 
+use function add_post_type_support;
+use function function_exists;
+use function get_post_types_by_support;
 use function implode;
-use function is_object;
+use function post_type_supports;
 
 use const PHP_INT_MAX;
 use const PHP_VERSION_ID;
@@ -25,10 +27,6 @@ use const PHP_VERSION_ID;
  */
 class AutosaveTest extends WPTestCase
 {
-	/**
-	 * Stores the original `WP_Scripts` instance.
-	 */
-	private ?WP_Scripts $wpScripts;
 	private Hook $hook;
 	private Autosave $instance;
 
@@ -36,9 +34,6 @@ class AutosaveTest extends WPTestCase
 	public function set_up(): void
 	{
 		parent::set_up();
-
-		$wpScripts = $GLOBALS['wp_scripts'] ?? null;
-		$this->wpScripts = is_object($wpScripts) ? clone $wpScripts : null;
 
 		$this->hook = new Hook();
 		$this->instance = new Autosave();
@@ -60,19 +55,29 @@ class AutosaveTest extends WPTestCase
 		unset($_GET['tab']);
 
 		parent::tear_down();
-
-		// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
-		$GLOBALS['wp_scripts'] = $this->wpScripts;
 	}
 
 	/** @testdox should have the callbacks attached to hooks */
 	public function testHook(): void
 	{
 		$this->assertSame(PHP_INT_MAX, $this->hook->hasAction('init', [$this->instance, 'deregisterScripts']));
+		$this->assertSame(PHP_INT_MAX, $this->hook->hasAction('init', [$this->instance, 'removePostTypeSupport']));
+		$this->assertSame(PHP_INT_MAX, $this->hook->hasAction('admin_init', [$this->instance, 'removeHeartbeatAutosave']));
 		$this->assertSame(PHP_INT_MAX, $this->hook->hasFilter('block_editor_settings_all', [$this->instance, 'filterBlockEditorSettings']));
-		$this->assertSame(PHP_INT_MAX, $this->hook->hasAction('enqueue_block_editor_assets', [$this->instance, 'clearLocalAutosaveStorage']));
 		$this->assertSame(10, $this->hook->hasFilter(Option::hook('sanitize:autosave_interval'), [$this->instance, 'sanitize']));
 		$this->assertInstanceOf(InlineDataProvider::class, $this->instance);
+	}
+
+	/** @testdox should not clear browser autosave backups when the feature is off */
+	public function testNoLocalAutosaveStorageClearing(): void
+	{
+		Option::update('autosave', false);
+
+		do_action('enqueue_block_editor_assets');
+
+		$data = implode('', (array) wp_scripts()->get_data('wp-edit-post', 'after'));
+
+		$this->assertStringNotContainsString('wp-autosave-', $data);
 	}
 
 	/** @testdox should default to the WordPress interval of 60 seconds */
@@ -108,6 +113,67 @@ class AutosaveTest extends WPTestCase
 		$this->assertFalse(wp_script_is('autosave', 'registered'));
 	}
 
+	/** @testdox should remove the "autosave" post type support when the feature is off */
+	public function testRemovePostTypeSupportWhenDisabled(): void
+	{
+		$postTypes = get_post_types_by_support('autosave');
+
+		$this->assertContains('post', $postTypes);
+		$this->assertTrue(post_type_supports('post', 'autosave'));
+
+		Option::update('autosave', false);
+
+		try {
+			$this->instance->removePostTypeSupport();
+
+			foreach ($postTypes as $postType) {
+				$this->assertFalse(post_type_supports($postType, 'autosave'));
+			}
+		} finally {
+			foreach ($postTypes as $postType) {
+				add_post_type_support($postType, 'autosave');
+			}
+		}
+	}
+
+	/** @testdox should keep the "autosave" post type support when the feature is on */
+	public function testKeepPostTypeSupportWhenEnabled(): void
+	{
+		$this->instance->removePostTypeSupport();
+
+		$this->assertTrue(post_type_supports('post', 'autosave'));
+	}
+
+	/** @testdox should remove the Heartbeat autosave handler when the feature is off */
+	public function testRemoveHeartbeatAutosaveWhenDisabled(): void
+	{
+		$this->addHeartbeatAutosave();
+
+		Option::update('autosave', false);
+
+		try {
+			$this->instance->removeHeartbeatAutosave();
+
+			$this->assertFalse(has_filter('heartbeat_received', 'heartbeat_autosave'));
+		} finally {
+			remove_filter('heartbeat_received', 'heartbeat_autosave', 500);
+		}
+	}
+
+	/** @testdox should keep the Heartbeat autosave handler when the feature is on */
+	public function testKeepHeartbeatAutosaveWhenEnabled(): void
+	{
+		$this->addHeartbeatAutosave();
+
+		try {
+			$this->instance->removeHeartbeatAutosave();
+
+			$this->assertSame(500, has_filter('heartbeat_received', 'heartbeat_autosave'));
+		} finally {
+			remove_filter('heartbeat_received', 'heartbeat_autosave', 500);
+		}
+	}
+
 	/** @testdox should keep the block editor settings unchanged when the feature is on */
 	public function testBlockEditorSettingsWhenEnabled(): void
 	{
@@ -130,22 +196,6 @@ class AutosaveTest extends WPTestCase
 			],
 			$this->instance->filterBlockEditorSettings(['someSetting' => 'value']),
 		);
-	}
-
-	/** @testdox should clear the local autosave backups when the feature is off */
-	public function testClearLocalAutosaveStorage(): void
-	{
-		$this->instance->clearLocalAutosaveStorage();
-
-		$onData = implode('', (array) wp_scripts()->get_data('wp-edit-post', 'after'));
-		$this->assertStringNotContainsString('wp-autosave-', $onData);
-
-		Option::update('autosave', false);
-
-		$this->instance->clearLocalAutosaveStorage();
-
-		$offData = implode('', (array) wp_scripts()->get_data('wp-edit-post', 'after'));
-		$this->assertStringContainsString('wp-autosave-', $offData);
 	}
 
 	/** @testdox should add the Autosave values to the inline data */
@@ -226,5 +276,14 @@ class AutosaveTest extends WPTestCase
 		yield 'numeric string' => ['120', 120];
 		yield 'minimum' => [5, 5];
 		yield 'maximum' => [3600, 3600];
+	}
+
+	private function addHeartbeatAutosave(): void
+	{
+		if (! function_exists('heartbeat_autosave')) {
+			require_once ABSPATH . 'wp-admin/includes/misc.php';
+		}
+
+		add_filter('heartbeat_received', 'heartbeat_autosave', 500, 2);
 	}
 }
