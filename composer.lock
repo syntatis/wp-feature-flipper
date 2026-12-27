@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "7e27c0f03544ea30b289f617b2de8f1d",
+    "content-hash": "c84450a2280a48611c364507ae547b72",
     "packages": [
         {
             "name": "adbario/php-dot-notation",
@@ -386,20 +386,20 @@
         },
         {
             "name": "syntatis/codex",
-            "version": "v0.4.0",
+            "version": "v0.5.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/syntatis/codex.git",
-                "reference": "795962378445873788518547e2cf8515a5c08e3e"
+                "reference": "ec3a44181ad17919735d1318cafed34299ea1542"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/syntatis/codex/zipball/795962378445873788518547e2cf8515a5c08e3e",
-                "reference": "795962378445873788518547e2cf8515a5c08e3e",
+                "url": "https://api.github.com/repos/syntatis/codex/zipball/ec3a44181ad17919735d1318cafed34299ea1542",
+                "reference": "ec3a44181ad17919735d1318cafed34299ea1542",
                 "shasum": ""
             },
             "require": {
-                "adbario/php-dot-notation": "^3.3",
+                "adbario/php-dot-notation": "^3.5",
                 "php": "^7.4 || ^8.0",
                 "pimple/pimple": "^3.6"
             },
@@ -407,15 +407,15 @@
                 "dealerdirect/phpcodesniffer-composer-installer": "^1.2",
                 "phpcompatibility/php-compatibility": "^9.3",
                 "phpstan/extension-installer": "^1.4",
-                "phpstan/phpstan": "^2.1",
-                "phpstan/phpstan-phpunit": "^2.0",
+                "phpstan/phpstan": "^2.2",
+                "phpstan/phpstan-phpunit": "^2.1",
                 "phpstan/phpstan-strict-rules": "^2.0",
                 "phpunit/phpunit": "^9.6",
-                "roots/wordpress": "^7.0",
+                "roots/wordpress": "^7.1",
                 "symfony/var-dumper": "^5.4",
-                "syntatis/coding-standard": "^2.0",
+                "syntatis/coding-standard": "^2.1",
                 "szepeviktor/phpstan-wordpress": "^2.0",
-                "wp-phpunit/wp-phpunit": "^7.0",
+                "wp-phpunit/wp-phpunit": "^7.1",
                 "yoast/phpunit-polyfills": "^4.0"
             },
             "type": "library",
@@ -449,10 +449,10 @@
             ],
             "support": {
                 "issues": "https://github.com/syntatis/codex/issues",
-                "source": "https://github.com/syntatis/codex/tree/v0.4.0"
+                "source": "https://github.com/syntatis/codex/tree/v0.5.0"
             },
-            "time": "2026-08-01T10:32:55+00:00",
-            "published-time": "2026-08-01T11:06:25+00:00"
+            "time": "2026-12-27T02:44:10+00:00",
+            "published-time": "2026-12-27T02:45:56+00:00"
         },
         {
             "name": "syntatis/codex-settings-provider",
