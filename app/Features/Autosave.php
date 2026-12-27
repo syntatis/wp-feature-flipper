@@ -15,9 +15,12 @@ use function constant;
 use function ctype_digit;
 use function define;
 use function defined;
+use function get_post_types_by_support;
 use function is_array;
 use function is_int;
 use function is_string;
+use function remove_filter;
+use function remove_post_type_support;
 use function trim;
 
 use const PHP_INT_MAX;
@@ -44,6 +47,8 @@ final class Autosave implements Hookable, InlineDataProvider
 	public function hook(Hook $hook): void
 	{
 		$hook->addAction('init', [$this, 'deregisterScripts'], PHP_INT_MAX);
+		$hook->addAction('init', [$this, 'removePostTypeSupport'], PHP_INT_MAX);
+		$hook->addAction('admin_init', [$this, 'removeHeartbeatAutosave'], PHP_INT_MAX);
 		$hook->addFilter('block_editor_settings_all', [$this, 'filterBlockEditorSettings'], PHP_INT_MAX);
 		$hook->addFilter(Option::hook('sanitize:autosave_interval'), [$this, 'sanitize'], 10, 1);
 
@@ -72,6 +77,44 @@ final class Autosave implements Hookable, InlineDataProvider
 		}
 
 		wp_deregister_script('autosave');
+	}
+
+	/**
+	 * Remove the `autosave` post type support when the feature is off.
+	 *
+	 * WordPress uses this flag to register the REST autosave routes, and
+	 * reports it to the block editor as `supports.autosave`, which is
+	 * used to determine whether the autosave should be enabled for
+	 * the post.
+	 *
+	 * If the feature is off, this support is removed from all post types
+	 * that have it.
+	 */
+	public function removePostTypeSupport(): void
+	{
+		if (Option::isOn('autosave')) {
+			return;
+		}
+
+		foreach (get_post_types_by_support('autosave') as $postType) {
+			remove_post_type_support($postType, 'autosave');
+		}
+	}
+
+	/**
+	 * Remove the Heartbeat autosave handler when the feature is off.
+	 *
+	 * The classic editor autosave script is deregistered, but any client
+	 * sending a request with a `wp_autosave` payload to the Heartbeat
+	 * endpoint will still create an autosave revision.
+	 */
+	public function removeHeartbeatAutosave(): void
+	{
+		if (Option::isOn('autosave')) {
+			return;
+		}
+
+		remove_filter('heartbeat_received', 'heartbeat_autosave', 500);
 	}
 
 	/**
