@@ -120,14 +120,6 @@ final class Autosave implements Hookable, InlineDataProvider
 	/**
 	 * Disable the block editor autosave when the feature is switched off.
 	 *
-	 * Both the server-side autosave and the browser (sessionStorage) autosave
-	 * are disabled. The browser backup is what triggers the "backup of this
-	 * post in your browser" notice, so it must be turned off as well.
-	 *
-	 * Existing backups are left untouched. The editor stores them by post,
-	 * so clearing them on editor load would also discard recoverable work
-	 * for posts the user is not editing.
-	 *
 	 * @param array<string,mixed> $settings The block editor settings.
 	 *
 	 * @return array<string,mixed>
