@@ -2,11 +2,24 @@ name: CI
 
 on:
   workflow_call:
+    inputs:
+      full-matrix:
+        type: boolean
+        description: "Run full test matrix across all supported PHP and WordPress versions"
+        default: true
+        required: false
   workflow_dispatch:
+    inputs:
+      full-matrix:
+        type: boolean
+        description: "Run full test matrix across all supported PHP and WordPress versions"
+        default: true
+        required: false
   pull_request:
     branches:
       - main
     paths:
+      - ".github/tests.json"
       - ".github/workflows/ci.yml"
       - "**.php"
       - "composer.json"
@@ -67,8 +80,46 @@ jobs:
       - name: Analyze source code
         run: composer analyze
 
+  matrix:
+    runs-on: ubuntu-latest
+    name: Matrix
+    outputs:
+      php-versions: ${{ steps.matrix.outputs.php-versions }}
+      wp-versions: ${{ steps.matrix.outputs.wp-versions }}
+      exclude: ${{ steps.matrix.outputs.exclude }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Determine test matrix
+        id: matrix
+        env:
+          FULL_MATRIX: ${{ inputs.full-matrix }}
+        run: |
+          # Release branches (release/v*) use the full matrix. Regular pull
+          # requests run a fast subset for quicker feedback.
+          EVENT_NAME="${{ github.event_name }}"
+          HEAD_REF="${{ github.head_ref }}"
+
+          if [ "$EVENT_NAME" = "pull_request" ] && [[ ! "$HEAD_REF" =~ ^release/ ]]; then
+            MODE="fast"
+          elif [ "$FULL_MATRIX" = "false" ]; then
+            MODE="fast"
+          else
+            MODE="full"
+          fi
+
+          echo "Running matrix mode: $MODE"
+          echo "php-versions=$(jq -c --arg m "$MODE" '.[$m].php' .github/tests.json)" >> "$GITHUB_OUTPUT"
+          echo "wp-versions=$(jq -c --arg m "$MODE" '.[$m].wp' .github/tests.json)" >> "$GITHUB_OUTPUT"
+          echo "exclude=$(jq -c --arg m "$MODE" '.[$m].exclude // []' .github/tests.json)" >> "$GITHUB_OUTPUT"
+
   test:
-    needs: [typo, lint, analyze]
+    needs:
+      - "typo"
+      - "lint"
+      - "analyze"
+      - "matrix"
     runs-on: ubuntu-latest
     name: Test
 
@@ -76,22 +127,9 @@ jobs:
       fail-fast: true
       max-parallel: 4
       matrix:
-        php-version:
-          - "7.4"
-          - "8.0"
-          - "8.1"
-          - "8.2"
-          - "8.3"
-          - "8.4"
-          - "8.5"
-          - "8.6"
-        wp-version:
-          - "latest"
-          - "wordpress-6.6.12"
-        exclude:
-          # WordPress 6.6 uses APIs deprecated in PHP 8.6, such as spl_object_hash().
-          - php-version: "8.6"
-            wp-version: "wordpress-6.6.12"
+        php-version: ${{ fromJSON(needs.matrix.outputs.php-versions) }}
+        wp-version: ${{ fromJSON(needs.matrix.outputs.wp-versions) }}
+        exclude: ${{ fromJSON(needs.matrix.outputs.exclude) }}
 
     steps:
       - name: Checkout code
