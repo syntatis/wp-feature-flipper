@@ -31,6 +31,10 @@ class UpdatesTest extends WPTestCase
 		require_once ABSPATH . 'wp-admin/includes/class-wp-automatic-updater.php';
 
 		$this->hook = new Hook();
+
+		// Isolate the feature from the test environment's updater filter.
+		$this->hook->removeFilter('automatic_updater_disabled', '__return_true');
+
 		$this->instance = new Updates();
 		$this->instance->hook($this->hook);
 	}
