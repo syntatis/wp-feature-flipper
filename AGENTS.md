@@ -63,6 +63,11 @@ The plugin is built on the [Codex framework](https://github.com/syntatis/codex) 
   - Check capabilities and nonces where applicable.
   - Prefer WordPress APIs for URLs, redirects, options, hooks, and plugin metadata.
 - Validate data at the boundary and escape only when emitting output.
+- Treat values received by WordPress hook callbacks as untrusted. WordPress
+  hooks are not strict type boundaries, and other plugins can change filtered
+  values or pass unexpected action arguments. Accept mixed values where needed,
+  validate them at runtime before use, and return the original filtered value
+  unchanged when it cannot be handled safely.
 
 ### Error handling
 

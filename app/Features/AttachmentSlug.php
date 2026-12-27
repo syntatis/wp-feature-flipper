@@ -21,11 +21,6 @@ final class AttachmentSlug implements Hookable
 	/**
 	 * Replace the attachment slug with a deterministic UUID.
 	 *
-	 * The filter arguments come from WordPress and may be altered
-	 * by other plugins, so the values are validated before use.
-	 * The original slug is returned unchanged when the arguments
-	 * cannot be handled.
-	 *
 	 * @param mixed $slug
 	 * @param mixed $id
 	 * @param mixed $status
