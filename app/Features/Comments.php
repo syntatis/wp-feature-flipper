@@ -18,6 +18,7 @@ use WP_REST_Request;
 
 use function in_array;
 use function is_array;
+use function is_bool;
 use function is_int;
 use function is_numeric;
 use function is_readable;
@@ -88,9 +89,10 @@ final class Comments implements Hookable
 		}
 	}
 
-	public function removePostMetabox(string $postType): void
+	/** @param mixed $postType The post type identifier. */
+	public function removePostMetabox($postType): void
 	{
-		if (in_array($postType, self::EXCLUDE_POST_TYPES, true)) {
+		if (! is_string($postType) || in_array($postType, self::EXCLUDE_POST_TYPES, true)) {
 			return;
 		}
 
@@ -121,8 +123,13 @@ final class Comments implements Hookable
 		remove_submenu_page('options-general.php', 'options-discussion.php');
 	}
 
-	public function removeAdminBarMenu(WP_Admin_Bar $wpAdminBar): void
+	/** @param mixed $wpAdminBar The admin bar instance. */
+	public function removeAdminBarMenu($wpAdminBar): void
 	{
+		if (! $wpAdminBar instanceof WP_Admin_Bar) {
+			return;
+		}
+
 		$wpAdminBar->remove_node('comments');
 	}
 
@@ -177,12 +184,16 @@ final class Comments implements Hookable
 	/**
 	 * @see https://github.com/WordPress/WordPress/blob/mster/wp-includes/class-wp-xmlrpc-server.php#L70 For the full list of XML-RPC methods.
 	 *
-	 * @param array<string,string> $methods
+	 * @param mixed $methods
 	 *
-	 * @return array<string,string>
+	 * @return mixed
 	 */
-	public function filterXmlrpcMethods(array $methods): array
+	public function filterXmlrpcMethods($methods)
 	{
+		if (! is_array($methods)) {
+			return $methods;
+		}
+
 		unset($methods['wp.deleteComment']);
 		unset($methods['wp.editComment']);
 		unset($methods['wp.getComment']);
@@ -203,12 +214,16 @@ final class Comments implements Hookable
 	 * working. This filter prevents comments on any other post type
 	 * from being listed.
 	 *
-	 * @param array<string,mixed> $args Arguments for `WP_Comment_Query`.
+	 * @param mixed $args Arguments for `WP_Comment_Query`.
 	 *
-	 * @return array<string,mixed>
+	 * @return mixed
 	 */
-	public function filterRestCommentQuery(array $args): array
+	public function filterRestCommentQuery($args)
 	{
+		if (! is_array($args)) {
+			return $args;
+		}
+
 		$args['post_type'] = self::EXCLUDE_POST_TYPES;
 
 		return $args;
@@ -221,15 +236,19 @@ final class Comments implements Hookable
 	 * post types remain accessible. All other comment requests will
 	 * be rejected before the REST controller handles them.
 	 *
-	 * @param mixed                         $response
-	 * @param array<string,mixed>           $handler
-	 * @param WP_REST_Request<array<mixed>> $request
+	 * @param mixed $response
+	 * @param mixed $handler
+	 * @param mixed $request
 	 *
 	 * @return mixed
 	 */
-	public function filterRestRequest($response, array $handler, WP_REST_Request $request)
+	public function filterRestRequest($response, $handler, $request)
 	{
 		if (is_wp_error($response)) {
+			return $response;
+		}
+
+		if (! is_array($handler) || ! $request instanceof WP_REST_Request) {
 			return $response;
 		}
 
@@ -294,12 +313,17 @@ final class Comments implements Hookable
 	}
 
 	/**
-	 * @param array<int>|array<WP_Comment>|null $comments
+	 * @param mixed $comments
+	 * @param mixed $query
 	 *
-	 * @return array<int>|array<WP_Comment>|null
+	 * @return mixed
 	 */
-	public function filterCommentsPreQuery(?array $comments, WP_Comment_Query $query): ?array
+	public function filterCommentsPreQuery($comments, $query)
 	{
+		if (! $query instanceof WP_Comment_Query || (! is_array($comments) && $comments !== null)) {
+			return $comments;
+		}
+
 		// phpcs:disable Squiz.NamingConventions.ValidVariableName.MemberNotCamelCaps -- WordPress core variable.
 		$postType = $query->query_vars['post_type'] ?? '';
 		$postId = $query->query_vars['post_id'] ?? 0;
@@ -337,12 +361,19 @@ final class Comments implements Hookable
 	 * Filter the number of comments to show on the "At a glance" widget in the
 	 * Dashboard.
 	 *
-	 * @param object|array<string,int> $count The comment count object or array.
+	 * @param mixed $count  The comment count object or array.
+	 * @param mixed $postId The post ID.
 	 *
-	 * @return object|array<string,int>
+	 * @return mixed
 	 */
-	public function filterCommentsCount($count, int $postId)
+	public function filterCommentsCount($count, $postId)
 	{
+		if (! is_numeric($postId)) {
+			return $count;
+		}
+
+		$postId = (int) $postId;
+
 		if (
 			(Admin::isScreen('dashboard') && $postId === 0) ||
 			! in_array(get_post_type($postId), self::EXCLUDE_POST_TYPES, true)
@@ -365,13 +396,18 @@ final class Comments implements Hookable
 	/**
 	 * Filter the output of comments to be rendered in the theme template.
 	 *
-	 * @param array<WP_Comment> $comments
+	 * @param mixed $comments The comments list.
+	 * @param mixed $postId   The post ID.
 	 *
-	 * @return array<WP_Comment>
+	 * @return mixed
 	 */
-	public function filterCommentsArray(array $comments, int $postId): array
+	public function filterCommentsArray($comments, $postId)
 	{
-		if (! in_array(get_post_type($postId), self::EXCLUDE_POST_TYPES, true)) {
+		if (! is_array($comments) || ! is_numeric($postId)) {
+			return $comments;
+		}
+
+		if (! in_array(get_post_type((int) $postId), self::EXCLUDE_POST_TYPES, true)) {
 			return [];
 		}
 
@@ -380,10 +416,19 @@ final class Comments implements Hookable
 
 	/**
 	 * Filter whether the current post is open for comments.
+	 *
+	 * @param mixed $isOpen Whether comments are open.
+	 * @param mixed $postId The post ID.
+	 *
+	 * @return mixed
 	 */
-	public function filterCommentsOpen(bool $isOpen, int $postId): bool
+	public function filterCommentsOpen($isOpen, $postId)
 	{
-		if (! in_array(get_post_type($postId), self::EXCLUDE_POST_TYPES, true)) {
+		if (! is_bool($isOpen) || ! is_numeric($postId)) {
+			return $isOpen;
+		}
+
+		if (! in_array(get_post_type((int) $postId), self::EXCLUDE_POST_TYPES, true)) {
 			return false;
 		}
 
@@ -392,10 +437,19 @@ final class Comments implements Hookable
 
 	/**
 	 * Filter whether the current post is open for pings.
+	 *
+	 * @param mixed $isOpen Whether pings are open.
+	 * @param mixed $postId The post ID.
+	 *
+	 * @return mixed
 	 */
-	public function filterPingsOpen(bool $isOpen, int $postId): bool
+	public function filterPingsOpen($isOpen, $postId)
 	{
-		if (! in_array(get_post_type($postId), self::EXCLUDE_POST_TYPES, true)) {
+		if (! is_bool($isOpen) || ! is_numeric($postId)) {
+			return $isOpen;
+		}
+
+		if (! in_array(get_post_type((int) $postId), self::EXCLUDE_POST_TYPES, true)) {
 			return false;
 		}
 
@@ -404,13 +458,22 @@ final class Comments implements Hookable
 
 	/**
 	 * Filter the number of comments a post has to show on the theme template.
+	 *
+	 * @param mixed $number The number of comments.
+	 * @param mixed $postId The post ID.
+	 *
+	 * @return mixed
 	 */
-	public function filterGetCommentsNumber(int $number, int $postId): int
+	public function filterGetCommentsNumber($number, $postId)
 	{
-		if (! in_array(get_post_type($postId), self::EXCLUDE_POST_TYPES, true)) {
+		if (! is_numeric($number) || ! is_numeric($postId)) {
+			return $number;
+		}
+
+		if (! in_array(get_post_type((int) $postId), self::EXCLUDE_POST_TYPES, true)) {
 			return 0;
 		}
 
-		return $number;
+		return (int) $number;
 	}
 }

@@ -114,12 +114,16 @@ final class Autosave implements Hookable, InlineDataProvider
 	/**
 	 * Disable the block editor autosave when the feature is switched off.
 	 *
-	 * @param array<string,mixed> $settings The block editor settings.
+	 * @param mixed $settings The block editor settings.
 	 *
-	 * @return array<string,mixed>
+	 * @return mixed
 	 */
-	public function filterBlockEditorSettings(array $settings): array
+	public function filterBlockEditorSettings($settings)
 	{
+		if (! is_array($settings)) {
+			return $settings;
+		}
+
 		if (Option::isOn('autosave')) {
 			return $settings;
 		}

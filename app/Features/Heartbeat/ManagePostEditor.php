@@ -9,6 +9,7 @@ use SFFV\Codex\Foundation\Hooks\Hook;
 use Syntatis\FeatureFlipper\Helpers\Admin;
 use Syntatis\FeatureFlipper\Helpers\Option;
 
+use function is_array;
 use function is_numeric;
 
 use const PHP_INT_MAX;
@@ -51,12 +52,16 @@ final class ManagePostEditor implements Hookable
 	/**
 	 * Filter the Heartbeat settings for the post editor area.
 	 *
-	 * @param array<string,mixed> $settings
+	 * @param mixed $settings
 	 *
-	 * @return array<string,mixed>
+	 * @return mixed
 	 */
-	public function filterSettings(array $settings): array
+	public function filterSettings($settings)
 	{
+		if (! is_array($settings)) {
+			return $settings;
+		}
+
 		if (
 			! self::isPostEditor() ||
 			! Option::isOn('heartbeat_post_editor')

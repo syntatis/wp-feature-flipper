@@ -9,6 +9,8 @@ use SFFV\Codex\Foundation\Hooks\Hook;
 use SFFV\Symfony\Component\Uid\Uuid;
 use Throwable;
 
+use function is_string;
+
 final class AttachmentSlug implements Hookable
 {
 	public function hook(Hook $hook): void
@@ -16,8 +18,22 @@ final class AttachmentSlug implements Hookable
 		$hook->addFilter('wp_unique_post_slug', [self::class, 'generateUuid'], 99, 4);
 	}
 
-	public static function generateUuid(string $slug, string $id, string $status, string $type): string
+	/**
+	 * Replace the attachment slug with a deterministic UUID.
+	 *
+	 * @param mixed $slug
+	 * @param mixed $id
+	 * @param mixed $status
+	 * @param mixed $type
+	 *
+	 * @return mixed
+	 */
+	public static function generateUuid($slug, $id, $status, $type)
 	{
+		if (! is_string($slug) || ! is_string($type)) {
+			return $slug;
+		}
+
 		if ($type !== 'attachment' || Uuid::isValid($slug)) {
 			return $slug;
 		}

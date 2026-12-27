@@ -16,6 +16,7 @@ use Syntatis\FeatureFlipper\Helpers\Option;
 use WP_Scripts;
 
 use function array_diff;
+use function is_string;
 
 final class Site implements Hookable, Extendable
 {
@@ -38,13 +39,17 @@ final class Site implements Hookable, Extendable
 		}
 
 		if (! Option::isOn('scripts_version')) {
-			$callback = static fn (string $src): string => remove_query_arg('ver', $src);
+			$callback = static fn ($src) => is_string($src) ? remove_query_arg('ver', $src) : $src;
 
 			$hook->addFilter('script_loader_src', $callback);
 			$hook->addFilter('style_loader_src', $callback);
 		}
 
-		$hook->addAction('wp_default_scripts', static function (WP_Scripts $scripts): void {
+		$hook->addAction('wp_default_scripts', static function ($scripts): void {
+			if (! $scripts instanceof WP_Scripts) {
+				return;
+			}
+
 			if (! Option::isOn('jquery_migrate')) {
 				$jquery = $scripts->query('jquery', 'registered');
 

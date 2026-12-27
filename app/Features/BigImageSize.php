@@ -74,11 +74,11 @@ final class BigImageSize implements Hookable
 	 *
 	 * @see https://developer.wordpress.org/reference/hooks/big_image_size_threshold/
 	 *
-	 * @param int $threshold The threshold value in pixels. Default 2560.
+	 * @param mixed $threshold The threshold value in pixels. Default 2560.
 	 *
-	 * @return int|false The filtered threshold value, or `false` to disable the scaling.
+	 * @return mixed The filtered threshold value, or `false` to disable the scaling.
 	 */
-	public function filterBigImageSizeThreshold(int $threshold)
+	public function filterBigImageSizeThreshold($threshold)
 	{
 		// When disabled, return `false` so WordPress does not scale large images.
 		if (! Option::isOn('big_image_size')) {

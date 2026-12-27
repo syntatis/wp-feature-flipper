@@ -9,7 +9,9 @@ use SFFV\Codex\Foundation\Hooks\Hook;
 use Syntatis\FeatureFlipper\Helpers\Option;
 
 use function intval;
+use function is_bool;
 use function is_numeric;
+use function is_string;
 
 use const PHP_INT_MAX;
 
@@ -73,12 +75,14 @@ final class LazyLoading implements Hookable
 	 * opt an element out. Other tag names are left untouched so the
 	 * plugin only manages what it exposes in the settings.
 	 *
-	 * @param bool   $enabled Whether to add the `loading` attribute.
-	 * @param string $tagName The tag name, e.g. `img` or `iframe`.
+	 * @param mixed $enabled Whether to add the `loading` attribute.
+	 * @param mixed $tagName The tag name, e.g. `img` or `iframe`.
+	 *
+	 * @return mixed
 	 */
-	public function filterLazyLoadingEnabled(bool $enabled, string $tagName): bool
+	public function filterLazyLoadingEnabled($enabled, $tagName)
 	{
-		if ($tagName !== 'img' && $tagName !== 'iframe') {
+		if (! is_string($tagName) || ($tagName !== 'img' && $tagName !== 'iframe')) {
 			return $enabled;
 		}
 
@@ -88,7 +92,15 @@ final class LazyLoading implements Hookable
 
 		$option = $tagName === 'img' ? 'lazy_loading_images' : 'lazy_loading_iframes';
 
-		return $enabled && Option::isOn($option);
+		if (! Option::isOn($option)) {
+			return false;
+		}
+
+		if (! is_bool($enabled)) {
+			return $enabled;
+		}
+
+		return $enabled;
 	}
 
 	/**
@@ -99,9 +111,11 @@ final class LazyLoading implements Hookable
 	 * the WordPress default or what another plugin has set. A custom
 	 * threshold takes precedence over the other filters.
 	 *
-	 * @param int $threshold The number of content media elements to not lazy-load. Default 3.
+	 * @param mixed $threshold The number of content media elements to not lazy-load. Default 3.
+	 *
+	 * @return mixed
 	 */
-	public function filterOmitLoadingAttrThreshold(int $threshold): int
+	public function filterOmitLoadingAttrThreshold($threshold)
 	{
 		if (! Option::isOn('lazy_loading') || ! Option::isOn('lazy_loading_threshold_enabled')) {
 			return $threshold;

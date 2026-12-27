@@ -179,4 +179,11 @@ class ManageCoreTest extends WPTestCase
 		// phpcs:ignore Squiz.NamingConventions.ValidVariableName.MemberNotCamelCaps -- WordPress convention.
 		$this->assertSame($GLOBALS['wp_version'], $cache->version_checked);
 	}
+
+	/** @testdox should ignore filter values with unexpected types */
+	public function testFilterUnexpectedTypes(): void
+	{
+		$this->assertSame('invalid', $this->instance->filterScheduleEvent('invalid'));
+		$this->assertSame('invalid', $this->instance->filterSiteStatusTests('invalid'));
+	}
 }

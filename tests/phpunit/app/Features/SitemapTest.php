@@ -69,6 +69,12 @@ final class SitemapTest extends WPTestCase
 		$this->assertFalse(apply_filters('wp_sitemaps_enabled', true));
 	}
 
+	/** @testdox should not fail when another filter returns a non-boolean value */
+	public function testFilterUnexpectedType(): void
+	{
+		$this->assertSame(['invalid'], apply_filters('wp_sitemaps_enabled', ['invalid']));
+	}
+
 	/** @testdox should add the Sitemap state to the inline data of the "site" tab */
 	public function testInlineData(): void
 	{

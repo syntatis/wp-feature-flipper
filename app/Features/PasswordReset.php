@@ -9,6 +9,7 @@ use SFFV\Codex\Foundation\Hooks\Hook;
 use Syntatis\FeatureFlipper\Helpers\URL;
 
 use function function_exists;
+use function is_string;
 use function trim;
 
 final class PasswordReset implements Hookable
@@ -20,8 +21,19 @@ final class PasswordReset implements Hookable
 		$hook->addFilter('gettext', [self::class, 'removeLostPasswordText']);
 	}
 
-	public static function removeLostPasswordText(string $text): string
+	/**
+	 * Remove the lost password text from the login form.
+	 *
+	 * @param mixed $text The translated text.
+	 *
+	 * @return mixed
+	 */
+	public static function removeLostPasswordText($text)
 	{
+		if (! is_string($text)) {
+			return $text;
+		}
+
 		if ($text === 'Lost your password?') {
 			$text = '';
 		}

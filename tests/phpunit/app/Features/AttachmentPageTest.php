@@ -10,6 +10,7 @@ use Syntatis\FeatureFlipper\Features\AttachmentPage;
 use Syntatis\FeatureFlipper\Helpers\Option;
 use Syntatis\Tests\WPTestCase;
 
+use function apply_filters;
 use function in_array;
 use function version_compare;
 
@@ -91,5 +92,18 @@ class AttachmentPageTest extends WPTestCase
 		$this->assertTrue(Option::update('attachment_page', false));
 		$this->assertFalse(Option::isOn('attachment_page'));
 		$this->assertEquals('0', get_option('wp_attachment_pages_enabled'));
+	}
+
+	/** @testdox should leave values with unexpected types unchanged */
+	public function testFiltersIgnoreUnexpectedTypes(): void
+	{
+		$this->assertSame(
+			['invalid'],
+			apply_filters('attachment_link', ['invalid'], 0),
+		);
+		$this->assertSame(
+			['invalid'],
+			apply_filters('redirect_canonical', ['invalid']),
+		);
 	}
 }

@@ -11,6 +11,8 @@ use Syntatis\FeatureFlipper\Features\Updates\Helpers\Updates;
 use Syntatis\FeatureFlipper\Helpers\NativeConstant;
 use Syntatis\FeatureFlipper\Helpers\Option;
 
+use function is_array;
+use function is_object;
 use function property_exists;
 use function time;
 
@@ -79,10 +81,16 @@ final class ManageCore implements Hookable
 	/**
 	 * Prevent the Core update check from being scheduled.
 	 *
-	 * @return object|false
+	 * @param mixed $event The scheduled event.
+	 *
+	 * @return mixed
 	 */
-	public function filterScheduleEvent(object $event)
+	public function filterScheduleEvent($event)
 	{
+		if (! is_object($event)) {
+			return $event;
+		}
+
 		if (property_exists($event, 'hook') && $event->hook === 'wp_version_check') {
 			return false;
 		}
@@ -98,14 +106,23 @@ final class ManageCore implements Hookable
 	 * will remove them from the report since the Core update is disabled
 	 * intentionally.
 	 *
-	 * @param array<string,array<string,mixed>> $tests
+	 * @param mixed $tests The Site Health tests.
 	 *
-	 * @return array<string,array<string,mixed>>
+	 * @return mixed
 	 */
-	public function filterSiteStatusTests(array $tests): array
+	public function filterSiteStatusTests($tests)
 	{
-		unset($tests['async']['background_updates']);
-		unset($tests['direct']['plugin_theme_auto_updates']);
+		if (! is_array($tests)) {
+			return $tests;
+		}
+
+		if (isset($tests['async']) && is_array($tests['async'])) {
+			unset($tests['async']['background_updates']);
+		}
+
+		if (isset($tests['direct']) && is_array($tests['direct'])) {
+			unset($tests['direct']['plugin_theme_auto_updates']);
+		}
 
 		return $tests;
 	}

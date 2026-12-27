@@ -8,7 +8,9 @@ use SFFV\Codex\Contracts\Hookable;
 use SFFV\Codex\Foundation\Hooks\Hook;
 use Syntatis\FeatureFlipper\Helpers\Option;
 
+use function is_array;
 use function is_numeric;
+use function is_string;
 use function mb_strlen;
 use function strip_tags;
 
@@ -35,18 +37,24 @@ final class CommentLength implements Hookable
 	 *
 	 * @see https://developer.wordpress.org/reference/hooks/preprocess_comment/
 	 *
-	 * @param array{comment_content?:string|null} $commentData The comment data.
+	 * @param mixed $commentData The comment data.
 	 *
-	 * @return array{comment_content?:string|null} The filtered comment data.
+	 * @return mixed The filtered comment data.
 	 */
-	public function filterPreprocessComment(array $commentData = []): array
+	public function filterPreprocessComment($commentData = [])
 	{
-		if (! isset($commentData['comment_content'])) {
+		if (! is_array($commentData) || ! isset($commentData['comment_content'])) {
+			return $commentData;
+		}
+
+		$commentContent = $commentData['comment_content'];
+
+		if (! is_string($commentContent)) {
 			return $commentData;
 		}
 
 		$length = mb_strlen(
-			strip_tags($commentData['comment_content']),
+			strip_tags($commentContent),
 			get_bloginfo('charset'),
 		);
 

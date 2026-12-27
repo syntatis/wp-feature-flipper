@@ -192,6 +192,18 @@ class AdminBarTest extends WPTestCase
 		$this->assertArrayNotHasKey('new-content', $nodes);
 	}
 
+	/** @testdox should ignore values with unexpected types */
+	public function testUnexpectedTypes(): void
+	{
+		wp_set_current_user(0);
+
+		$this->assertSame('yes', $this->instance->showAdminBar('yes'));
+		$this->instance->stashOptions('invalid');
+		$this->instance->removeNodes('invalid');
+		$this->instance->addMyAccountNode('invalid');
+		$this->instance->addEnvironmentTypeNode('invalid');
+	}
+
 	private static function setUpAdmin(): void
 	{
 		wp_set_current_user(self::factory()->user->create(['role' => 'administrator']));

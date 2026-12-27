@@ -112,6 +112,15 @@ class GutenbergTest extends WPTestCase
 		$this->assertFalse($this->instance->filterUseBlockEditorForPost(true, $postId));
 	}
 
+	/** @testdox should ignore values with unexpected types */
+	public function testUnexpectedTypes(): void
+	{
+		$postId = self::factory()->post->create();
+
+		$this->assertSame('invalid', $this->instance->filterUseBlockEditorForPost('invalid', $postId));
+		$this->instance->stashOptions('invalid');
+	}
+
 	/**
 	 * @dataProvider dataStashOptions
 	 * @testdox should update the stash option

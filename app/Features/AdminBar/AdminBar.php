@@ -68,10 +68,14 @@ final class AdminBar implements Hookable, InlineDataProvider
 		$hook->addAction('admin_bar_menu', [$this, 'addEnvironmentTypeNode']);
 	}
 
-	/** @param array<string> $options List of option names that have been updated. */
-	public function stashOptions(array $options): void
+	/**
+	 * Stash the admin bar menu when the option changes.
+	 *
+	 * @param mixed $options List of option names that have been updated.
+	 */
+	public function stashOptions($options): void
 	{
-		if (! in_array(Option::name('admin_bar_menu'), $options, true)) {
+		if (! is_array($options) || ! in_array(Option::name('admin_bar_menu'), $options, true)) {
 			return;
 		}
 
@@ -131,8 +135,13 @@ final class AdminBar implements Hookable, InlineDataProvider
 		);
 	}
 
-	public function removeNodes(WP_Admin_Bar $wpAdminBar): void
+	/** @param mixed $wpAdminBar The admin bar instance. */
+	public function removeNodes($wpAdminBar): void
 	{
+		if (! $wpAdminBar instanceof WP_Admin_Bar) {
+			return;
+		}
+
 		$adminBarMenu = Option::get('admin_bar_menu');
 
 		if (! is_array($adminBarMenu)) {
@@ -148,8 +157,13 @@ final class AdminBar implements Hookable, InlineDataProvider
 		}
 	}
 
-	public function addMyAccountNode(WP_Admin_Bar $wpAdminBar): void
+	/** @param mixed $wpAdminBar The admin bar instance. */
+	public function addMyAccountNode($wpAdminBar): void
 	{
+		if (! $wpAdminBar instanceof WP_Admin_Bar) {
+			return;
+		}
+
 		$currentUser = wp_get_current_user();
 		$userId = get_current_user_id();
 		$avatar = get_avatar($userId, 26);
@@ -165,8 +179,13 @@ final class AdminBar implements Hookable, InlineDataProvider
 		]);
 	}
 
-	public function addEnvironmentTypeNode(WP_Admin_Bar $wpAdminBar): void
+	/** @param mixed $wpAdminBar The admin bar instance. */
+	public function addEnvironmentTypeNode($wpAdminBar): void
 	{
+		if (! $wpAdminBar instanceof WP_Admin_Bar) {
+			return;
+		}
+
 		$id = $this->appName . '-environment-type';
 		$inlineData = wp_json_encode(['environmentType' => wp_get_environment_type()]);
 		$wpAdminBar->add_node(
@@ -200,9 +219,20 @@ final class AdminBar implements Hookable, InlineDataProvider
 		$wpAdminBar->add_node($myAccNodeDecoded);
 	}
 
-	public function showAdminBar(bool $value): bool
+	/**
+	 * Filter whether the admin bar should be shown.
+	 *
+	 * @param mixed $value The value from previous filters.
+	 *
+	 * @return mixed
+	 */
+	public function showAdminBar($value)
 	{
-		return is_user_logged_in() ? Option::isOn('admin_bar') : $value;
+		if (! is_user_logged_in()) {
+			return $value;
+		}
+
+		return Option::isOn('admin_bar');
 	}
 
 	/** @phpstan-return list<string> */
