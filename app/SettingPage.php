@@ -24,6 +24,8 @@ use function explode;
 use function in_array;
 use function is_array;
 use function is_string;
+use function ob_get_clean;
+use function ob_start;
 use function sprintf;
 use function strip_tags;
 use function trim;
@@ -234,21 +236,18 @@ final class SettingPage implements Hookable
 		$screen->add_help_tab([
 			'id' => $this->appName . '-about',
 			'title' => __('About', 'syntatis-feature-flipper'),
-			'content' => sprintf(
-				<<<'HTML'
-				<p>%s</p>
-				<p>%s</p>
-				<p>%s</p>
-				HTML,
-				sprintf(
-					// translators: %s the link to the plugin page in WordPress.org.
-					__('This setting page is provided by %s plugin.', 'syntatis-feature-flipper'),
-					'<strong><a href="https://wordpress.org/plugins/syntatis-feature-flipper/" target="blank" rel="noopener">Feature Flipper</a></strong>',
-				),
-				__('Here, you can manage some of the core WordPress features like Comments, the Block Editor (Gutenberg), Emojis, XML-RPC, Feeds, Updates, Automatic Updates, Cron, Heartbeat, and more. If you don\'t need certain features, you can easily toggle them off or customize their behavior.', 'syntatis-feature-flipper'),
-				__('The plugin also includes additional utility features, which you can enable or disable as needed in this setting page as well.', 'syntatis-feature-flipper'),
+			'content' => $this->renderView('inc/views/help-about.php'),
+		]);
+
+		$screen->add_help_tab([
+			'id' => $this->appName . '-mcp',
+			'title' => __('MCP', 'syntatis-feature-flipper'),
+			'content' => $this->renderView(
+				'inc/views/help-mcp.php',
+				['namespace' => $this->appName],
 			),
 		]);
+
 		$screen->set_help_sidebar(
 			sprintf(
 				<<<'HTML'
@@ -263,5 +262,18 @@ final class SettingPage implements Hookable
 				'<a href="https://github.com/syntatis/wp-feature-flipper" target="blank" rel="noopener">' . __('Github.com Repository', 'syntatis-feature-flipper') . '</a>',
 			),
 		);
+	}
+
+	/**
+	 * Render a view template and return its markup.
+	 *
+	 * @param array<string,mixed> $args The data exposed to the template.
+	 */
+	private function renderView(string $view, array $args = []): string
+	{
+		ob_start();
+		include App::dir($view);
+
+		return (string) ob_get_clean();
 	}
 }

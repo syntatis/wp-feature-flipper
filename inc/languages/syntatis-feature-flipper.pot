@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-27T15:49:02+00:00\n"
+"POT-Creation-Date: 2026-12-27T16:21:42+00:00\n"
 "Project-Id-Version: Feature Flipper 2.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-feature-flipper\n"
 "X-Domain: syntatis-feature-flipper\n"
@@ -16,7 +16,7 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: syntatis-feature-flipper.php:11
-#: app/Abilities/FeatureAbilities.php:56
+#: app/Abilities/FeatureAbilities.php:54
 msgid "Feature Flipper"
 msgstr ""
 
@@ -40,7 +40,7 @@ msgstr ""
 msgid "https://github.com/tfirdaus"
 msgstr ""
 
-#: app/Abilities/FeatureAbilities.php:57
+#: app/Abilities/FeatureAbilities.php:55
 msgid "Inspect and manage Feature Flipper settings."
 msgstr ""
 
@@ -49,6 +49,7 @@ msgid "List features"
 msgstr ""
 
 #: app/Abilities/FeatureAbilities.php:69
+#: inc/views/help-mcp.php:26
 msgid "Lists the Feature Flipper features with their state, supported options, and whether they can be modified."
 msgstr ""
 
@@ -57,6 +58,7 @@ msgid "Get feature"
 msgstr ""
 
 #: app/Abilities/FeatureAbilities.php:82
+#: inc/views/help-mcp.php:30
 msgid "Retrieves the current configuration of a Feature Flipper feature, including its options, defaults, and locked state."
 msgstr ""
 
@@ -65,6 +67,7 @@ msgid "Update feature"
 msgstr ""
 
 #: app/Abilities/FeatureAbilities.php:96
+#: inc/views/help-mcp.php:34
 msgid "Updates one or more options of a Feature Flipper feature, including enabling or disabling the feature."
 msgstr ""
 
@@ -89,12 +92,12 @@ msgstr ""
 msgid "The feature options must be an object."
 msgstr ""
 
-#: app/Abilities/FeatureAbilities.php:246
-#: app/Abilities/FeatureAbilities.php:264
+#: app/Abilities/FeatureAbilities.php:252
+#: app/Abilities/FeatureAbilities.php:270
 msgid "The feature identifier, for example \"autosave\"."
 msgstr ""
 
-#: app/Abilities/FeatureAbilities.php:271
+#: app/Abilities/FeatureAbilities.php:277
 msgid "The option values to update, keyed by option name."
 msgstr ""
 
@@ -451,26 +454,26 @@ msgstr ""
 msgid "Controls the Heartbeat API and its admin and post editor intervals."
 msgstr ""
 
-#: app/Features/CommentLength.php:63
+#: app/Features/CommentLength.php:71
 msgid "Comment's too short. Please write something more helpful."
 msgstr ""
 
-#: app/Features/CommentLength.php:64
-#: app/Features/CommentLength.php:80
+#: app/Features/CommentLength.php:72
+#: app/Features/CommentLength.php:88
 msgid "Comment Error"
 msgstr ""
 
-#: app/Features/CommentLength.php:79
+#: app/Features/CommentLength.php:87
 msgid "Comment's too long. Please write more concisely."
 msgstr ""
 
-#: app/Features/Comments.php:105
-#: app/Features/Comments.php:115
-#: app/Features/Comments.php:288
+#: app/Features/Comments.php:107
+#: app/Features/Comments.php:117
+#: app/Features/Comments.php:307
 msgid "Comments are disabled."
 msgstr ""
 
-#: app/Features/DashboardWidgets.php:223
+#: app/Features/DashboardWidgets.php:228
 msgid "Unknown"
 msgstr ""
 
@@ -478,15 +481,15 @@ msgstr ""
 msgid "Unauthorized API access."
 msgstr ""
 
-#: app/SettingPage.php:77
+#: app/SettingPage.php:79
 msgid "Features Settings"
 msgstr ""
 
-#: app/SettingPage.php:78
+#: app/SettingPage.php:80
 msgid "Features"
 msgstr ""
 
-#: app/SettingPage.php:148
+#: app/SettingPage.php:155
 #: src/setting-page/fieldset/AdminBarFieldset.jsx:42
 #: src/setting-page/fieldset/DashboardWidgetsFieldset.jsx:42
 #: src/setting-page/fieldset/GutenbergFieldset.jsx:81
@@ -494,34 +497,56 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: app/SettingPage.php:231
+#: app/SettingPage.php:238
 msgid "About"
 msgstr ""
 
-#. translators: %s the link to the plugin page in WordPress.org.
-#: app/SettingPage.php:240
+#: app/SettingPage.php:244
+msgid "MCP"
+msgstr ""
+
+#: app/SettingPage.php:260
+msgid "For more information:"
+msgstr ""
+
+#: app/SettingPage.php:261
+msgid "Support forums"
+msgstr ""
+
+#: app/SettingPage.php:262
+msgid "Github.com Repository"
+msgstr ""
+
+#. translators: %s: The link to the plugin page in WordPress.org.
+#: inc/views/help-about.php:14
 #, php-format
 msgid "This setting page is provided by %s plugin."
 msgstr ""
 
-#: app/SettingPage.php:243
+#: inc/views/help-about.php:21
 msgid "Here, you can manage some of the core WordPress features like Comments, the Block Editor (Gutenberg), Emojis, XML-RPC, Feeds, Updates, Automatic Updates, Cron, Heartbeat, and more. If you don't need certain features, you can easily toggle them off or customize their behavior."
 msgstr ""
 
-#: app/SettingPage.php:244
+#: inc/views/help-about.php:24
 msgid "The plugin also includes additional utility features, which you can enable or disable as needed in this setting page as well."
 msgstr ""
 
-#: app/SettingPage.php:256
-msgid "For more information:"
+#. translators: %s: The name of the WordPress MCP Adapter plugin.
+#: inc/views/help-mcp.php:17
+#, php-format
+msgid "Feature Flipper registers abilities with the WordPress Abilities API when it is available. These abilities can be used with the official %s so MCP-compatible AI assistants can inspect and manage the plugin settings."
 msgstr ""
 
-#: app/SettingPage.php:257
-msgid "Support forums"
+#: inc/views/help-mcp.php:18
+msgid "WordPress MCP Adapter"
 msgstr ""
 
-#: app/SettingPage.php:258
-msgid "Github.com Repository"
+#: inc/views/help-mcp.php:38
+msgid "Using the abilities requires the manage_options capability. Settings defined by a constant remain read-only, and attempts to change them return an error."
+msgstr ""
+
+#: inc/views/help-mcp.php:41
+msgid "The MCP Adapter is optional. Feature Flipper continues to work normally when the adapter is not installed or the Abilities API is unavailable."
 msgstr ""
 
 #: inc/views/settings-page.php:26
