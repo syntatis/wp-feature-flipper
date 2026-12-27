@@ -67,10 +67,15 @@ final class DashboardWidgets implements Hookable, InlineDataProvider
 		self::setupEach();
 	}
 
-	/** @param array<string> $options List of option names that have been updated. */
-	public function stashOptions(array $options): void
+	/**
+	 * Stash the dashboard widgets when the option changes.
+	 *
+	 * @param mixed $options List of option names that have been updated.
+	 */
+	public function stashOptions($options): void
 	{
 		if (
+			! is_array($options) ||
 			! in_array(
 				Option::name('dashboard_widgets_enabled'),
 				$options,

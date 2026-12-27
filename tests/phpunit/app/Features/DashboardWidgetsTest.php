@@ -65,6 +65,14 @@ class DashboardWidgetsTest extends WPTestCase
 		);
 	}
 
+	/** @testdox should ignore values with unexpected types */
+	public function testStashOptionsUnexpectedType(): void
+	{
+		$this->instance->stashOptions('invalid');
+
+		$this->assertFalse(get_option('_' . Option::name('dashboard_widgets_enabled') . '_stash'));
+	}
+
 	/** @testdox should return empty when loaded outside the setting screen or dashboard */
 	public function testOptionDefault(): void
 	{

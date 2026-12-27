@@ -12,7 +12,9 @@ use WP;
 use WP_Scripts;
 
 use function array_diff;
+use function array_filter;
 use function defined;
+use function is_array;
 use function is_readable;
 use function is_string;
 use function strpos;
@@ -55,12 +57,16 @@ final class PostEmbed implements Hookable
 	}
 
 	/**
-	 * @param array<mixed> $data
+	 * @param mixed $data
 	 *
-	 * @return array<mixed>|false
+	 * @return mixed
 	 */
-	public function disableResponseData(array $data)
+	public function disableResponseData($data)
 	{
+		if (! is_array($data)) {
+			return $data;
+		}
+
 		if (defined('REST_REQUEST') && (bool) REST_REQUEST) {
 			return false;
 		}
@@ -69,12 +75,16 @@ final class PostEmbed implements Hookable
 	}
 
 	/**
-	 * @param array<mixed> $endpoints
+	 * @param mixed $endpoints
 	 *
-	 * @return array<mixed>
+	 * @return mixed
 	 */
-	public function disableEndpoint(array $endpoints): array
+	public function disableEndpoint($endpoints)
 	{
+		if (! is_array($endpoints)) {
+			return $endpoints;
+		}
+
 		if (isset($endpoints['/oembed/1.0/embed'])) {
 			unset($endpoints['/oembed/1.0/embed']);
 		}
@@ -83,12 +93,16 @@ final class PostEmbed implements Hookable
 	}
 
 	/**
-	 * @param array<mixed> $rules
+	 * @param mixed $rules
 	 *
-	 * @return array<mixed>
+	 * @return mixed
 	 */
-	public function disableRewrite(array $rules): array
+	public function disableRewrite($rules)
 	{
+		if (! is_array($rules)) {
+			return $rules;
+		}
+
 		foreach ($rules as $rule => $rewrite) {
 			if (is_string($rewrite) && strpos($rewrite, 'embed=true') === false) {
 				continue;
@@ -101,13 +115,17 @@ final class PostEmbed implements Hookable
 	}
 
 	/**
-	 * @param array<string> $plugins
+	 * @param mixed $plugins
 	 *
-	 * @return array<string>
+	 * @return mixed
 	 */
-	public function disableOnTinyEditor(array $plugins): array
+	public function disableOnTinyEditor($plugins)
 	{
-		return array_diff($plugins, ['wpembed']);
+		if (! is_array($plugins)) {
+			return $plugins;
+		}
+
+		return array_filter($plugins, static fn ($plugin) => $plugin !== 'wpembed');
 	}
 
 	public function disableOnBlockEditor(): void
@@ -128,9 +146,10 @@ final class PostEmbed implements Hookable
 		);
 	}
 
-	public function disableScriptDependencies(WP_Scripts $scripts): void
+	/** @param mixed $scripts The WordPress scripts instance. */
+	public function disableScriptDependencies($scripts): void
 	{
-		if (! isset($scripts->registered['wp-edit-post'])) {
+		if (! $scripts instanceof WP_Scripts || ! isset($scripts->registered['wp-edit-post'])) {
 			return;
 		}
 

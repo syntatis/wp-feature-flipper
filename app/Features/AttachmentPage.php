@@ -9,6 +9,7 @@ use SFFV\Codex\Foundation\Hooks\Hook;
 use Syntatis\FeatureFlipper\Helpers\Option;
 use WP_Query;
 
+use function is_numeric;
 use function is_string;
 
 final class AttachmentPage implements Hookable
@@ -64,8 +65,7 @@ final class AttachmentPage implements Hookable
 
 			$hook->addFilter(
 				'redirect_canonical',
-				/* @phpstan-ignore shipmonk.missingNativeReturnTypehint */
-				static function (string $url) {
+				static function ($url) {
 					if (! is_attachment()) {
 						return $url;
 					}
@@ -77,8 +77,12 @@ final class AttachmentPage implements Hookable
 			/**
 			 * Replace the link to "View Attachment Page" with the actual attachment URL.
 			 */
-			$hook->addFilter('attachment_link', static function (string $url, int $id): string {
-				$attachmentUrl = wp_get_attachment_url($id);
+			$hook->addFilter('attachment_link', static function ($url, $id) {
+				if (! is_string($url) || ! is_numeric($id)) {
+					return $url;
+				}
+
+				$attachmentUrl = wp_get_attachment_url((int) $id);
 
 				if (is_string($attachmentUrl)) {
 					return $attachmentUrl;

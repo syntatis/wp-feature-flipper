@@ -13,6 +13,7 @@ use function array_filter;
 use function array_values;
 use function in_array;
 use function is_array;
+use function is_bool;
 use function is_int;
 use function is_string;
 
@@ -40,10 +41,14 @@ final class Gutenberg implements Hookable
 		);
 	}
 
-	/** @param array<string> $options List of option names that have been updated. */
-	public function stashOptions(array $options): void
+	/**
+	 * Stash the Gutenberg post types when the option changes.
+	 *
+	 * @param mixed $options List of option names that have been updated.
+	 */
+	public function stashOptions($options): void
 	{
-		if (! in_array(Option::name('gutenberg_post_types'), $options, true)) {
+		if (! is_array($options) || ! in_array(Option::name('gutenberg_post_types'), $options, true)) {
 			return;
 		}
 
@@ -55,13 +60,20 @@ final class Gutenberg implements Hookable
 	 *
 	 * @see https://developer.wordpress.org/reference/hooks/use_block_editor_for_post/
 	 *
-	 * @param int|WP_Post $post
+	 * @param mixed $value Whether to use the block editor for the post.
+	 * @param mixed $post  Post ID or post object.
+	 *
+	 * @return mixed
 	 */
-	public function filterUseBlockEditorForPost(bool $value, $post): bool
+	public function filterUseBlockEditorForPost($value, $post)
 	{
 		// If the Gutenberg feature is disabled, force the classic editor.
 		if (! Option::isOn('gutenberg')) {
 			return false;
+		}
+
+		if (! is_bool($value)) {
+			return $value;
 		}
 
 		$wpPost = is_int($post) ? get_post($post) : $post;

@@ -187,6 +187,12 @@ class AutosaveTest extends WPTestCase
 		);
 	}
 
+	/** @testdox should leave block editor settings unchanged when the value is not an array */
+	public function testBlockEditorSettingsWithInvalidValue(): void
+	{
+		$this->assertSame('invalid', $this->instance->filterBlockEditorSettings('invalid'));
+	}
+
 	/** @testdox should add the Autosave values to the inline data */
 	public function testInlineData(): void
 	{

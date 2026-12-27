@@ -94,6 +94,14 @@ class BigImageSizeTest extends WPTestCase
 		$this->assertSame(1280, apply_filters('big_image_size_threshold', 2560, [4000, 3000, 'mime' => 'image/jpeg'], '/tmp/image.jpg', 12));
 	}
 
+	/** @testdox should ignore a threshold value with an unexpected type */
+	public function testFilterInvalidThresholdType(): void
+	{
+		Option::update('big_image_size_threshold', 1280);
+
+		$this->assertSame(1280, $this->instance->filterBigImageSizeThreshold(['invalid']));
+	}
+
 	/** @testdox should disable the threshold when the feature is switched off */
 	public function testDisabled(): void
 	{

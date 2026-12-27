@@ -9,6 +9,8 @@ use Syntatis\FeatureFlipper\Helpers\Option;
 use Syntatis\FeatureFlipper\Modules\General;
 use Syntatis\Tests\WPTestCase;
 
+use function apply_filters;
+
 /** @group module-general */
 class GeneralTest extends WPTestCase
 {
@@ -61,6 +63,12 @@ class GeneralTest extends WPTestCase
 		Option::update('block_based_widgets', true);
 
 		$this->assertTrue(wp_use_widgets_block_editor());
+	}
+
+	/** @testdox should not fail when another filter returns a non-boolean value */
+	public function testFilterUseWidgetsBlockEditorUnexpectedType(): void
+	{
+		$this->assertTrue(apply_filters('use_widgets_block_editor', ['invalid']));
 	}
 
 	/**

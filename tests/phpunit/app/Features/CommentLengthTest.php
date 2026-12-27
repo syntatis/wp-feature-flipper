@@ -166,4 +166,16 @@ class CommentLengthTest extends WPTestCase
 		// Asserting with value about 301 or more characters.
 		$instance->filterPreprocessComment(['comment_content' => $this->faker->realTextBetween(300, 400)]);
 	}
+
+	/** @testdox should leave values with unexpected types unchanged */
+	public function testFilterPreprocessCommentUnexpectedTypes(): void
+	{
+		$instance = new CommentLength(true, true);
+
+		$this->assertSame('invalid', $instance->filterPreprocessComment('invalid'));
+		$this->assertSame(
+			['comment_content' => ['invalid']],
+			$instance->filterPreprocessComment(['comment_content' => ['invalid']]),
+		);
+	}
 }

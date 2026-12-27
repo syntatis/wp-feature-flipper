@@ -628,4 +628,22 @@ class CommentsTest extends WPTestCase
 		yield 'post' => ['post', 0];
 		yield 'product' => ['product', 2];
 	}
+
+	/** @testdox should ignore filter and action values with unexpected types */
+	public function testUnexpectedTypes(): void
+	{
+		$this->assertSame('invalid', $this->instance->filterXmlrpcMethods('invalid'));
+		$this->assertSame('invalid', $this->instance->filterRestCommentQuery('invalid'));
+		$this->assertSame('result', $this->instance->filterRestRequest('result', 'invalid', 'invalid'));
+		$this->assertSame('invalid', $this->instance->filterCommentsPreQuery('invalid', new WP_Comment_Query()));
+		$this->assertSame([1], $this->instance->filterCommentsPreQuery([1], 'invalid'));
+		$this->assertSame('invalid', $this->instance->filterCommentsCount('invalid', 'not-a-post-id'));
+		$this->assertSame('invalid', $this->instance->filterCommentsArray('invalid', 0));
+		$this->assertSame('invalid', $this->instance->filterCommentsOpen('invalid', 0));
+		$this->assertSame('invalid', $this->instance->filterPingsOpen('invalid', 0));
+		$this->assertSame('invalid', $this->instance->filterGetCommentsNumber('invalid', 0));
+
+		$this->instance->removePostMetabox(['invalid']);
+		$this->instance->removeAdminBarMenu('invalid');
+	}
 }

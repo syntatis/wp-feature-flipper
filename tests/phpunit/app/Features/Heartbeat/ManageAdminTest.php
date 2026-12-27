@@ -326,4 +326,10 @@ class ManageAdminTest extends WPTestCase
 		$this->assertFalse(Option::isOn('heartbeat_admin'));
 		$this->assertTrue(wp_script_is('heartbeat', 'registered'));
 	}
+
+	/** @testdox should leave settings unchanged when the value is not an array */
+	public function testFilterSettingsUnexpectedType(): void
+	{
+		$this->assertSame('invalid', $this->instance->filterSettings('invalid'));
+	}
 }

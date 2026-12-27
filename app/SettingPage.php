@@ -88,8 +88,8 @@ final class SettingPage implements Hookable
 		);
 	}
 
-	/** @param string $adminPage The current admin page. */
-	public function enqueueAdminScripts(string $adminPage): void
+	/** @param mixed $adminPage The current admin page. */
+	public function enqueueAdminScripts($adminPage): void
 	{
 		if (! Admin::isScreen($this->appName)) {
 			return;
@@ -131,12 +131,17 @@ final class SettingPage implements Hookable
 	}
 
 	/**
-	 * @param array<string> $links
+	 * @param mixed $links
+	 * @param mixed $pluginFile
 	 *
-	 * @return array<string>
+	 * @return mixed
 	 */
-	public function filterPluginActionLinks(array $links, string $pluginFile): array
+	public function filterPluginActionLinks($links, $pluginFile)
 	{
+		if (! is_array($links) || ! is_string($pluginFile)) {
+			return $links;
+		}
+
 		if (basename($pluginFile, '.php') !== $this->appName) {
 			return $links;
 		}

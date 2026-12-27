@@ -32,7 +32,7 @@ final class Sitemap implements Hookable, InlineDataProvider
 		 */
 		$hook->addFilter(
 			'wp_sitemaps_enabled',
-			static fn (bool $enabled): bool => $enabled && Option::isOn('sitemap'),
+			static fn ($enabled) => Option::isOn('sitemap') ? $enabled : false,
 			PHP_INT_MAX,
 		);
 	}

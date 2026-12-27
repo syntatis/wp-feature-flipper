@@ -216,6 +216,14 @@ class LazyLoadingTest extends WPTestCase
 		$this->assertSame(3, wp_omit_loading_attr_threshold(true));
 	}
 
+	/** @testdox should ignore values with unexpected types */
+	public function testFilterUnexpectedTypes(): void
+	{
+		$this->assertSame('yes', $this->instance->filterLazyLoadingEnabled('yes', 'img'));
+		$this->assertTrue($this->instance->filterLazyLoadingEnabled(true, ['img']));
+		$this->assertSame('3', $this->instance->filterOmitLoadingAttrThreshold('3'));
+	}
+
 	/** @testdox should pass a custom threshold to WordPress */
 	public function testCustomThreshold(): void
 	{

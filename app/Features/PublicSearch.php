@@ -25,13 +25,18 @@ final class PublicSearch implements Hookable
 	}
 
 	/**
-	 * @param mixed                         $result
-	 * @param WP_REST_Request<array<mixed>> $request
+	 * @param mixed $result
+	 * @param mixed $server
+	 * @param mixed $request
 	 *
 	 * @return mixed
 	 */
-	public static function disableEndpoint($result, WP_REST_Server $server, WP_REST_Request $request)
+	public static function disableEndpoint($result, $server, $request)
 	{
+		if (! $server instanceof WP_REST_Server || ! $request instanceof WP_REST_Request) {
+			return $result;
+		}
+
 		if (is_user_logged_in()) {
 			return $result;
 		}
