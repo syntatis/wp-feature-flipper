@@ -10,6 +10,8 @@ use Syntatis\FeatureFlipper\Helpers\Option;
 use Syntatis\Tests\WPTestCase;
 use WP_Automatic_Updater;
 
+use function define;
+
 use const PHP_INT_MAX;
 
 /**
@@ -34,9 +36,9 @@ class UpdatesTest extends WPTestCase
 	}
 
 	/**
-	 * @testdox should has the callback attached to hook
 	 * @preserveGlobalState disabled
 	 * @runInSeparateProcess
+	 * @testdox should has the callback attached to hook
 	 */
 	public function testHook(): void
 	{
@@ -66,9 +68,9 @@ class UpdatesTest extends WPTestCase
 	}
 
 	/**
-	 * @testdox should disable the automatic updater when auto-updates are off
 	 * @preserveGlobalState disabled
 	 * @runInSeparateProcess
+	 * @testdox should disable the automatic updater when auto-updates are off
 	 */
 	public function testAutomaticUpdaterIsDisabled(): void
 	{
@@ -80,9 +82,9 @@ class UpdatesTest extends WPTestCase
 	}
 
 	/**
-	 * @testdox should disable the updater while preserving an existing constant
 	 * @preserveGlobalState disabled
 	 * @runInSeparateProcess
+	 * @testdox should disable the updater while preserving an existing constant
 	 */
 	public function testAutomaticUpdaterWithExplicitConfig(): void
 	{
