@@ -8,6 +8,7 @@ use SFFV\Codex\Contracts\Extendable;
 use SFFV\Codex\Contracts\Hookable;
 use SFFV\Codex\Foundation\Hooks\Hook;
 use SFFV\Psr\Container\ContainerInterface;
+use Syntatis\FeatureFlipper\Features\ExternalHttpRequests;
 use Syntatis\FeatureFlipper\Features\PasswordReset;
 use Syntatis\FeatureFlipper\Helpers\Option;
 use WP_Error;
@@ -62,5 +63,6 @@ final class Security implements Hookable, Extendable
 	public function getInstances(ContainerInterface $container): iterable
 	{
 		yield 'password_reset' => ! Option::isOn('password_reset') ? new PasswordReset() : null;
+		yield 'http_external_requests' => new ExternalHttpRequests();
 	}
 }

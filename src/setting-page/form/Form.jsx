@@ -106,6 +106,14 @@ export const Form = ( { children } ) => {
 							continue;
 						}
 
+						/**
+						 * Disabled inputs are not included in the form data,
+						 * and must not overwrite the stored option value.
+						 */
+						if ( element.disabled ) {
+							continue;
+						}
+
 						let value = null;
 
 						switch ( element.type ) {
@@ -128,6 +136,21 @@ export const Form = ( { children } ) => {
 
 							case 'number':
 								value = Number( formData.get( name ) );
+								break;
+
+							case 'textarea':
+								value = formData.get( name ) || '';
+
+								/**
+								 * A textarea marked with `data-list` submits
+								 * one item per line or comma as an array.
+								 */
+								if ( element.dataset.list === 'true' ) {
+									value = value
+										.split( /[\n,]+/ )
+										.map( ( item ) => item.trim() )
+										.filter( Boolean );
+								}
 								break;
 
 							default:

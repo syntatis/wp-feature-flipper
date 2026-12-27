@@ -2,6 +2,7 @@ export { AdminBarFieldset } from './AdminBarFieldset';
 export { AutosaveFieldset } from './AutosaveFieldset';
 export { CommentsFieldset } from './CommentsFieldset';
 export { DashboardWidgetsFieldset } from './DashboardWidgetsFieldset';
+export { ExternalHttpRequestsFieldset } from './ExternalHttpRequestsFieldset';
 export { GutenbergFieldset } from './GutenbergFieldset';
 export { HeartbeatFieldset } from './HeartbeatFieldset';
 export { ImageQualityFieldset } from './ImageQualityFieldset';

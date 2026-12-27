@@ -83,6 +83,7 @@ Improve your site's security by disabling or limiting access to certain features
 * **File Edit**: Disable the built-in file editor for themes and plugins.
 * **XML-RPC**: Disable the XML-RPC endpoint.
 * **API Authentication**: Require authentication for all REST API requests.
+* **External HTTP Requests**: Allow or block outbound HTTP requests and specify the hosts that remain accessible.
 
 Manage passwords policy on the site:
 
