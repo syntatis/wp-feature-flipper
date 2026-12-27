@@ -33,13 +33,13 @@ class FeatureAbilitiesTest extends WPTestCase
 	{
 		$this->skipWithoutAbilitiesApi();
 
-		$ability = wp_get_ability('syntatis-feature-flipper/list-features');
+		$ability = wp_get_ability('syntatis-feature-flipper/list');
 
 		$this->assertNotNull($ability);
 		$this->assertSame('syntatis-feature-flipper', $ability->get_category());
 		$this->assertTrue($ability->get_meta_item('public'));
-		$this->assertTrue(wp_has_ability('syntatis-feature-flipper/get-feature'));
-		$this->assertTrue(wp_has_ability('syntatis-feature-flipper/update-feature'));
+		$this->assertTrue(wp_has_ability('syntatis-feature-flipper/get'));
+		$this->assertTrue(wp_has_ability('syntatis-feature-flipper/update'));
 		$this->assertTrue(wp_has_ability_category('syntatis-feature-flipper'));
 	}
 
@@ -50,7 +50,7 @@ class FeatureAbilitiesTest extends WPTestCase
 
 		wp_set_current_user(0);
 
-		$ability = wp_get_ability('syntatis-feature-flipper/list-features');
+		$ability = wp_get_ability('syntatis-feature-flipper/list');
 
 		$this->assertNotNull($ability);
 
@@ -66,7 +66,7 @@ class FeatureAbilitiesTest extends WPTestCase
 		$this->skipWithoutAbilitiesApi();
 		wp_set_current_user($this->adminId);
 
-		$ability = wp_get_ability('syntatis-feature-flipper/list-features');
+		$ability = wp_get_ability('syntatis-feature-flipper/list');
 
 		$this->assertNotNull($ability);
 
@@ -83,7 +83,7 @@ class FeatureAbilitiesTest extends WPTestCase
 		$this->skipWithoutAbilitiesApi();
 		wp_set_current_user($this->adminId);
 
-		$ability = wp_get_ability('syntatis-feature-flipper/get-feature');
+		$ability = wp_get_ability('syntatis-feature-flipper/get');
 
 		$this->assertNotNull($ability);
 
@@ -99,7 +99,7 @@ class FeatureAbilitiesTest extends WPTestCase
 		$this->skipWithoutAbilitiesApi();
 		wp_set_current_user($this->adminId);
 
-		$ability = wp_get_ability('syntatis-feature-flipper/update-feature');
+		$ability = wp_get_ability('syntatis-feature-flipper/update');
 
 		$this->assertNotNull($ability);
 
@@ -126,7 +126,7 @@ class FeatureAbilitiesTest extends WPTestCase
 		$this->skipWithoutAbilitiesApi();
 		wp_set_current_user($this->adminId);
 
-		$ability = wp_get_ability('syntatis-feature-flipper/update-feature');
+		$ability = wp_get_ability('syntatis-feature-flipper/update');
 
 		$this->assertNotNull($ability);
 
@@ -146,7 +146,7 @@ class FeatureAbilitiesTest extends WPTestCase
 		$this->skipWithoutAbilitiesApi();
 		wp_set_current_user($this->adminId);
 
-		$ability = wp_get_ability('syntatis-feature-flipper/get-feature');
+		$ability = wp_get_ability('syntatis-feature-flipper/get');
 
 		$this->assertNotNull($ability);
 

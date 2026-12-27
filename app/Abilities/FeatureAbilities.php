@@ -64,7 +64,7 @@ final class FeatureAbilities implements Hookable
 			return;
 		}
 
-		wp_register_ability(self::PREFIX . '/list-features', [
+		wp_register_ability(self::PREFIX . '/list', [
 			'label' => __('List features', 'syntatis-feature-flipper'),
 			'description' => __(
 				'Lists the Feature Flipper features with their state, supported options, and whether they can be modified.',
@@ -77,7 +77,7 @@ final class FeatureAbilities implements Hookable
 			'meta' => self::readMeta(),
 		]);
 
-		wp_register_ability(self::PREFIX . '/get-feature', [
+		wp_register_ability(self::PREFIX . '/get', [
 			'label' => __('Get feature', 'syntatis-feature-flipper'),
 			'description' => __(
 				'Retrieves the current configuration of a Feature Flipper feature, including its options, defaults, and locked state.',
@@ -91,7 +91,7 @@ final class FeatureAbilities implements Hookable
 			'meta' => self::readMeta(),
 		]);
 
-		wp_register_ability(self::PREFIX . '/update-feature', [
+		wp_register_ability(self::PREFIX . '/update', [
 			'label' => __('Update feature', 'syntatis-feature-flipper'),
 			'description' => __(
 				'Updates one or more options of a Feature Flipper feature, including enabling or disabling the feature.',
