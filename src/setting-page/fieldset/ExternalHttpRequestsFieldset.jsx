@@ -89,7 +89,7 @@ export const ExternalHttpRequestsFieldset = () => {
 						'syntatis-feature-flipper'
 					) }
 				/>
-				{ ! isAllowed && (
+				{ ( ! isAllowed || isHostsLocked ) && (
 					<div className={ styles.details }>
 						<TextArea
 							id={ getOptionName(
