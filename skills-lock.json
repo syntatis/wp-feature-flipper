@@ -1,18 +1,39 @@
 {
-  "version": 1,
   "skills": {
     "asd-ste100": {
-      "source": "cfcosta/writing-styles",
+      "computedHash": "a6177aefc416930c3d448b63c8e5fa20a05e55fa3f3da885649225cafa650e76",
       "ref": "main",
-      "sourceType": "github",
       "skillPath": "asd-ste100/SKILL.md",
-      "computedHash": "11f6a7335c9e15a0cebfb578e70f0fd883cc26baff03541c9f326edff97d65d9"
+      "source": "cfcosta/writing-styles",
+      "sourceType": "github"
     },
     "karpathy-guidelines": {
-      "source": "multica-ai/andrej-karpathy-skills",
-      "sourceType": "github",
+      "computedHash": "e64131803b0a34b8c39afc11338a74f8305cf8f69f750620bdf6cb38f6865c52",
       "skillPath": "skills/karpathy-guidelines/SKILL.md",
-      "computedHash": "41e8ca055bbde13d240776a14a076a59614057200340c243130a76ba4e64cac8"
+      "source": "multica-ai/andrej-karpathy-skills",
+      "sourceType": "github"
+    },
+    "ponytail": {
+      "commit": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
+      "computedHash": "56d72677aca02689ac89bd48734e8c19b40ab86716d1257eaf5f1238b43cda6b",
+      "skillPath": "skills/ponytail/SKILL.md",
+      "source": "DietrichGebert/ponytail",
+      "sourceType": "github"
+    },
+    "ponytail-audit": {
+      "commit": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
+      "computedHash": "20dca08a5d047285c61702d496317eb84f501bbd573a45f3c8f93fdb3cecde4c",
+      "skillPath": "skills/ponytail-audit/SKILL.md",
+      "source": "DietrichGebert/ponytail",
+      "sourceType": "github"
+    },
+    "ponytail-review": {
+      "commit": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
+      "computedHash": "d3129d8175cfd80911ffae9c0ee8685688a679dbe5c02428fc2bbce6de8e900d",
+      "skillPath": "skills/ponytail-review/SKILL.md",
+      "source": "DietrichGebert/ponytail",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }

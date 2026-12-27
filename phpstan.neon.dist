@@ -8,12 +8,15 @@ parameters:
 
   ignoreErrors:
     -
+      message: '#^Unused Syntatis\\FeatureFlipper\\.*::hook$#'
+    -
       message: '#^Unused Syntatis\\FeatureFlipper\\Helpers\\Option\:\:.*$#'
       path: app/Helpers/Option.php
     -
       identifier: shipmonk.checkedExceptionInYieldingMethod
     -
-      identifier: WPCompat.parameterNotAvailable.wpenqueuescript.args
+      message: '#^Unused Syntatis\\FeatureFlipper\\Providers\\InlineDataServiceProvider\:\:register$#'
+      path: app/Providers/InlineDataServiceProvider.php
 
   ## syntatis/phpstan-psr-11
   syntatis:
@@ -21,7 +24,7 @@ parameters:
 
   ## johnbillion/wp-compat
   WPCompat:
-    requiresAtLeast: '6.4'
+    requiresAtLeast: '6.6'
 
   ## shipmonk/phpstan-rules
   shipmonkRules:
