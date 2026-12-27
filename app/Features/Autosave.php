@@ -14,9 +14,12 @@ use Syntatis\FeatureFlipper\Helpers\Option;
 use function array_merge;
 use function ctype_digit;
 use function defined;
+use function get_post_types_by_support;
 use function is_array;
 use function is_int;
 use function is_string;
+use function remove_filter;
+use function remove_post_type_support;
 use function trim;
 
 use const PHP_INT_MAX;
@@ -40,8 +43,9 @@ final class Autosave implements Hookable, InlineDataProvider
 	public function hook(Hook $hook): void
 	{
 		$hook->addAction('init', [$this, 'deregisterScripts'], PHP_INT_MAX);
+		$hook->addAction('init', [$this, 'removePostTypeSupport'], PHP_INT_MAX);
+		$hook->addAction('admin_init', [$this, 'removeHeartbeatAutosave'], PHP_INT_MAX);
 		$hook->addFilter('block_editor_settings_all', [$this, 'filterBlockEditorSettings'], PHP_INT_MAX);
-		$hook->addAction('enqueue_block_editor_assets', [$this, 'clearLocalAutosaveStorage'], PHP_INT_MAX);
 		$hook->addFilter(Option::hook('sanitize:autosave_interval'), [$this, 'sanitize'], 10, 1);
 
 		/**
@@ -70,11 +74,45 @@ final class Autosave implements Hookable, InlineDataProvider
 	}
 
 	/**
-	 * Disable the block editor autosave when the feature is switched off.
+	 * Remove the `autosave` post type support when the feature is off.
 	 *
-	 * Both the server-side autosave and the browser (sessionStorage) autosave
-	 * are disabled. The browser backup is what triggers the "backup of this
-	 * post in your browser" notice, so it must be turned off as well.
+	 * WordPress uses this flag to register the REST autosave routes, and
+	 * reports it to the block editor as `supports.autosave`, which is
+	 * used to determine whether the autosave should be enabled for
+	 * the post.
+	 *
+	 * If the feature is off, this support is removed from all post types
+	 * that have it.
+	 */
+	public function removePostTypeSupport(): void
+	{
+		if (Option::isOn('autosave')) {
+			return;
+		}
+
+		foreach (get_post_types_by_support('autosave') as $postType) {
+			remove_post_type_support($postType, 'autosave');
+		}
+	}
+
+	/**
+	 * Remove the Heartbeat autosave handler when the feature is off.
+	 *
+	 * The classic editor autosave script is deregistered, but any client
+	 * sending a request with a `wp_autosave` payload to the Heartbeat
+	 * endpoint will still create an autosave revision.
+	 */
+	public function removeHeartbeatAutosave(): void
+	{
+		if (Option::isOn('autosave')) {
+			return;
+		}
+
+		remove_filter('heartbeat_received', 'heartbeat_autosave', 500);
+	}
+
+	/**
+	 * Disable the block editor autosave when the feature is switched off.
 	 *
 	 * @param array<string,mixed> $settings The block editor settings.
 	 *
@@ -90,36 +128,6 @@ final class Autosave implements Hookable, InlineDataProvider
 		$settings['localAutosaveInterval'] = 0;
 
 		return $settings;
-	}
-
-	/**
-	 * Clear the browser's local autosave backups when the feature is off.
-	 *
-	 * The block editor keeps a backup of the edited post in `sessionStorage`.
-	 * When autosave is disabled, the plugin will clear existing backups to
-	 * prevent the "backup of this post in your ..." notice to appear in
-	 * the block editor.
-	 */
-	public function clearLocalAutosaveStorage(): void
-	{
-		if (Option::isOn('autosave')) {
-			return;
-		}
-
-		wp_add_inline_script(
-			'wp-edit-post',
-			<<<'JS'
-			try {
-				Object.keys(window.sessionStorage)
-					.filter(function (key) {
-						return key.indexOf('wp-autosave-') === 0;
-					})
-					.forEach(function (key) {
-						window.sessionStorage.removeItem(key);
-					});
-			} catch (e) {}
-			JS,
-		);
 	}
 
 	/**
