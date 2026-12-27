@@ -47,8 +47,10 @@
 		"lint:js": "wp-scripts lint-js src",
 		"wp-env": "wp-env",
 		"wp-env:destroy": "wp-env destroy",
+		"wp-env:destroy-tests": "wp-env --config=.wp-env.test.json destroy",
 		"wp-env:start": "wp-env start",
-		"wp-env:tests-wordpress": "wp-env run tests-wordpress --env-cwd=/var/www/html/wp-content/plugins/$(echo \"${PWD##*/}\") vendor/bin/phpunit --",
+		"wp-env:start-tests": "wp-env --config=.wp-env.test.json start",
+		"wp-env:tests": "wp-env --config=.wp-env.test.json run cli --env-cwd=/var/www/html/wp-content/plugins/$(echo \"${PWD##*/}\") vendor/bin/phpunit --",
 		"packages-update": "wp-scripts packages-update"
 	}
 }

@@ -45,4 +45,4 @@ wp-cli.local.yml
 
 # wp-env #
 #####################
-.wp-env.override*
+.wp-env*.override*

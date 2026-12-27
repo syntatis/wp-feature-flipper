@@ -94,15 +94,17 @@ JavaScript/React (see `.nvmrc` for the Node.js version):
 
 Local WordPress environment (`@wordpress/env`):
 
-- `npm run wp-env:start` — start the site [http://localhost:8801](http://localhost:8801) and tests environment (port 8901).
-- `npm run wp-env:tests-wordpress` — run PHPUnit inside the tests environment.
-- `npm run wp-env:destroy` — tear down the environment.
+- `npm run wp-env:start` — start the site [http://localhost:8801](http://localhost:8801).
+- `npm run wp-env:start-tests` — start the tests environment on port 8901.
+- `npm run wp-env:tests` — run PHPUnit inside the tests environment.
+- `npm run wp-env:destroy` — tear down the development environment.
+- `npm run wp-env:destroy-tests` — tear down the tests environment.
 
 ## Testing and validation
 
 - PHPUnit configuration lives in `phpunit.xml.dist` (testsuite `app` under `tests/phpunit/app/`, bootstrap `tests/phpunit/bootstrap.php`).
 - Test classes extend `Syntatis\Tests\WPTestCase` (a `WP_UnitTestCase` wrapper) and live under `tests/phpunit/app/`, mirroring `app/` — e.g. `app/Features/Comments.php` is covered by `tests/phpunit/app/Features/CommentsTest.php`.
-- Run tests inside the WordPress test environment: `npm run wp-env:tests-wordpress`.
+- Run tests inside the WordPress test environment: `npm run wp-env:tests`.
 - After changing production PHP, run the narrowest useful test first, then broader validation:
   - Coding standards: `composer lint` (or `composer format` to auto-fix).
   - Static analysis: `composer analyze`.
