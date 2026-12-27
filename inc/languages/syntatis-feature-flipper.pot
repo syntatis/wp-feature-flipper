@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-27T10:51:14+00:00\n"
+"POT-Creation-Date: 2026-12-27T14:57:05+00:00\n"
 "Project-Id-Version: Feature Flipper 2.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-feature-flipper\n"
 "X-Domain: syntatis-feature-flipper\n"
@@ -52,8 +52,9 @@ msgstr ""
 msgid "Comment's too long. Please write more concisely."
 msgstr ""
 
-#: app/Features/Comments.php:101
-#: app/Features/Comments.php:111
+#: app/Features/Comments.php:105
+#: app/Features/Comments.php:115
+#: app/Features/Comments.php:288
 msgid "Comments are disabled."
 msgstr ""
 
@@ -154,7 +155,7 @@ msgstr ""
 #. translators: %s: The constant name that defines the setting, e.g. "AUTOSAVE_INTERVAL".
 #: src/setting-page/components/HelpContent/LockedHelp.jsx:26
 #, js-format
-msgid "This setting is defined by %s in wp-config.php and cannot be changed here."
+msgid "This setting is defined by %s and cannot be changed here."
 msgstr ""
 
 #: src/setting-page/components/HelpContent/LockedHelp.jsx:34

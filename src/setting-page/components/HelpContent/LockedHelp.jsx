@@ -24,7 +24,7 @@ export const LockedHelp = ( { sources = [] } ) => {
 				{ sprintf(
 					/* translators: %s: The constant name that defines the setting, e.g. "AUTOSAVE_INTERVAL". */
 					__(
-						'This setting is defined by %s in wp-config.php and cannot be changed here.',
+						'This setting is defined by %s and cannot be changed here.',
 						'syntatis-feature-flipper'
 					),
 					formatSources( list )
