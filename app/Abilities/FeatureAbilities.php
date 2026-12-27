@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Syntatis\FeatureFlipper\Abilities;
 
 use SFFV\Codex\Contracts\Hookable;
+use SFFV\Codex\Facades\App;
 use SFFV\Codex\Foundation\Hooks\Hook;
 use WP_Error;
 
@@ -13,6 +14,7 @@ use function function_exists;
 use function is_array;
 use function is_string;
 use function sprintf;
+use function strtolower;
 use function wp_register_ability;
 use function wp_register_ability_category;
 
@@ -25,10 +27,6 @@ use function wp_register_ability_category;
  */
 final class FeatureAbilities implements Hookable
 {
-	private const CATEGORY = 'syntatis-feature-flipper';
-
-	private const PREFIX = 'syntatis-feature-flipper';
-
 	private FeatureCatalog $catalog;
 
 	public function __construct(FeatureCatalog $catalog)
@@ -52,7 +50,7 @@ final class FeatureAbilities implements Hookable
 			return;
 		}
 
-		wp_register_ability_category(self::CATEGORY, [
+		wp_register_ability_category(self::slug(), [
 			'label' => __('Feature Flipper', 'syntatis-feature-flipper'),
 			'description' => __('Inspect and manage Feature Flipper settings.', 'syntatis-feature-flipper'),
 		]);
@@ -64,26 +62,28 @@ final class FeatureAbilities implements Hookable
 			return;
 		}
 
-		wp_register_ability(self::PREFIX . '/list', [
+		$namespace = self::slug();
+
+		wp_register_ability($namespace . '/list', [
 			'label' => __('List features', 'syntatis-feature-flipper'),
 			'description' => __(
 				'Lists the Feature Flipper features with their state, supported options, and whether they can be modified.',
 				'syntatis-feature-flipper',
 			),
-			'category' => self::CATEGORY,
+			'category' => $namespace,
 			'execute_callback' => [$this, 'listFeatures'],
 			'permission_callback' => [$this, 'canManage'],
 			'output_schema' => self::listOutputSchema(),
 			'meta' => self::readMeta(),
 		]);
 
-		wp_register_ability(self::PREFIX . '/get', [
+		wp_register_ability($namespace . '/get', [
 			'label' => __('Get feature', 'syntatis-feature-flipper'),
 			'description' => __(
 				'Retrieves the current configuration of a Feature Flipper feature, including its options, defaults, and locked state.',
 				'syntatis-feature-flipper',
 			),
-			'category' => self::CATEGORY,
+			'category' => $namespace,
 			'execute_callback' => [$this, 'getFeature'],
 			'permission_callback' => [$this, 'canManage'],
 			'input_schema' => self::featureInputSchema(),
@@ -91,13 +91,13 @@ final class FeatureAbilities implements Hookable
 			'meta' => self::readMeta(),
 		]);
 
-		wp_register_ability(self::PREFIX . '/update', [
+		wp_register_ability($namespace . '/update', [
 			'label' => __('Update feature', 'syntatis-feature-flipper'),
 			'description' => __(
 				'Updates one or more options of a Feature Flipper feature, including enabling or disabling the feature.',
 				'syntatis-feature-flipper',
 			),
-			'category' => self::CATEGORY,
+			'category' => $namespace,
 			'execute_callback' => [$this, 'updateFeature'],
 			'permission_callback' => [$this, 'canManage'],
 			'input_schema' => self::updateInputSchema(),
@@ -197,6 +197,12 @@ final class FeatureAbilities implements Hookable
 		}
 
 		return $this->catalog->update($feature, $options);
+	}
+
+	/** @return lowercase-string&non-empty-string */
+	private static function slug(): string
+	{
+		return strtolower(App::name());
 	}
 
 	/** @return array<string,mixed> */
