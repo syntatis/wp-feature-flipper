@@ -8,6 +8,7 @@ use SFFV\Codex\Foundation\Hooks\Hook;
 use Syntatis\FeatureFlipper\Features\Updates\Updates;
 use Syntatis\FeatureFlipper\Helpers\Option;
 use Syntatis\Tests\WPTestCase;
+use WP_Automatic_Updater;
 
 use const PHP_INT_MAX;
 
@@ -25,12 +26,18 @@ class UpdatesTest extends WPTestCase
 	{
 		parent::set_up();
 
+		require_once ABSPATH . 'wp-admin/includes/class-wp-automatic-updater.php';
+
 		$this->hook = new Hook();
 		$this->instance = new Updates();
 		$this->instance->hook($this->hook);
 	}
 
-	/** @testdox should has the callback attached to hook */
+	/**
+	 * @testdox should has the callback attached to hook
+	 * @preserveGlobalState disabled
+	 * @runInSeparateProcess
+	 */
 	public function testHook(): void
 	{
 		// Updates related hooks.
@@ -39,7 +46,7 @@ class UpdatesTest extends WPTestCase
 
 		// Auto-updates related hooks.
 		$this->assertFalse($this->hook->hasFilter('auto_update_translation', '__return_false'));
-		$this->assertFalse($this->hook->hasFilter('automatic_updater_disabled', '__return_false'));
+		$this->assertFalse($this->hook->hasFilter('automatic_updater_disabled', '__return_true'));
 		$this->assertSame(10, $this->hook->hasAction('wp_maybe_auto_update', 'wp_maybe_auto_update'));
 
 		Option::update('updates', false);
@@ -54,8 +61,37 @@ class UpdatesTest extends WPTestCase
 
 		// Auto-updates related hooks.
 		$this->assertSame(10, $this->hook->hasFilter('auto_update_translation', '__return_false'));
-		$this->assertSame(10, $this->hook->hasFilter('automatic_updater_disabled', '__return_false'));
+		$this->assertSame(10, $this->hook->hasFilter('automatic_updater_disabled', '__return_true'));
 		$this->assertFalse($this->hook->hasAction('wp_maybe_auto_update', 'wp_maybe_auto_update'));
+	}
+
+	/**
+	 * @testdox should disable the automatic updater when auto-updates are off
+	 * @preserveGlobalState disabled
+	 * @runInSeparateProcess
+	 */
+	public function testAutomaticUpdaterIsDisabled(): void
+	{
+		Option::update('auto_updates', false);
+		$this->instance->hook($this->hook);
+
+		$this->assertTrue(AUTOMATIC_UPDATER_DISABLED);
+		$this->assertTrue((new WP_Automatic_Updater())->is_disabled());
+	}
+
+	/**
+	 * @testdox should disable the updater while preserving an existing constant
+	 * @preserveGlobalState disabled
+	 * @runInSeparateProcess
+	 */
+	public function testAutomaticUpdaterWithExplicitConfig(): void
+	{
+		define('AUTOMATIC_UPDATER_DISABLED', false);
+		Option::update('auto_updates', false);
+		$this->instance->hook($this->hook);
+
+		$this->assertFalse(AUTOMATIC_UPDATER_DISABLED);
+		$this->assertTrue((new WP_Automatic_Updater())->is_disabled());
 	}
 
 	/** @testdox should return default values */

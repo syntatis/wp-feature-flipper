@@ -40,11 +40,11 @@ final class Updates implements Hookable, Extendable
 
 		if (! Option::isOn('auto_updates')) {
 			if (! defined('AUTOMATIC_UPDATER_DISABLED')) {
-				define('AUTOMATIC_UPDATER_DISABLED', false);
+				define('AUTOMATIC_UPDATER_DISABLED', true);
 			}
 
 			$hook->addFilter('auto_update_translation', '__return_false');
-			$hook->addFilter('automatic_updater_disabled', '__return_false');
+			$hook->addFilter('automatic_updater_disabled', '__return_true');
 			$hook->removeAction('wp_maybe_auto_update', 'wp_maybe_auto_update');
 			$hook->removeFilter('auto_plugin_update_send_email', '__return_false');
 		}
