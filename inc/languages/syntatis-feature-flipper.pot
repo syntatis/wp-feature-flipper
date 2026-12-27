@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-27T07:43:52+00:00\n"
+"POT-Creation-Date: 2026-12-27T10:51:14+00:00\n"
 "Project-Id-Version: Feature Flipper 2.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-feature-flipper\n"
 "X-Domain: syntatis-feature-flipper\n"
@@ -61,7 +61,7 @@ msgstr ""
 msgid "Unknown"
 msgstr ""
 
-#: app/Modules/Security.php:53
+#: app/Modules/Security.php:51
 msgid "Unauthorized API access."
 msgstr ""
 
@@ -74,10 +74,10 @@ msgid "Features"
 msgstr ""
 
 #: app/SettingPage.php:148
-#: src/setting-page/fieldset/AdminBarFieldset.jsx:35
-#: src/setting-page/fieldset/DashboardWidgetsFieldset.jsx:35
-#: src/setting-page/fieldset/GutenbergFieldset.jsx:73
-#: src/setting-page/fieldset/UpdatesFieldset.jsx:91
+#: src/setting-page/fieldset/AdminBarFieldset.jsx:42
+#: src/setting-page/fieldset/DashboardWidgetsFieldset.jsx:42
+#: src/setting-page/fieldset/GutenbergFieldset.jsx:81
+#: src/setting-page/fieldset/UpdatesFieldset.jsx:106
 msgid "Settings"
 msgstr ""
 
@@ -151,237 +151,231 @@ msgstr ""
 msgid "Read more"
 msgstr ""
 
+#. translators: %s: The constant name that defines the setting, e.g. "AUTOSAVE_INTERVAL".
+#: src/setting-page/components/HelpContent/LockedHelp.jsx:26
+#, js-format
+msgid "This setting is defined by %s in wp-config.php and cannot be changed here."
+msgstr ""
+
+#: src/setting-page/components/HelpContent/LockedHelp.jsx:34
+msgid "To change this setting here, remove or update the constant."
+msgstr ""
+
 #: src/setting-page/components/HelpTip/HelpTip.jsx:10
 msgid "Helpful information"
 msgstr ""
 
-#: src/setting-page/fieldset/AdminBarFieldset.jsx:15
+#: src/setting-page/fieldset/AdminBarFieldset.jsx:21
 #: src/setting-page/tabs/AdminTab.jsx:89
 msgid "Admin Bar"
 msgstr ""
 
-#: src/setting-page/fieldset/AdminBarFieldset.jsx:16
+#: src/setting-page/fieldset/AdminBarFieldset.jsx:22
 msgid "Show the Admin Bar on the front end"
 msgstr ""
 
-#: src/setting-page/fieldset/AdminBarFieldset.jsx:20
+#: src/setting-page/fieldset/AdminBarFieldset.jsx:26
 msgid "If switched off, the Admin Bar will not be displayed on the front end."
 msgstr ""
 
-#: src/setting-page/fieldset/AdminBarFieldset.jsx:27
+#: src/setting-page/fieldset/AdminBarFieldset.jsx:34
 msgid "When disabling the Admin Bar through this option, it will hide the Admin Bar on the front end only. The Admin Bar will still be visible in the admin area, and you will still be able to selectively hide which items are displayed on the Admin Bar."
 msgstr ""
 
-#: src/setting-page/fieldset/AdminBarFieldset.jsx:38
+#: src/setting-page/fieldset/AdminBarFieldset.jsx:45
 msgid "Menu"
 msgstr ""
 
-#: src/setting-page/fieldset/AdminBarFieldset.jsx:39
+#: src/setting-page/fieldset/AdminBarFieldset.jsx:46
 msgid "Unchecked menu items will be removed from the Admin Bar."
 msgstr ""
 
-#: src/setting-page/fieldset/AutosaveFieldset.jsx:32
+#: src/setting-page/fieldset/AutosaveFieldset.jsx:37
 msgid "Autosave"
 msgstr ""
 
-#: src/setting-page/fieldset/AutosaveFieldset.jsx:38
-msgid "This setting is currently disabled, since it is manually managed by the \"AUTOSAVE_INTERVAL\" constant."
-msgstr ""
-
-#: src/setting-page/fieldset/AutosaveFieldset.jsx:44
-msgid "To manage the autosave interval here, remove or update the constant."
-msgstr ""
-
-#: src/setting-page/fieldset/AutosaveFieldset.jsx:53
+#: src/setting-page/fieldset/AutosaveFieldset.jsx:45
 msgid "WordPress automatically saves changes while you edit posts and pages to help prevent data loss."
 msgstr ""
 
-#: src/setting-page/fieldset/AutosaveFieldset.jsx:59
+#: src/setting-page/fieldset/AutosaveFieldset.jsx:51
 msgid "Disabling autosave means unsaved changes could be lost if your browser crashes or your connection drops."
 msgstr ""
 
-#: src/setting-page/fieldset/AutosaveFieldset.jsx:75
+#: src/setting-page/fieldset/AutosaveFieldset.jsx:68
 msgid "Enable autosave"
 msgstr ""
 
-#: src/setting-page/fieldset/AutosaveFieldset.jsx:79
+#: src/setting-page/fieldset/AutosaveFieldset.jsx:72
 msgid "If switched off, WordPress will not automatically save your post and page edits."
 msgstr ""
 
 #. translators: %s: The minimum autosave interval in seconds.
-#: src/setting-page/fieldset/AutosaveFieldset.jsx:110
+#: src/setting-page/fieldset/AutosaveFieldset.jsx:103
 #, js-format
 msgid "The value must be at least %s seconds."
 msgstr ""
 
 #. translators: %s: The maximum autosave interval in seconds.
-#: src/setting-page/fieldset/AutosaveFieldset.jsx:121
+#: src/setting-page/fieldset/AutosaveFieldset.jsx:114
 #, js-format
 msgid "The value must be at most %s seconds."
 msgstr ""
 
-#: src/setting-page/fieldset/AutosaveFieldset.jsx:131
+#: src/setting-page/fieldset/AutosaveFieldset.jsx:124
 msgid "seconds"
 msgstr ""
 
-#: src/setting-page/fieldset/AutosaveFieldset.jsx:135
+#: src/setting-page/fieldset/AutosaveFieldset.jsx:128
 msgid "Shorter intervals can help reduce the amount of work lost if an editing session is interrupted, while longer intervals can reduce the frequency of autosave requests."
 msgstr ""
 
-#: src/setting-page/fieldset/CommentsFieldset.jsx:24
+#: src/setting-page/fieldset/CommentsFieldset.jsx:32
 msgid "Comments"
 msgstr ""
 
-#: src/setting-page/fieldset/CommentsFieldset.jsx:25
+#: src/setting-page/fieldset/CommentsFieldset.jsx:33
 msgid "Enable comments"
 msgstr ""
 
-#: src/setting-page/fieldset/CommentsFieldset.jsx:26
+#: src/setting-page/fieldset/CommentsFieldset.jsx:34
 msgid "If switched off, comments will be disabled site-wide."
 msgstr ""
 
-#: src/setting-page/fieldset/CommentsFieldset.jsx:36
+#: src/setting-page/fieldset/CommentsFieldset.jsx:45
 msgid "Minimum length:"
 msgstr ""
 
-#: src/setting-page/fieldset/CommentsFieldset.jsx:43
+#: src/setting-page/fieldset/CommentsFieldset.jsx:55
 msgid "Apply minimum number of characters required to post a comment."
 msgstr ""
 
 #. translators: %s: The minimum number of characters.
-#: src/setting-page/fieldset/CommentsFieldset.jsx:61
-#: src/setting-page/fieldset/CommentsFieldset.jsx:109
+#: src/setting-page/fieldset/CommentsFieldset.jsx:73
+#: src/setting-page/fieldset/CommentsFieldset.jsx:127
 #, js-format
 msgid "The value must be at least %s characters."
 msgstr ""
 
-#: src/setting-page/fieldset/CommentsFieldset.jsx:75
-#: src/setting-page/fieldset/CommentsFieldset.jsx:123
+#: src/setting-page/fieldset/CommentsFieldset.jsx:90
+#: src/setting-page/fieldset/CommentsFieldset.jsx:144
 msgid "characters"
 msgstr ""
 
-#: src/setting-page/fieldset/CommentsFieldset.jsx:84
+#: src/setting-page/fieldset/CommentsFieldset.jsx:99
 msgid "Maximum length:"
 msgstr ""
 
-#: src/setting-page/fieldset/CommentsFieldset.jsx:91
+#: src/setting-page/fieldset/CommentsFieldset.jsx:109
 msgid "Apply maximum number of characters required to post a comment."
 msgstr ""
 
-#: src/setting-page/fieldset/DashboardWidgetsFieldset.jsx:20
+#: src/setting-page/fieldset/DashboardWidgetsFieldset.jsx:26
 msgid "Dashboard Widgets"
 msgstr ""
 
-#: src/setting-page/fieldset/DashboardWidgetsFieldset.jsx:21
+#: src/setting-page/fieldset/DashboardWidgetsFieldset.jsx:27
 msgid "Enable Dashboard widgets"
 msgstr ""
 
-#: src/setting-page/fieldset/DashboardWidgetsFieldset.jsx:25
+#: src/setting-page/fieldset/DashboardWidgetsFieldset.jsx:31
 msgid "If switched off, all widgets will be removed from the Dashboard."
 msgstr ""
 
-#: src/setting-page/fieldset/DashboardWidgetsFieldset.jsx:43
+#: src/setting-page/fieldset/DashboardWidgetsFieldset.jsx:50
 msgid "Widgets"
 msgstr ""
 
-#: src/setting-page/fieldset/DashboardWidgetsFieldset.jsx:44
+#: src/setting-page/fieldset/DashboardWidgetsFieldset.jsx:51
 msgid "Unchecked widgets will be removed from the Dashboard."
 msgstr ""
 
-#: src/setting-page/fieldset/GutenbergFieldset.jsx:26
+#: src/setting-page/fieldset/GutenbergFieldset.jsx:28
 msgid "Select the post types that will use the block editor."
 msgstr ""
 
-#: src/setting-page/fieldset/GutenbergFieldset.jsx:30
+#: src/setting-page/fieldset/GutenbergFieldset.jsx:32
 msgid "Post Types"
 msgstr ""
 
-#: src/setting-page/fieldset/GutenbergFieldset.jsx:61
+#: src/setting-page/fieldset/GutenbergFieldset.jsx:68
 msgid "Block Editor"
 msgstr ""
 
-#: src/setting-page/fieldset/GutenbergFieldset.jsx:62
+#: src/setting-page/fieldset/GutenbergFieldset.jsx:69
 msgid "Enable the block editor (a.k.a Gutenberg)"
 msgstr ""
 
-#: src/setting-page/fieldset/GutenbergFieldset.jsx:66
+#: src/setting-page/fieldset/GutenbergFieldset.jsx:73
 msgid "If switched off, the block editor will be disabled and the classic editor will be used."
 msgstr ""
 
-#: src/setting-page/fieldset/HeartbeatFieldset.jsx:42
+#: src/setting-page/fieldset/HeartbeatFieldset.jsx:46
 msgid "Enable the Heartbeat API"
 msgstr ""
 
-#: src/setting-page/fieldset/HeartbeatFieldset.jsx:46
+#: src/setting-page/fieldset/HeartbeatFieldset.jsx:50
 msgid "If switched off, WordPress will stop sending Heartbeat API requests."
 msgstr ""
 
-#: src/setting-page/fieldset/HeartbeatFieldset.jsx:53
+#: src/setting-page/fieldset/HeartbeatFieldset.jsx:57
 msgid "The Heartbeat API enables real-time communication between the browser and server using periodic AJAX requests."
 msgstr ""
 
-#: src/setting-page/fieldset/HeartbeatFieldset.jsx:59
+#: src/setting-page/fieldset/HeartbeatFieldset.jsx:63
 msgid "It powers features like auto-saving posts, post locking to prevent simultaneous edits, session management to extend login times, and real-time dashboard updates for plugins."
 msgstr ""
 
-#: src/setting-page/fieldset/HeartbeatFieldset.jsx:65
+#: src/setting-page/fieldset/HeartbeatFieldset.jsx:69
 msgid "While it improves interactivity and functionality, it can increase server load, especially on shared hosting. You may customize the frequency if necessary for performance optimization."
 msgstr ""
 
-#: src/setting-page/fieldset/HeartbeatFieldset.jsx:82
+#: src/setting-page/fieldset/HeartbeatFieldset.jsx:86
 msgid "On admin"
 msgstr ""
 
-#: src/setting-page/fieldset/HeartbeatFieldset.jsx:96
+#: src/setting-page/fieldset/HeartbeatFieldset.jsx:103
 msgid "Enable request on the admin area once every"
 msgstr ""
 
-#: src/setting-page/fieldset/HeartbeatFieldset.jsx:120
-#: src/setting-page/fieldset/HeartbeatFieldset.jsx:210
+#: src/setting-page/fieldset/HeartbeatFieldset.jsx:134
+#: src/setting-page/fieldset/HeartbeatFieldset.jsx:232
 msgid "15 seconds"
 msgstr ""
 
-#: src/setting-page/fieldset/HeartbeatFieldset.jsx:126
-#: src/setting-page/fieldset/HeartbeatFieldset.jsx:216
+#: src/setting-page/fieldset/HeartbeatFieldset.jsx:140
+#: src/setting-page/fieldset/HeartbeatFieldset.jsx:238
 msgid "30 seconds"
 msgstr ""
 
-#: src/setting-page/fieldset/HeartbeatFieldset.jsx:132
-#: src/setting-page/fieldset/HeartbeatFieldset.jsx:222
+#: src/setting-page/fieldset/HeartbeatFieldset.jsx:146
+#: src/setting-page/fieldset/HeartbeatFieldset.jsx:244
 msgid "1 minute"
 msgstr ""
 
-#: src/setting-page/fieldset/HeartbeatFieldset.jsx:138
-#: src/setting-page/fieldset/HeartbeatFieldset.jsx:228
+#: src/setting-page/fieldset/HeartbeatFieldset.jsx:152
+#: src/setting-page/fieldset/HeartbeatFieldset.jsx:250
 msgid "2 minutes"
 msgstr ""
 
-#: src/setting-page/fieldset/HeartbeatFieldset.jsx:144
+#: src/setting-page/fieldset/HeartbeatFieldset.jsx:158
 msgid "5 minutes"
 msgstr ""
 
-#: src/setting-page/fieldset/HeartbeatFieldset.jsx:150
+#: src/setting-page/fieldset/HeartbeatFieldset.jsx:164
 msgid "10 minutes"
 msgstr ""
 
-#: src/setting-page/fieldset/HeartbeatFieldset.jsx:166
+#: src/setting-page/fieldset/HeartbeatFieldset.jsx:180
 msgid "On post editor"
 msgstr ""
 
-#: src/setting-page/fieldset/HeartbeatFieldset.jsx:183
+#: src/setting-page/fieldset/HeartbeatFieldset.jsx:200
 msgid "Enable request on the post editor once every"
 msgstr ""
 
-#: src/setting-page/fieldset/HttpExternalRequestsFieldset.jsx:36
+#: src/setting-page/fieldset/HttpExternalRequestsFieldset.jsx:49
 msgid "External HTTP Requests"
-msgstr ""
-
-#: src/setting-page/fieldset/HttpExternalRequestsFieldset.jsx:45
-msgid "This setting is currently locked because it is managed by the \"WP_HTTP_BLOCK_EXTERNAL\" constant."
-msgstr ""
-
-#: src/setting-page/fieldset/HttpExternalRequestsFieldset.jsx:51
-msgid "To manage external HTTP requests here, remove or update the constant."
 msgstr ""
 
 #: src/setting-page/fieldset/HttpExternalRequestsFieldset.jsx:60
@@ -404,328 +398,322 @@ msgstr ""
 msgid "Accessible Hosts"
 msgstr ""
 
-#: src/setting-page/fieldset/HttpExternalRequestsFieldset.jsx:106
-msgid "This list is currently managed by the \"WP_ACCESSIBLE_HOSTS\" constant."
+#. translators: %s: The constant name that defines the list.
+#: src/setting-page/fieldset/HttpExternalRequestsFieldset.jsx:108
+#, js-format
+msgid "This list is currently managed by the \"%s\" constant."
 msgstr ""
 
-#: src/setting-page/fieldset/HttpExternalRequestsFieldset.jsx:110
+#: src/setting-page/fieldset/HttpExternalRequestsFieldset.jsx:114
 msgid "Enter one host per line. Wildcard entries, such as \"*.wordpress.org\", are supported."
 msgstr ""
 
-#: src/setting-page/fieldset/ImageQualityFieldset.jsx:15
+#: src/setting-page/fieldset/ImageQualityFieldset.jsx:20
 msgid "Image Quality"
 msgstr ""
 
-#: src/setting-page/fieldset/ImageQualityFieldset.jsx:16
+#: src/setting-page/fieldset/ImageQualityFieldset.jsx:21
 msgid "Settings to control the quality of the uploaded images."
 msgstr ""
 
-#: src/setting-page/fieldset/ImageQualityFieldset.jsx:25
+#: src/setting-page/fieldset/ImageQualityFieldset.jsx:30
 msgid "Enable JPEG image compression"
 msgstr ""
 
-#: src/setting-page/fieldset/ImageQualityFieldset.jsx:29
+#: src/setting-page/fieldset/ImageQualityFieldset.jsx:34
 msgid "If switched off, the image with JPEG format will be uploaded with the original quality."
 msgstr ""
 
 #. translators: %s: The minimum JPEG quality percentage.
-#: src/setting-page/fieldset/ImageQualityFieldset.jsx:57
+#: src/setting-page/fieldset/ImageQualityFieldset.jsx:63
 #, js-format
 msgid "The value must be at least %s percent."
 msgstr ""
 
 #. translators: %s: The maximum JPEG quality percentage.
-#: src/setting-page/fieldset/ImageQualityFieldset.jsx:68
+#: src/setting-page/fieldset/ImageQualityFieldset.jsx:74
 #, js-format
 msgid "The value must be at most %s percent."
 msgstr ""
 
-#: src/setting-page/fieldset/ImageQualityFieldset.jsx:86
-#: src/setting-page/fieldset/ImageQualityFieldset.jsx:92
+#: src/setting-page/fieldset/ImageQualityFieldset.jsx:95
+#: src/setting-page/fieldset/ImageQualityFieldset.jsx:101
 msgid "Quality"
 msgstr ""
 
-#: src/setting-page/fieldset/ImageSizesFieldset.jsx:19
+#: src/setting-page/fieldset/ImageSizesFieldset.jsx:22
 msgid "Image Sizes"
 msgstr ""
 
-#: src/setting-page/fieldset/ImageSizesFieldset.jsx:20
+#: src/setting-page/fieldset/ImageSizesFieldset.jsx:23
 msgid "Settings to control the size of the uploaded images."
 msgstr ""
 
-#: src/setting-page/fieldset/ImageSizesFieldset.jsx:28
+#: src/setting-page/fieldset/ImageSizesFieldset.jsx:31
 msgid "Big Image Size"
 msgstr ""
 
-#: src/setting-page/fieldset/ImageSizesFieldset.jsx:29
+#: src/setting-page/fieldset/ImageSizesFieldset.jsx:32
 msgid "Enable big image size threshold"
 msgstr ""
 
-#: src/setting-page/fieldset/ImageSizesFieldset.jsx:33
+#: src/setting-page/fieldset/ImageSizesFieldset.jsx:36
 msgid "If switched off, WordPress will not scale down images that exceed the specified threshold."
 msgstr ""
 
-#: src/setting-page/fieldset/ImageSizesFieldset.jsx:43
+#: src/setting-page/fieldset/ImageSizesFieldset.jsx:45
 msgid "Since WordPress 5.3, images wider or taller than the threshold are automatically scaled down when uploaded, while the original image is kept in the uploads directory."
 msgstr ""
 
-#: src/setting-page/fieldset/ImageSizesFieldset.jsx:49
+#: src/setting-page/fieldset/ImageSizesFieldset.jsx:51
 msgid "The default of 2560px is recommended for most sites. Disabling the automatic scaling, or raising the threshold, preserves very large images as-is. This may increase storage usage, slow down uploads, and deliver larger files to visitors."
 msgstr ""
 
-#: src/setting-page/fieldset/ImageSizesFieldset.jsx:55
+#: src/setting-page/fieldset/ImageSizesFieldset.jsx:57
 msgid "Changing this setting does not resize images that have already been uploaded."
 msgstr ""
 
 #. translators: %s: The minimum big image size threshold in pixels.
-#: src/setting-page/fieldset/ImageSizesFieldset.jsx:80
+#: src/setting-page/fieldset/ImageSizesFieldset.jsx:82
 #, js-format
 msgid "The value must be at least %s px."
 msgstr ""
 
 #. translators: %s: The maximum big image size threshold in pixels.
-#: src/setting-page/fieldset/ImageSizesFieldset.jsx:91
+#: src/setting-page/fieldset/ImageSizesFieldset.jsx:93
 #, js-format
 msgid "The value must be at most %s px."
 msgstr ""
 
-#: src/setting-page/fieldset/ImageSizesFieldset.jsx:108
+#: src/setting-page/fieldset/ImageSizesFieldset.jsx:113
 msgid "Threshold"
 msgstr ""
 
-#: src/setting-page/fieldset/ImageSizesFieldset.jsx:114
+#: src/setting-page/fieldset/ImageSizesFieldset.jsx:119
 msgid "px"
 msgstr ""
 
-#: src/setting-page/fieldset/ImageSizesFieldset.jsx:115
+#: src/setting-page/fieldset/ImageSizesFieldset.jsx:120
 msgid "Big image threshold in pixels"
 msgstr ""
 
-#: src/setting-page/fieldset/LazyLoadingFieldset.jsx:20
+#: src/setting-page/fieldset/LazyLoadingFieldset.jsx:28
 msgid "Lazy Loading"
 msgstr ""
 
-#: src/setting-page/fieldset/LazyLoadingFieldset.jsx:21
+#: src/setting-page/fieldset/LazyLoadingFieldset.jsx:29
 msgid "Enable native lazy loading"
 msgstr ""
 
-#: src/setting-page/fieldset/LazyLoadingFieldset.jsx:25
+#: src/setting-page/fieldset/LazyLoadingFieldset.jsx:33
 msgid "If switched off, WordPress will not add the \"loading\" attribute to images and iframes."
 msgstr ""
 
-#: src/setting-page/fieldset/LazyLoadingFieldset.jsx:32
+#: src/setting-page/fieldset/LazyLoadingFieldset.jsx:40
 msgid "Native lazy loading tells the browser to defer loading images and iframes until they are about to enter the viewport. WordPress adds the \"loading\" attribute automatically since version 5.5."
 msgstr ""
 
-#: src/setting-page/fieldset/LazyLoadingFieldset.jsx:38
+#: src/setting-page/fieldset/LazyLoadingFieldset.jsx:46
 msgid "WordPress loads the first few content media elements eagerly so they appear sooner on the initial viewport. Customizing the number can be useful on pages with many media elements."
 msgstr ""
 
-#: src/setting-page/fieldset/LazyLoadingFieldset.jsx:50
+#: src/setting-page/fieldset/LazyLoadingFieldset.jsx:59
 msgid "Images"
 msgstr ""
 
-#: src/setting-page/fieldset/LazyLoadingFieldset.jsx:53
+#: src/setting-page/fieldset/LazyLoadingFieldset.jsx:65
 msgid "Add the \"loading\" attribute to images."
 msgstr ""
 
-#: src/setting-page/fieldset/LazyLoadingFieldset.jsx:59
+#: src/setting-page/fieldset/LazyLoadingFieldset.jsx:71
 msgid "Iframes"
 msgstr ""
 
-#: src/setting-page/fieldset/LazyLoadingFieldset.jsx:62
+#: src/setting-page/fieldset/LazyLoadingFieldset.jsx:77
 msgid "Add the \"loading\" attribute to iframes."
 msgstr ""
 
-#: src/setting-page/fieldset/LazyLoadingFieldset.jsx:69
+#: src/setting-page/fieldset/LazyLoadingFieldset.jsx:84
 msgid "Customize eager loading"
 msgstr ""
 
-#: src/setting-page/fieldset/LazyLoadingFieldset.jsx:78
+#: src/setting-page/fieldset/LazyLoadingFieldset.jsx:96
 msgid "Set how many of the first content media elements are loaded eagerly before lazy loading applies."
 msgstr ""
 
 #. translators: %s: The minimum number of eagerly loaded media elements.
-#: src/setting-page/fieldset/LazyLoadingFieldset.jsx:105
+#: src/setting-page/fieldset/LazyLoadingFieldset.jsx:130
 #, js-format
 msgid "The value must be at least %s."
 msgstr ""
 
 #. translators: %s: The maximum number of eagerly loaded media elements.
-#: src/setting-page/fieldset/LazyLoadingFieldset.jsx:116
+#: src/setting-page/fieldset/LazyLoadingFieldset.jsx:141
 #, js-format
 msgid "The value must be at most %s."
 msgstr ""
 
-#: src/setting-page/fieldset/LazyLoadingFieldset.jsx:126
+#: src/setting-page/fieldset/LazyLoadingFieldset.jsx:151
 msgid "Eagerly loaded media"
 msgstr ""
 
-#: src/setting-page/fieldset/LazyLoadingFieldset.jsx:130
+#: src/setting-page/fieldset/LazyLoadingFieldset.jsx:155
 msgid "media"
 msgstr ""
 
-#: src/setting-page/fieldset/RevisionsFieldset.jsx:20
+#: src/setting-page/fieldset/RevisionsFieldset.jsx:24
 msgid "Revisions"
 msgstr ""
 
-#: src/setting-page/fieldset/RevisionsFieldset.jsx:21
+#: src/setting-page/fieldset/RevisionsFieldset.jsx:25
 msgid "Enable post revisions"
 msgstr ""
 
-#: src/setting-page/fieldset/RevisionsFieldset.jsx:22
+#: src/setting-page/fieldset/RevisionsFieldset.jsx:26
 msgid "If switched off, revisions of your posts will not be saved."
 msgstr ""
 
-#: src/setting-page/fieldset/RevisionsFieldset.jsx:29
+#: src/setting-page/fieldset/RevisionsFieldset.jsx:33
 msgid "While the revision feature is helpful for recovering content, storing too many revisions can clutter the database, slow down performance, and use up storage space."
 msgstr ""
 
-#: src/setting-page/fieldset/RevisionsFieldset.jsx:35
+#: src/setting-page/fieldset/RevisionsFieldset.jsx:39
 msgid "Limiting or disabling revisions can help to improve your site database more efficient, especially for multi-author blogs or sites with limited hosting resources."
 msgstr ""
 
-#: src/setting-page/fieldset/RevisionsFieldset.jsx:53
+#: src/setting-page/fieldset/RevisionsFieldset.jsx:61
 msgid "Maximum revisions"
 msgstr ""
 
 #. translators: %s: The minimum number of revisions.
-#: src/setting-page/fieldset/RevisionsFieldset.jsx:71
+#: src/setting-page/fieldset/RevisionsFieldset.jsx:79
 #, js-format
 msgid "The value must be at least %s revisions."
 msgstr ""
 
 #. translators: %s: The maximum number of revisions.
-#: src/setting-page/fieldset/RevisionsFieldset.jsx:82
+#: src/setting-page/fieldset/RevisionsFieldset.jsx:90
 #, js-format
 msgid "The value must be at most %s revisions."
 msgstr ""
 
-#: src/setting-page/fieldset/RevisionsFieldset.jsx:92
+#: src/setting-page/fieldset/RevisionsFieldset.jsx:100
 msgid "revisions"
 msgstr ""
 
-#: src/setting-page/fieldset/RevisionsFieldset.jsx:96
+#: src/setting-page/fieldset/RevisionsFieldset.jsx:101
 msgid "Leave empty to keep all revisions, or enter the maximum number of revisions to keep."
 msgstr ""
 
-#: src/setting-page/fieldset/TrashRetentionFieldset.jsx:32
+#: src/setting-page/fieldset/TrashRetentionFieldset.jsx:39
 msgid "Trash Retention"
 msgstr ""
 
-#: src/setting-page/fieldset/TrashRetentionFieldset.jsx:38
-msgid "This setting is currently disabled, since it is manually managed by the \"EMPTY_TRASH_DAYS\" constant."
-msgstr ""
-
-#: src/setting-page/fieldset/TrashRetentionFieldset.jsx:44
-msgid "To manage Trash retention here, remove or update the constant."
-msgstr ""
-
-#: src/setting-page/fieldset/TrashRetentionFieldset.jsx:53
+#: src/setting-page/fieldset/TrashRetentionFieldset.jsx:47
 msgid "WordPress keeps deleted posts and comments in the Trash for 30 days by default."
 msgstr ""
 
-#: src/setting-page/fieldset/TrashRetentionFieldset.jsx:59
+#: src/setting-page/fieldset/TrashRetentionFieldset.jsx:53
 msgid "You can change how long items remain in the Trash before they are permanently deleted, or disable the Trash so that deleted content is removed immediately."
 msgstr ""
 
-#: src/setting-page/fieldset/TrashRetentionFieldset.jsx:75
+#: src/setting-page/fieldset/TrashRetentionFieldset.jsx:69
 msgid "Enable Trash retention"
 msgstr ""
 
-#: src/setting-page/fieldset/TrashRetentionFieldset.jsx:79
+#: src/setting-page/fieldset/TrashRetentionFieldset.jsx:73
 msgid "If switched off, deleted content is permanently removed instead of being moved to the Trash."
 msgstr ""
 
 #. translators: %s: The minimum trash retention in days.
-#: src/setting-page/fieldset/TrashRetentionFieldset.jsx:113
+#: src/setting-page/fieldset/TrashRetentionFieldset.jsx:107
 #, js-format
 msgid "The value must be at least %s days."
 msgstr ""
 
 #. translators: %s: The maximum trash retention in days.
-#: src/setting-page/fieldset/TrashRetentionFieldset.jsx:124
+#: src/setting-page/fieldset/TrashRetentionFieldset.jsx:118
 #, js-format
 msgid "The value must be at most %s days."
 msgstr ""
 
-#: src/setting-page/fieldset/TrashRetentionFieldset.jsx:134
+#: src/setting-page/fieldset/TrashRetentionFieldset.jsx:128
 msgid "days"
 msgstr ""
 
-#: src/setting-page/fieldset/TrashRetentionFieldset.jsx:136
+#: src/setting-page/fieldset/TrashRetentionFieldset.jsx:129
 msgid "Choose how long deleted content should remain in the Trash before it is permanently deleted."
 msgstr ""
 
-#: src/setting-page/fieldset/UpdatesFieldset.jsx:41
+#: src/setting-page/fieldset/UpdatesFieldset.jsx:49
 msgid "Updates"
 msgstr ""
 
-#: src/setting-page/fieldset/UpdatesFieldset.jsx:52
+#: src/setting-page/fieldset/UpdatesFieldset.jsx:66
 msgid "Enable all updates"
 msgstr ""
 
-#: src/setting-page/fieldset/UpdatesFieldset.jsx:56
+#: src/setting-page/fieldset/UpdatesFieldset.jsx:70
 msgid "Enable updates for WordPress core, plugins, and themes."
 msgstr ""
 
-#: src/setting-page/fieldset/UpdatesFieldset.jsx:77
+#: src/setting-page/fieldset/UpdatesFieldset.jsx:92
 msgid "Enable automatic updates for WordPress core, plugins, and themes."
 msgstr ""
 
-#: src/setting-page/fieldset/UpdatesFieldset.jsx:81
+#: src/setting-page/fieldset/UpdatesFieldset.jsx:96
 msgid "Enable all automatic updates"
 msgstr ""
 
-#: src/setting-page/fieldset/UpdatesFieldset.jsx:124
+#: src/setting-page/fieldset/UpdatesFieldset.jsx:142
 msgid "Enable WordPress core update"
 msgstr ""
 
-#: src/setting-page/fieldset/UpdatesFieldset.jsx:128
-#: src/setting-page/fieldset/UpdatesFieldset.jsx:188
-#: src/setting-page/fieldset/UpdatesFieldset.jsx:263
+#: src/setting-page/fieldset/UpdatesFieldset.jsx:146
+#: src/setting-page/fieldset/UpdatesFieldset.jsx:209
+#: src/setting-page/fieldset/UpdatesFieldset.jsx:293
 msgid "Enable update"
 msgstr ""
 
-#: src/setting-page/fieldset/UpdatesFieldset.jsx:151
+#: src/setting-page/fieldset/UpdatesFieldset.jsx:172
 msgid "Enable WordPress core automatic update"
 msgstr ""
 
-#: src/setting-page/fieldset/UpdatesFieldset.jsx:155
-#: src/setting-page/fieldset/UpdatesFieldset.jsx:219
-#: src/setting-page/fieldset/UpdatesFieldset.jsx:293
+#: src/setting-page/fieldset/UpdatesFieldset.jsx:176
+#: src/setting-page/fieldset/UpdatesFieldset.jsx:246
+#: src/setting-page/fieldset/UpdatesFieldset.jsx:326
 msgid "Enable automatic update"
 msgstr ""
 
-#: src/setting-page/fieldset/UpdatesFieldset.jsx:163
+#: src/setting-page/fieldset/UpdatesFieldset.jsx:184
 msgid "Manage WordPress core update configurations."
 msgstr ""
 
-#: src/setting-page/fieldset/UpdatesFieldset.jsx:174
+#: src/setting-page/fieldset/UpdatesFieldset.jsx:195
 msgid "Plugins"
 msgstr ""
 
-#: src/setting-page/fieldset/UpdatesFieldset.jsx:184
+#: src/setting-page/fieldset/UpdatesFieldset.jsx:205
 msgid "Enable plugins update"
 msgstr ""
 
-#: src/setting-page/fieldset/UpdatesFieldset.jsx:235
+#: src/setting-page/fieldset/UpdatesFieldset.jsx:262
 msgid "Manage plugins update configurations."
 msgstr ""
 
-#: src/setting-page/fieldset/UpdatesFieldset.jsx:246
+#: src/setting-page/fieldset/UpdatesFieldset.jsx:273
 msgid "Themes"
 msgstr ""
 
-#: src/setting-page/fieldset/UpdatesFieldset.jsx:259
+#: src/setting-page/fieldset/UpdatesFieldset.jsx:289
 msgid "Enable themes update"
 msgstr ""
 
-#: src/setting-page/fieldset/UpdatesFieldset.jsx:289
+#: src/setting-page/fieldset/UpdatesFieldset.jsx:322
 msgid "Enable themes automatic update"
 msgstr ""
 
-#: src/setting-page/fieldset/UpdatesFieldset.jsx:309
+#: src/setting-page/fieldset/UpdatesFieldset.jsx:342
 msgid "Manage themes update configurations."
 msgstr ""
 

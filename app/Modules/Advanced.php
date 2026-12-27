@@ -10,10 +10,8 @@ use SFFV\Codex\Foundation\Hooks\Hook;
 use SFFV\Psr\Container\ContainerInterface;
 use Syntatis\FeatureFlipper\Features\Heartbeat\Heartbeat;
 use Syntatis\FeatureFlipper\Features\Updates\Updates;
+use Syntatis\FeatureFlipper\Helpers\NativeConstant;
 use Syntatis\FeatureFlipper\Helpers\Option;
-
-use function define;
-use function defined;
 
 use const PHP_INT_MAX;
 
@@ -38,8 +36,8 @@ final class Advanced implements Hookable, Extendable
 			PHP_INT_MAX,
 		);
 
-		if (! Option::isOn('cron') && ! defined('DISABLE_WP_CRON')) {
-			define('DISABLE_WP_CRON', true);
+		if (! Option::isOn('cron')) {
+			NativeConstant::set('DISABLE_WP_CRON', true);
 		}
 	}
 

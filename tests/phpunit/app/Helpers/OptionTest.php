@@ -196,6 +196,7 @@ class OptionTest extends WPTestCase
 		yield ['delete:foo', 'delete_option_syntatis_feature_flipper_foo'];
 		yield ['add:foo', 'add_option_syntatis_feature_flipper_foo'];
 		yield ['sanitize:foo', 'sanitize_option_syntatis_feature_flipper_foo'];
+		yield ['pre_update:foo', 'pre_update_option_syntatis_feature_flipper_foo'];
 	}
 
 	/**

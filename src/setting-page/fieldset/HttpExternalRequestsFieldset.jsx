@@ -1,18 +1,31 @@
 /* eslint-disable jsx-a11y/label-has-associated-control -- Handled by the `labelProps` */
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 import { useState } from '@wordpress/element';
 import { Switch, TextArea } from '@syntatis/kubrick';
 import { useSettingsContext } from '../form';
-import { HelpContent, HelpTip } from '../components';
+import { HelpContent, HelpTip, LockedHelp } from '../components';
+import { collectLockSources } from '../utils/locks';
 import styles from './styles.module.scss';
 
 export const HttpExternalRequestsFieldset = () => {
-	const { getOption, getOptionName, inputProps, labelProps, inlineData } =
-		useSettingsContext();
+	const {
+		getOption,
+		getOptionLock,
+		getOptionName,
+		inputProps,
+		labelProps,
+		inlineData,
+	} = useSettingsContext();
 
 	const feature = inlineData.features?.externalHttpRequests || {};
-	const isLocked = feature.isLocked === true;
-	const isHostsLocked = feature.isHostsLocked === true;
+	const mainLock = getOptionLock( 'http_external_requests' );
+	const hostsLockSource = getOptionLock( 'http_accessible_hosts' );
+	const isLocked = Boolean( mainLock );
+	const isHostsLocked = Boolean( hostsLockSource );
+	const lockedSources = collectLockSources( getOptionLock, [
+		'http_external_requests',
+		'http_accessible_hosts',
+	] );
 	const initialAllowed =
 		typeof feature.isAllowed === 'boolean'
 			? feature.isAllowed
@@ -39,21 +52,8 @@ export const HttpExternalRequestsFieldset = () => {
 						) }
 					</label>
 					<HelpTip>
-						{ isLocked ? (
-							<HelpContent>
-								<p>
-									{ __(
-										'This setting is currently locked because it is managed by the "WP_HTTP_BLOCK_EXTERNAL" constant.',
-										'syntatis-feature-flipper'
-									) }
-								</p>
-								<p>
-									{ __(
-										'To manage external HTTP requests here, remove or update the constant.',
-										'syntatis-feature-flipper'
-									) }
-								</p>
-							</HelpContent>
+						{ lockedSources.length > 0 ? (
+							<LockedHelp sources={ lockedSources } />
 						) : (
 							<HelpContent readmore="https://developer.wordpress.org/advanced-administration/wordpress/wp-config/#block-external-url-requests">
 								<p>
@@ -103,9 +103,13 @@ export const HttpExternalRequestsFieldset = () => {
 							) }
 							description={
 								isHostsLocked
-									? __(
-											'This list is currently managed by the "WP_ACCESSIBLE_HOSTS" constant.',
-											'syntatis-feature-flipper'
+									? sprintf(
+											/* translators: %s: The constant name that defines the list. */
+											__(
+												'This list is currently managed by the "%s" constant.',
+												'syntatis-feature-flipper'
+											),
+											hostsLockSource
 										)
 									: __(
 											'Enter one host per line. Wildcard entries, such as "*.wordpress.org", are supported.',

@@ -4,15 +4,12 @@ declare(strict_types=1);
 
 namespace Syntatis\Tests\Features;
 
-use ReflectionProperty;
 use SFFV\Codex\Foundation\Hooks\Hook;
 use Syntatis\FeatureFlipper\Contracts\InlineDataProvider;
 use Syntatis\FeatureFlipper\Features\TrashRetention;
 use Syntatis\FeatureFlipper\Helpers\Option;
 use Syntatis\FeatureFlipper\InlineData;
 use Syntatis\Tests\WPTestCase;
-
-use const PHP_VERSION_ID;
 
 /**
  * @group feature-trash-retention
@@ -28,15 +25,6 @@ class TrashRetentionTest extends WPTestCase
 		parent::set_up();
 
 		$this->instance = new TrashRetention();
-
-		// Reset the state captured during the plugin bootstrap.
-		$reflection = new ReflectionProperty(TrashRetention::class, 'wasPredefined');
-
-		if (PHP_VERSION_ID < 80100) {
-			$reflection->setAccessible(true);
-		}
-
-		$reflection->setValue(null, false);
 	}
 
 	// phpcs:ignore PSR1.Methods.CamelCapsMethodName.NotCamelCaps -- WordPress convention.
@@ -108,15 +96,20 @@ class TrashRetentionTest extends WPTestCase
 	public function testHookRespectsPredefinedConstant(): void
 	{
 		Option::update('trash_retention', 7);
+		self::markNativeConstantDefinedByPlugin('EMPTY_TRASH_DAYS', false);
 
-		$hook = new Hook();
-		$this->instance->hook($hook);
+		try {
+			$hook = new Hook();
+			$this->instance->hook($hook);
 
-		$this->assertSame(30, EMPTY_TRASH_DAYS);
-		$this->assertTrue(TrashRetention::hasExplicitConfig());
-		$this->assertSame(30, TrashRetention::effectiveDays());
-		$this->assertSame(10, $hook->hasFilter(Option::hook('sanitize:trash_retention'), [$this->instance, 'sanitize']));
-		$this->assertInstanceOf(InlineDataProvider::class, $this->instance);
+			$this->assertSame(30, EMPTY_TRASH_DAYS);
+			$this->assertTrue(TrashRetention::hasExplicitConfig());
+			$this->assertSame(30, TrashRetention::effectiveDays());
+			$this->assertSame(10, $hook->hasFilter(Option::hook('sanitize:trash_retention'), [$this->instance, 'sanitize']));
+			$this->assertInstanceOf(InlineDataProvider::class, $this->instance);
+		} finally {
+			self::markNativeConstantDefinedByPlugin('EMPTY_TRASH_DAYS', true);
+		}
 	}
 
 	/**

@@ -3,10 +3,16 @@ import { SwitchFieldset } from './SwitchFieldset';
 import { Checkbox, CheckboxGroup } from '@syntatis/kubrick';
 import { useSettingsContext } from '../form';
 import { Details, HelpContent } from '../components';
+import { collectLockSources } from '../utils/locks';
 
 export const AdminBarFieldset = () => {
-	const { getOption, inputProps, inlineData } = useSettingsContext();
+	const { getOption, getOptionLock, inputProps, inlineData } =
+		useSettingsContext();
 	const menu = inlineData.$wp.adminBarMenu || [];
+	const lockedSources = collectLockSources( getOptionLock, [
+		'admin_bar',
+		'admin_bar_menu',
+	] );
 
 	return (
 		<SwitchFieldset
@@ -21,6 +27,7 @@ export const AdminBarFieldset = () => {
 				'If switched off, the Admin Bar will not be displayed on the front end.',
 				'syntatis-feature-flipper'
 			) }
+			lockedSources={ lockedSources }
 			help={
 				<HelpContent>
 					<p>
@@ -40,6 +47,7 @@ export const AdminBarFieldset = () => {
 						'Unchecked menu items will be removed from the Admin Bar.',
 						'syntatis-feature-flipper'
 					) }
+					isDisabled={ Boolean( getOptionLock( 'admin_bar_menu' ) ) }
 					{ ...inputProps( 'admin_bar_menu' ) }
 				>
 					{ menu.map( ( id ) => (

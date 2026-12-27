@@ -4,6 +4,7 @@ import { useState } from '@wordpress/element';
 import { SwitchFieldset } from './SwitchFieldset';
 import { HelpContent } from '../components';
 import { useSettingsContext } from '../form';
+import { collectLockSources } from '../utils/locks';
 import styles from './HeartbeatFieldset.module.scss';
 
 const OPTION_KEYS = [
@@ -15,19 +16,22 @@ const OPTION_KEYS = [
 ];
 
 export const HeartbeatFieldset = () => {
-	const { inputProps, getOption, optionPrefix } = useSettingsContext();
+	const { inputProps, getOption, getOptionLock, optionPrefix } =
+		useSettingsContext();
 	const [ values, setValues ] = useState(
 		OPTION_KEYS.reduce( ( acc, key ) => {
 			acc[ key ] = getOption( key );
 			return acc;
 		}, {} )
 	);
+	const lockedSources = collectLockSources( getOptionLock, OPTION_KEYS );
 
 	return (
 		<SwitchFieldset
 			name="heartbeat"
 			id="heartbeat"
 			title="Heartbeat"
+			lockedSources={ lockedSources }
 			onChange={ ( checked ) => {
 				setValues( ( currentValues ) => {
 					OPTION_KEYS.forEach( ( key ) => {
@@ -85,6 +89,9 @@ export const HeartbeatFieldset = () => {
 						<Checkbox
 							{ ...inputProps( 'heartbeat_admin' ) }
 							defaultSelected={ values.heartbeat_admin }
+							isDisabled={ Boolean(
+								getOptionLock( 'heartbeat_admin' )
+							) }
 							onChange={ ( checked ) => {
 								setValues( ( currentValues ) => {
 									return {
@@ -114,7 +121,14 @@ export const HeartbeatFieldset = () => {
 									selectedItem={
 										values.heartbeat_admin_interval
 									}
-									isDisabled={ ! values.heartbeat_admin }
+									isDisabled={
+										! values.heartbeat_admin ||
+										Boolean(
+											getOptionLock(
+												'heartbeat_admin_interval'
+											)
+										)
+									}
 								>
 									<Option value={ 15 }>
 										{ __(
@@ -172,6 +186,9 @@ export const HeartbeatFieldset = () => {
 						<Checkbox
 							{ ...inputProps( 'heartbeat_post_editor' ) }
 							defaultSelected={ values.heartbeat_post_editor }
+							isDisabled={ Boolean(
+								getOptionLock( 'heartbeat_post_editor' )
+							) }
 							onChange={ ( checked ) => {
 								setValues( ( currentValues ) => {
 									return {
@@ -203,7 +220,12 @@ export const HeartbeatFieldset = () => {
 										values.heartbeat_post_editor_interval
 									}
 									isDisabled={
-										! values.heartbeat_post_editor
+										! values.heartbeat_post_editor ||
+										Boolean(
+											getOptionLock(
+												'heartbeat_post_editor_interval'
+											)
+										)
 									}
 								>
 									<Option value={ 15 }>
@@ -234,16 +256,20 @@ export const HeartbeatFieldset = () => {
 							}
 						/>
 					</div>
-					<input
-						type="hidden"
-						name={ `${ optionPrefix }heartbeat_admin_interval` }
-						value={ values.heartbeat_admin_interval }
-					/>
-					<input
-						type="hidden"
-						name={ `${ optionPrefix }heartbeat_post_editor_interval` }
-						value={ values.heartbeat_post_editor_interval }
-					/>
+					{ ! getOptionLock( 'heartbeat_admin_interval' ) && (
+						<input
+							type="hidden"
+							name={ `${ optionPrefix }heartbeat_admin_interval` }
+							value={ values.heartbeat_admin_interval }
+						/>
+					) }
+					{ ! getOptionLock( 'heartbeat_post_editor_interval' ) && (
+						<input
+							type="hidden"
+							name={ `${ optionPrefix }heartbeat_post_editor_interval` }
+							value={ values.heartbeat_post_editor_interval }
+						/>
+					) }
 				</div>
 			) }
 		</SwitchFieldset>

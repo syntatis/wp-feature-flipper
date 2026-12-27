@@ -8,12 +8,11 @@ use ArrayAccess;
 use SFFV\Codex\Contracts\Hookable;
 use SFFV\Codex\Foundation\Hooks\Hook;
 use Syntatis\FeatureFlipper\Contracts\InlineDataProvider;
+use Syntatis\FeatureFlipper\Helpers\NativeConstant;
 use Syntatis\FeatureFlipper\Helpers\Option;
 
 use function array_merge;
 use function ctype_digit;
-use function define;
-use function defined;
 use function is_array;
 use function is_int;
 use function is_string;
@@ -30,23 +29,11 @@ final class TrashRetention implements Hookable, InlineDataProvider
 	/** The maximum number of days that can be configured. */
 	private const MAX_DAYS = 3650;
 
-	/** Whether `EMPTY_TRASH_DAYS` was already defined before this plugin. */
-	private static bool $wasPredefined = false;
-
 	public function hook(Hook $hook): void
 	{
 		$hook->addFilter(Option::hook('sanitize:trash_retention'), [$this, 'sanitize'], 10, 1);
 
-		/**
-		 * Check if `EMPTY_TRASH_DAYS` is already defined before this plugin.
-		 */
-		if (defined('EMPTY_TRASH_DAYS')) {
-			self::$wasPredefined = true;
-
-			return;
-		}
-
-		define('EMPTY_TRASH_DAYS', self::retentionDays());
+		NativeConstant::set('EMPTY_TRASH_DAYS', self::effectiveDays());
 	}
 
 	/**
@@ -54,7 +41,7 @@ final class TrashRetention implements Hookable, InlineDataProvider
 	 */
 	public static function hasExplicitConfig(): bool
 	{
-		return self::$wasPredefined;
+		return NativeConstant::isExternallyDefined('EMPTY_TRASH_DAYS');
 	}
 
 	/**
@@ -62,10 +49,6 @@ final class TrashRetention implements Hookable, InlineDataProvider
 	 */
 	public static function effectiveDays(): int
 	{
-		if (self::$wasPredefined && defined('EMPTY_TRASH_DAYS')) {
-			return EMPTY_TRASH_DAYS;
-		}
-
 		return self::retentionDays();
 	}
 

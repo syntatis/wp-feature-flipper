@@ -4,14 +4,18 @@ import { TextField } from '@syntatis/kubrick';
 import { SwitchFieldset } from './SwitchFieldset';
 import { useSettingsContext } from '../form';
 import { HelpContent } from '../components';
+import { collectLockSources } from '../utils/locks';
 import styles from './styles.module.scss';
 
 export const RevisionsFieldset = () => {
-	const { getOption, getOptionName } = useSettingsContext();
+	const { getOption, getOptionLock, getOptionName } = useSettingsContext();
 	const [ isEnabled, setEnabled ] = useState( getOption( 'revisions' ) );
 	const revisionMax = Number( getOption( 'revisions_max' ) );
-	const isUnlimited =
-		! Number.isFinite( revisionMax ) || revisionMax <= 0;
+	const isUnlimited = ! Number.isFinite( revisionMax ) || revisionMax <= 0;
+	const lockedSources = collectLockSources( getOptionLock, [
+		'revisions',
+		'revisions_max',
+	] );
 
 	return (
 		<SwitchFieldset
@@ -40,6 +44,7 @@ export const RevisionsFieldset = () => {
 				</HelpContent>
 			}
 			onChange={ setEnabled }
+			lockedSources={ lockedSources }
 		>
 			{ isEnabled && (
 				<div className={ styles.details }>
@@ -48,6 +53,9 @@ export const RevisionsFieldset = () => {
 						min={ 1 }
 						max={ 100 }
 						name={ getOptionName( 'revisions_max' ) }
+						isDisabled={ Boolean(
+							getOptionLock( 'revisions_max' )
+						) }
 						defaultValue={ isUnlimited ? '' : revisionMax }
 						placeholder={ isUnlimited ? '∞' : undefined }
 						aria-label={ __(
@@ -72,7 +80,7 @@ export const RevisionsFieldset = () => {
 										'The value must be at least %s revisions.',
 										'syntatis-feature-flipper'
 									),
-									1,
+									1
 								);
 							}
 
@@ -83,16 +91,13 @@ export const RevisionsFieldset = () => {
 										'The value must be at most %s revisions.',
 										'syntatis-feature-flipper'
 									),
-									100,
+									100
 								);
 							}
 
 							return undefined;
 						} }
-						suffix={ __(
-							'revisions',
-							'syntatis-feature-flipper'
-						) }
+						suffix={ __( 'revisions', 'syntatis-feature-flipper' ) }
 						description={ __(
 							'Leave empty to keep all revisions, or enter the maximum number of revisions to keep.',
 							'syntatis-feature-flipper'

@@ -2,7 +2,7 @@
 import clsx from 'clsx/lite';
 import { TextField } from '@syntatis/kubrick';
 import { useSettingsContext } from '../form';
-import { HelpTip } from '../components';
+import { HelpTip, LockedHelp } from '../components';
 import styles from './styles.module.scss';
 
 export const TextFieldset = ( {
@@ -21,14 +21,21 @@ export const TextFieldset = ( {
 	validate,
 	validateBehavior,
 } ) => {
-	const { labelProps, inputProps, getOption } = useSettingsContext();
+	const { labelProps, inputProps, getOption, getOptionLock } =
+		useSettingsContext();
+	const lockSource = getOptionLock( name );
+	const effectiveHelp = lockSource ? (
+		<LockedHelp sources={ [ lockSource ] } />
+	) : (
+		help
+	);
 
 	return (
 		<tr>
 			<th scope="row">
 				<span className={ styles.label }>
 					<label { ...labelProps( id ) }>{ title }</label>
-					{ help && <HelpTip>{ help }</HelpTip> }
+					{ effectiveHelp && <HelpTip>{ effectiveHelp }</HelpTip> }
 				</span>
 			</th>
 			<td>
@@ -40,7 +47,7 @@ export const TextFieldset = ( {
 					placeholder={ placeholder }
 					description={ description }
 					label={ label }
-					isDisabled={ isDisabled }
+					isDisabled={ isDisabled || Boolean( lockSource ) }
 					isReadOnly={ isReadOnly }
 					validate={ validate }
 					validationBehavior={ validateBehavior }

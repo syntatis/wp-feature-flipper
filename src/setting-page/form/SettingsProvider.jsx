@@ -5,6 +5,7 @@ export const SettingsContext = createContext();
 export const SettingsProvider = ( { children, inlineData, nonceData } ) => {
 	const optionPrefix = 'syntatis_feature_flipper_';
 	const attrPrefix = 'syntatis-feature-flipper-';
+	const lockedBy = inlineData.lockedBy || {};
 	const {
 		status,
 		updating,
@@ -45,6 +46,9 @@ export const SettingsProvider = ( { children, inlineData, nonceData } ) => {
 				},
 				getOptionName: ( name ) => {
 					return `${ optionPrefix }${ name }`;
+				},
+				getOptionLock: ( name ) => {
+					return lockedBy[ name ];
 				},
 				labelProps: ( id ) => {
 					return {

@@ -8,10 +8,9 @@ use SFFV\Codex\Contracts\Hookable;
 use SFFV\Codex\Foundation\Hooks\Hook;
 use Syntatis\FeatureFlipper\Features\Updates\Helpers\AutoUpdate;
 use Syntatis\FeatureFlipper\Features\Updates\Helpers\Updates;
+use Syntatis\FeatureFlipper\Helpers\NativeConstant;
 use Syntatis\FeatureFlipper\Helpers\Option;
 
-use function define;
-use function defined;
 use function property_exists;
 use function time;
 
@@ -46,9 +45,7 @@ final class ManageCore implements Hookable
 			return;
 		}
 
-		if (! defined('WP_AUTO_UPDATE_CORE')) {
-			define('WP_AUTO_UPDATE_CORE', false);
-		}
+		NativeConstant::set('WP_AUTO_UPDATE_CORE', false);
 
 		$hook->addFilter('allow_dev_auto_core_updates', '__return_false');
 		$hook->addFilter('allow_major_auto_core_updates', '__return_false');

@@ -8,13 +8,13 @@ use ArrayAccess;
 use SFFV\Codex\Contracts\Hookable;
 use SFFV\Codex\Foundation\Hooks\Hook;
 use Syntatis\FeatureFlipper\Contracts\InlineDataProvider;
+use Syntatis\FeatureFlipper\Helpers\NativeConstant;
 use Syntatis\FeatureFlipper\Helpers\Option;
 
 use function array_merge;
 use function array_unique;
 use function array_values;
 use function constant;
-use function define;
 use function defined;
 use function implode;
 use function is_array;
@@ -46,12 +46,6 @@ use const PHP_URL_HOST;
  */
 final class HttpExternalRequests implements Hookable, InlineDataProvider
 {
-	/** Whether this plugin defined `WP_HTTP_BLOCK_EXTERNAL`. */
-	private static bool $constantDefinedByPlugin = false;
-
-	/** Whether this plugin defined `WP_ACCESSIBLE_HOSTS`. */
-	private static bool $hostsDefinedByPlugin = false;
-
 	public function hook(Hook $hook): void
 	{
 		$hook->addFilter(
@@ -63,9 +57,8 @@ final class HttpExternalRequests implements Hookable, InlineDataProvider
 
 		$isAllowed = self::allowsExternalRequests();
 
-		if (! defined('WP_HTTP_BLOCK_EXTERNAL') && ! $isAllowed) {
-			define('WP_HTTP_BLOCK_EXTERNAL', true);
-			self::$constantDefinedByPlugin = true;
+		if (! $isAllowed) {
+			NativeConstant::set('WP_HTTP_BLOCK_EXTERNAL', true);
 		}
 
 		if ($isAllowed || defined('WP_ACCESSIBLE_HOSTS')) {
@@ -75,8 +68,7 @@ final class HttpExternalRequests implements Hookable, InlineDataProvider
 		$hosts = self::effectiveHosts();
 
 		if ($hosts !== []) {
-			define('WP_ACCESSIBLE_HOSTS', implode(',', $hosts));
-			self::$hostsDefinedByPlugin = true;
+			NativeConstant::set('WP_ACCESSIBLE_HOSTS', implode(',', $hosts));
 		}
 	}
 
@@ -85,7 +77,7 @@ final class HttpExternalRequests implements Hookable, InlineDataProvider
 	 */
 	public static function hasExplicitBlockConfig(): bool
 	{
-		return defined('WP_HTTP_BLOCK_EXTERNAL') && ! self::$constantDefinedByPlugin;
+		return NativeConstant::isExternallyDefined('WP_HTTP_BLOCK_EXTERNAL');
 	}
 
 	/**
@@ -93,7 +85,7 @@ final class HttpExternalRequests implements Hookable, InlineDataProvider
 	 */
 	public static function hasExplicitHostsConfig(): bool
 	{
-		return defined('WP_ACCESSIBLE_HOSTS') && ! self::$hostsDefinedByPlugin;
+		return NativeConstant::isExternallyDefined('WP_ACCESSIBLE_HOSTS');
 	}
 
 	/**

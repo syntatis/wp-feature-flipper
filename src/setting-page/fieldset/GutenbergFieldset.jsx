@@ -4,9 +4,11 @@ import { useState } from '@wordpress/element';
 import { Checkbox, CheckboxGroup } from '@syntatis/kubrick';
 import { Details } from '../components';
 import { useSettingsContext } from '../form';
+import { collectLockSources } from '../utils/locks';
 
 const PostTypesInputs = () => {
-	const { getOption, inlineData, inputProps } = useSettingsContext();
+	const { getOption, getOptionLock, inlineData, inputProps } =
+		useSettingsContext();
 	const postTypes = inlineData.$wp.postTypes;
 
 	if ( ! postTypes ) {
@@ -28,6 +30,7 @@ const PostTypesInputs = () => {
 				'syntatis-feature-flipper'
 			) }
 			label={ __( 'Post Types', 'syntatis-feature-flipper' ) }
+			isDisabled={ Boolean( getOptionLock( 'gutenberg_post_types' ) ) }
 			{ ...inputProps( 'gutenberg_post_types' ) }
 		>
 			{ Object.keys( postTypes ).map( ( postTypeKey ) => {
@@ -50,8 +53,12 @@ const PostTypesInputs = () => {
 };
 
 export const GutenbergFieldset = () => {
-	const { getOption } = useSettingsContext();
+	const { getOption, getOptionLock } = useSettingsContext();
 	const [ value, setValue ] = useState( getOption( 'gutenberg' ) );
+	const lockedSources = collectLockSources( getOptionLock, [
+		'gutenberg',
+		'gutenberg_post_types',
+	] );
 
 	return (
 		<SwitchFieldset
@@ -67,6 +74,7 @@ export const GutenbergFieldset = () => {
 				'If switched off, the block editor will be disabled and the classic editor will be used.',
 				'syntatis-feature-flipper'
 			) }
+			lockedSources={ lockedSources }
 		>
 			{ value && (
 				<Details

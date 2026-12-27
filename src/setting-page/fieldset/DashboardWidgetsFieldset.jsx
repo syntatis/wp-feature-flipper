@@ -4,14 +4,20 @@ import { Checkbox, CheckboxGroup } from '@syntatis/kubrick';
 import { useSettingsContext } from '../form';
 import { useId, useState } from '@wordpress/element';
 import { Details } from '../components';
+import { collectLockSources } from '../utils/locks';
 
 export const DashboardWidgetsFieldset = () => {
-	const { getOption, inputProps, inlineData } = useSettingsContext();
+	const { getOption, getOptionLock, inputProps, inlineData } =
+		useSettingsContext();
 	const [ isEnabled, setEnabled ] = useState(
 		getOption( 'dashboard_widgets' )
 	);
 	const labelId = useId();
 	const registeredWidgets = inlineData.$wp.dashboardWidgets || [];
+	const lockedSources = collectLockSources( getOptionLock, [
+		'dashboard_widgets',
+		'dashboard_widgets_enabled',
+	] );
 
 	return (
 		<SwitchFieldset
@@ -27,6 +33,7 @@ export const DashboardWidgetsFieldset = () => {
 				'syntatis-feature-flipper'
 			) }
 			onChange={ setEnabled }
+			lockedSources={ lockedSources }
 		>
 			{ isEnabled && (
 				<Details
@@ -44,6 +51,9 @@ export const DashboardWidgetsFieldset = () => {
 						description={ __(
 							'Unchecked widgets will be removed from the Dashboard.',
 							'syntatis-feature-flipper'
+						) }
+						isDisabled={ Boolean(
+							getOptionLock( 'dashboard_widgets_enabled' )
 						) }
 						{ ...inputProps( 'dashboard_widgets_enabled' ) }
 					>

@@ -8,10 +8,8 @@ use SFFV\Codex\Contracts\Extendable;
 use SFFV\Codex\Contracts\Hookable;
 use SFFV\Codex\Foundation\Hooks\Hook;
 use SFFV\Psr\Container\ContainerInterface;
+use Syntatis\FeatureFlipper\Helpers\NativeConstant;
 use Syntatis\FeatureFlipper\Helpers\Option;
-
-use function define;
-use function defined;
 
 use const PHP_INT_MAX;
 
@@ -39,9 +37,7 @@ final class Updates implements Hookable, Extendable
 		}
 
 		if (! Option::isOn('auto_updates')) {
-			if (! defined('AUTOMATIC_UPDATER_DISABLED')) {
-				define('AUTOMATIC_UPDATER_DISABLED', false);
-			}
+			NativeConstant::set('AUTOMATIC_UPDATER_DISABLED', false);
 
 			$hook->addFilter('auto_update_translation', '__return_false');
 			$hook->addFilter('automatic_updater_disabled', '__return_false');

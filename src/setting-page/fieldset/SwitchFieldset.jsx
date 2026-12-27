@@ -1,7 +1,7 @@
 /* eslint-disable jsx-a11y/label-has-associated-control -- Handled by the `labelProps` */
 import { Switch } from '@syntatis/kubrick';
 import { useSettingsContext } from '../form';
-import { HelpTip } from '../components';
+import { HelpTip, LockedHelp } from '../components';
 import styles from './styles.module.scss';
 
 export const SwitchFieldset = ( {
@@ -15,15 +15,28 @@ export const SwitchFieldset = ( {
 	isDisabled,
 	isSelected,
 	help,
+	lockedSources,
 } ) => {
-	const { labelProps, inputProps, getOption } = useSettingsContext();
+	const { labelProps, inputProps, getOption, getOptionLock } =
+		useSettingsContext();
+	const lockSource = getOptionLock( name );
+	let sources = [];
+
+	if ( Array.isArray( lockedSources ) ) {
+		sources = lockedSources;
+	} else if ( lockSource ) {
+		sources = [ lockSource ];
+	}
+
+	const effectiveHelp =
+		sources.length > 0 ? <LockedHelp sources={ sources } /> : help;
 
 	return (
 		<tr>
 			<th scope="row">
 				<span className={ styles.label }>
 					<label { ...labelProps( id ) }>{ title }</label>
-					{ help && <HelpTip>{ help }</HelpTip> }
+					{ effectiveHelp && <HelpTip>{ effectiveHelp }</HelpTip> }
 				</span>
 			</th>
 			<td>
@@ -38,7 +51,7 @@ export const SwitchFieldset = ( {
 					defaultSelected={ getOption( name ) }
 					description={ description }
 					label={ label }
-					isDisabled={ isDisabled }
+					isDisabled={ isDisabled || Boolean( lockSource ) }
 					isSelected={ isSelected }
 				/>
 				{ children }
