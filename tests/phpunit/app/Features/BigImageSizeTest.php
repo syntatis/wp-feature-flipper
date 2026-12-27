@@ -10,6 +10,7 @@ use Syntatis\FeatureFlipper\Helpers\Option;
 use Syntatis\Tests\WPTestCase;
 
 use function apply_filters;
+use function define;
 use function wp_get_attachment_metadata;
 use function wp_update_attachment_metadata;
 
@@ -61,6 +62,28 @@ class BigImageSizeTest extends WPTestCase
 		Option::update('big_image_size_threshold', 1920);
 
 		$this->assertSame(1920, apply_filters('big_image_size_threshold', 2560, [], '', 0));
+	}
+
+	/**
+	 * @dataProvider dataConfiguredThreshold
+	 * @preserveGlobalState disabled
+	 * @runInSeparateProcess
+	 */
+	public function testConfiguredThreshold(int $threshold, int $expected): void
+	{
+		define('SYNTATIS_FEATURE_FLIPPER', [
+			'big_image_size' => ['threshold' => $threshold],
+		]);
+
+		$this->assertSame($expected, apply_filters('big_image_size_threshold', 2560, [], '', 0));
+	}
+
+	/** @return iterable<string,array{int,int}> */
+	public static function dataConfiguredThreshold(): iterable
+	{
+		yield 'zero does not disable scaling' => [0, 2560];
+		yield 'above maximum uses the default' => [10001, 2560];
+		yield 'maximum is allowed' => [10000, 10000];
 	}
 
 	/** @testdox should not be affected by the image arguments passed by WordPress */

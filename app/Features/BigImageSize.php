@@ -70,6 +70,8 @@ final class BigImageSize implements Hookable
 	/**
 	 * Filter the "big image" threshold value.
 	 *
+	 * Configured numeric thresholds use the same limits as saved settings.
+	 *
 	 * @see https://developer.wordpress.org/reference/hooks/big_image_size_threshold/
 	 *
 	 * @param int $threshold The threshold value in pixels. Default 2560.
@@ -85,16 +87,11 @@ final class BigImageSize implements Hookable
 
 		$value = Option::get('big_image_size_threshold');
 
-		/**
-		 * Fall back to the WordPress default when the stored value is not
-		 * numeric. The value is normally normalized by the sanitize callback,
-		 * but this guards against values supplied outside of WordPress.
-		 */
 		if (! is_numeric($value)) {
 			return $threshold;
 		}
 
-		return intval($value);
+		return $this->sanitizeThreshold($value);
 	}
 
 	/**
