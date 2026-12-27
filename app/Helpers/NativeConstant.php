@@ -22,12 +22,13 @@ use function trim;
  * Defines and inspects WordPress configuration constants.
  *
  * The plugin defines constants such as `AUTOSAVE_INTERVAL` from the option
- * values. Those constants must not look like an external configuration, or
- * the dashboard controls would be locked against the plugin's own values.
+ * values. Those constants must not look like an external configuration,
+ * or the dashboard controls would be locked against the plugin's own
+ * values.
  *
- * The same class maps WordPress constants to the plugin options they
- * control, so externally defined constants take precedence over both the
- * database values and the `SYNTATIS_FEATURE_FLIPPER` configuration.
+ * The same class maps WordPress constants to the plugin options they control
+ * so externally defined constants take precedence over both, the database
+ * values and the `SYNTATIS_FEATURE_FLIPPER` configuration.
  */
 final class NativeConstant
 {
