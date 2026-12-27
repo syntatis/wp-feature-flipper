@@ -88,6 +88,10 @@ jobs:
         wp-version:
           - "latest"
           - "wordpress-6.6.12"
+        exclude:
+          # WordPress 6.6 uses APIs deprecated in PHP 8.6, such as spl_object_hash().
+          - php-version: "8.6"
+            wp-version: "wordpress-6.6.12"
 
     steps:
       - name: Checkout code
