@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-27T06:23:24+00:00\n"
+"POT-Creation-Date: 2026-12-27T07:43:52+00:00\n"
 "Project-Id-Version: Feature Flipper 2.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-feature-flipper\n"
 "X-Domain: syntatis-feature-flipper\n"
@@ -288,46 +288,6 @@ msgstr ""
 msgid "Unchecked widgets will be removed from the Dashboard."
 msgstr ""
 
-#: src/setting-page/fieldset/HttpExternalRequestsFieldset.jsx:36
-msgid "External HTTP Requests"
-msgstr ""
-
-#: src/setting-page/fieldset/HttpExternalRequestsFieldset.jsx:45
-msgid "This setting is currently locked because it is managed by the \"WP_HTTP_BLOCK_EXTERNAL\" constant."
-msgstr ""
-
-#: src/setting-page/fieldset/HttpExternalRequestsFieldset.jsx:51
-msgid "To manage external HTTP requests here, remove or update the constant."
-msgstr ""
-
-#: src/setting-page/fieldset/HttpExternalRequestsFieldset.jsx:60
-msgid "WordPress makes outbound HTTP requests to external services for updates, translations, Site Health checks, and other integrations."
-msgstr ""
-
-#: src/setting-page/fieldset/HttpExternalRequestsFieldset.jsx:66
-msgid "Disabling external requests can improve security, but it may break WordPress features and plugins that rely on external services. Make sure any required hosts are added to the accessible hosts list before disabling it."
-msgstr ""
-
-#: src/setting-page/fieldset/HttpExternalRequestsFieldset.jsx:83
-msgid "Allow external requests"
-msgstr ""
-
-#: src/setting-page/fieldset/HttpExternalRequestsFieldset.jsx:87
-msgid "If switched off, WordPress will not be able to make outbound HTTP requests, except to hosts in the accessible hosts list."
-msgstr ""
-
-#: src/setting-page/fieldset/HttpExternalRequestsFieldset.jsx:100
-msgid "Accessible Hosts"
-msgstr ""
-
-#: src/setting-page/fieldset/HttpExternalRequestsFieldset.jsx:106
-msgid "This list is currently managed by the \"WP_ACCESSIBLE_HOSTS\" constant."
-msgstr ""
-
-#: src/setting-page/fieldset/HttpExternalRequestsFieldset.jsx:110
-msgid "Enter one host per line. Wildcard entries, such as \"*.wordpress.org\", are supported."
-msgstr ""
-
 #: src/setting-page/fieldset/GutenbergFieldset.jsx:26
 msgid "Select the post types that will use the block editor."
 msgstr ""
@@ -410,6 +370,46 @@ msgstr ""
 
 #: src/setting-page/fieldset/HeartbeatFieldset.jsx:183
 msgid "Enable request on the post editor once every"
+msgstr ""
+
+#: src/setting-page/fieldset/HttpExternalRequestsFieldset.jsx:36
+msgid "External HTTP Requests"
+msgstr ""
+
+#: src/setting-page/fieldset/HttpExternalRequestsFieldset.jsx:45
+msgid "This setting is currently locked because it is managed by the \"WP_HTTP_BLOCK_EXTERNAL\" constant."
+msgstr ""
+
+#: src/setting-page/fieldset/HttpExternalRequestsFieldset.jsx:51
+msgid "To manage external HTTP requests here, remove or update the constant."
+msgstr ""
+
+#: src/setting-page/fieldset/HttpExternalRequestsFieldset.jsx:60
+msgid "WordPress makes outbound HTTP requests to external services for updates, translations, Site Health checks, and other integrations."
+msgstr ""
+
+#: src/setting-page/fieldset/HttpExternalRequestsFieldset.jsx:66
+msgid "Disabling external requests can improve security, but it may break WordPress features and plugins that rely on external services. Make sure any required hosts are added to the accessible hosts list before disabling it."
+msgstr ""
+
+#: src/setting-page/fieldset/HttpExternalRequestsFieldset.jsx:83
+msgid "Allow external requests"
+msgstr ""
+
+#: src/setting-page/fieldset/HttpExternalRequestsFieldset.jsx:87
+msgid "If switched off, WordPress will not be able to make outbound HTTP requests, except to hosts in the accessible hosts list."
+msgstr ""
+
+#: src/setting-page/fieldset/HttpExternalRequestsFieldset.jsx:100
+msgid "Accessible Hosts"
+msgstr ""
+
+#: src/setting-page/fieldset/HttpExternalRequestsFieldset.jsx:106
+msgid "This list is currently managed by the \"WP_ACCESSIBLE_HOSTS\" constant."
+msgstr ""
+
+#: src/setting-page/fieldset/HttpExternalRequestsFieldset.jsx:110
+msgid "Enter one host per line. Wildcard entries, such as \"*.wordpress.org\", are supported."
 msgstr ""
 
 #: src/setting-page/fieldset/ImageQualityFieldset.jsx:15
@@ -499,6 +499,70 @@ msgstr ""
 
 #: src/setting-page/fieldset/ImageSizesFieldset.jsx:115
 msgid "Big image threshold in pixels"
+msgstr ""
+
+#: src/setting-page/fieldset/LazyLoadingFieldset.jsx:20
+msgid "Lazy Loading"
+msgstr ""
+
+#: src/setting-page/fieldset/LazyLoadingFieldset.jsx:21
+msgid "Enable native lazy loading"
+msgstr ""
+
+#: src/setting-page/fieldset/LazyLoadingFieldset.jsx:25
+msgid "If switched off, WordPress will not add the \"loading\" attribute to images and iframes."
+msgstr ""
+
+#: src/setting-page/fieldset/LazyLoadingFieldset.jsx:32
+msgid "Native lazy loading tells the browser to defer loading images and iframes until they are about to enter the viewport. WordPress adds the \"loading\" attribute automatically since version 5.5."
+msgstr ""
+
+#: src/setting-page/fieldset/LazyLoadingFieldset.jsx:38
+msgid "WordPress loads the first few content media elements eagerly so they appear sooner on the initial viewport. Customizing the number can be useful on pages with many media elements."
+msgstr ""
+
+#: src/setting-page/fieldset/LazyLoadingFieldset.jsx:50
+msgid "Images"
+msgstr ""
+
+#: src/setting-page/fieldset/LazyLoadingFieldset.jsx:53
+msgid "Add the \"loading\" attribute to images."
+msgstr ""
+
+#: src/setting-page/fieldset/LazyLoadingFieldset.jsx:59
+msgid "Iframes"
+msgstr ""
+
+#: src/setting-page/fieldset/LazyLoadingFieldset.jsx:62
+msgid "Add the \"loading\" attribute to iframes."
+msgstr ""
+
+#: src/setting-page/fieldset/LazyLoadingFieldset.jsx:69
+msgid "Customize eager loading"
+msgstr ""
+
+#: src/setting-page/fieldset/LazyLoadingFieldset.jsx:78
+msgid "Set how many of the first content media elements are loaded eagerly before lazy loading applies."
+msgstr ""
+
+#. translators: %s: The minimum number of eagerly loaded media elements.
+#: src/setting-page/fieldset/LazyLoadingFieldset.jsx:105
+#, js-format
+msgid "The value must be at least %s."
+msgstr ""
+
+#. translators: %s: The maximum number of eagerly loaded media elements.
+#: src/setting-page/fieldset/LazyLoadingFieldset.jsx:116
+#, js-format
+msgid "The value must be at most %s."
+msgstr ""
+
+#: src/setting-page/fieldset/LazyLoadingFieldset.jsx:126
+msgid "Eagerly loaded media"
+msgstr ""
+
+#: src/setting-page/fieldset/LazyLoadingFieldset.jsx:130
+msgid "media"
 msgstr ""
 
 #: src/setting-page/fieldset/RevisionsFieldset.jsx:20
@@ -1185,66 +1249,66 @@ msgstr ""
 msgid "jQuery Migrate is a library that ensures older themes and plugins work with newer versions of jQuery. This helps developers update their code while keeping older sites functional. If your site is up-to-date, you can safely disable jQuery Migrate."
 msgstr ""
 
-#: src/setting-page/tabs/SiteTab.jsx:122
+#: src/setting-page/tabs/SiteTab.jsx:123
 msgid "Settings to control the metadata added in the HTML document head section of the site."
 msgstr ""
 
-#: src/setting-page/tabs/SiteTab.jsx:131
+#: src/setting-page/tabs/SiteTab.jsx:132
 msgid "RSD Link"
 msgstr ""
 
-#: src/setting-page/tabs/SiteTab.jsx:132
+#: src/setting-page/tabs/SiteTab.jsx:133
 msgid "Enable RSD link"
 msgstr ""
 
-#: src/setting-page/tabs/SiteTab.jsx:136
+#: src/setting-page/tabs/SiteTab.jsx:137
 msgid "If switched off, the Really Simple Discovery (RSD) link will be removed from the webpage head."
 msgstr ""
 
-#: src/setting-page/tabs/SiteTab.jsx:143
+#: src/setting-page/tabs/SiteTab.jsx:144
 msgid "The RSD link, or \"Really Simple Discovery\", helps external applications detect services like publishing APIs on your site. However, it's mostly outdated and rarely used today, so removing it from your site is usually safe."
 msgstr ""
 
-#: src/setting-page/tabs/SiteTab.jsx:149
+#: src/setting-page/tabs/SiteTab.jsx:150
 msgid "Note that this action only removes the link itself, not the underlying RSD endpoint. To fully disable the endpoint, you can turn off XML-RPC from \"Security › XML-RPC\"."
 msgstr ""
 
-#: src/setting-page/tabs/SiteTab.jsx:161
+#: src/setting-page/tabs/SiteTab.jsx:162
 msgid "Generator Tag"
 msgstr ""
 
-#: src/setting-page/tabs/SiteTab.jsx:162
+#: src/setting-page/tabs/SiteTab.jsx:163
 msgid "Add the generator meta tag"
 msgstr ""
 
-#: src/setting-page/tabs/SiteTab.jsx:166
+#: src/setting-page/tabs/SiteTab.jsx:167
 msgid "If switched off, the generator meta tag shows the current version of WordPress installed will be removed."
 msgstr ""
 
-#: src/setting-page/tabs/SiteTab.jsx:173
+#: src/setting-page/tabs/SiteTab.jsx:174
 msgid "The generator meta tag reveals the current WordPress version installed on the site in the website head tag, which can pose security risks by exposing potential vulnerabilities of the version."
 msgstr ""
 
-#: src/setting-page/tabs/SiteTab.jsx:179
+#: src/setting-page/tabs/SiteTab.jsx:180
 msgid "Removing this tag can help protect your site from such threats."
 msgstr ""
 
-#: src/setting-page/tabs/SiteTab.jsx:190
+#: src/setting-page/tabs/SiteTab.jsx:191
 msgid "Shortlink"
 msgstr ""
 
-#: src/setting-page/tabs/SiteTab.jsx:191
+#: src/setting-page/tabs/SiteTab.jsx:192
 msgid "Add Shortlink"
 msgstr ""
 
-#: src/setting-page/tabs/SiteTab.jsx:192
+#: src/setting-page/tabs/SiteTab.jsx:193
 msgid "If switched off, the shortlink meta tag which shows the short URL of the page will be removed."
 msgstr ""
 
-#: src/setting-page/tabs/SiteTab.jsx:199
+#: src/setting-page/tabs/SiteTab.jsx:200
 msgid "Shortlink is a simplified URL created for easier sharing, but they are often unnecessary."
 msgstr ""
 
-#: src/setting-page/tabs/SiteTab.jsx:205
+#: src/setting-page/tabs/SiteTab.jsx:206
 msgid "Removing shortlink can clean up your site's HTML."
 msgstr ""

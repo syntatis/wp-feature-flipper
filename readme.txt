@@ -69,6 +69,7 @@ Unload some of the assets that are not always necessary for your site:
 * **Emojis**: Improve performance by removing emoji scripts and styles.
 * **Script Version**: Remove version query strings from scripts and styles URLs.
 * **jQuery Migrate**: Disable jQuery Migrate if it’s not needed.
+* **Lazy Loading**: Configure native lazy loading for images and iframes, and how many media load eagerly.
 
 Clean-up some unused metadata from your site:
 

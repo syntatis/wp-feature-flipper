@@ -9,6 +9,7 @@ use SFFV\Codex\Contracts\Extendable;
 use SFFV\Codex\Contracts\Hookable;
 use SFFV\Codex\Foundation\Hooks\Hook;
 use SFFV\Psr\Container\ContainerInterface;
+use Syntatis\FeatureFlipper\Features\LazyLoading;
 use Syntatis\FeatureFlipper\Features\PublicSearch;
 use Syntatis\FeatureFlipper\Features\Sitemap;
 use Syntatis\FeatureFlipper\Helpers\Option;
@@ -83,5 +84,8 @@ final class Site implements Hookable, Extendable
 
 		// The sitemap feature is always active; see Sitemap::hook() for details.
 		yield 'sitemap' => new Sitemap();
+
+		// The lazy loading feature is always active; see LazyLoading::hook() for details.
+		yield 'lazy_loading' => new LazyLoading();
 	}
 }

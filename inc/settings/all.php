@@ -218,6 +218,47 @@ return [
 	(new Setting('jquery_migrate', 'boolean'))
 		->withDefault(true),
 
+	// Site: Lazy Loading.
+	/**
+	 * Whether WordPress should add the `loading="lazy"` attribute to the
+	 * images and iframes it renders.
+	 *
+	 * Lazy loading is enabled by default. The `lazy_loading_images` and
+	 * `lazy_loading_iframes` options can disable the attribute for each
+	 * element type individually.
+	 *
+	 * @see \Syntatis\FeatureFlipper\Features\LazyLoading
+	 */
+	(new Setting('lazy_loading', 'boolean'))
+		->withDefault(true),
+	(new Setting('lazy_loading_images', 'boolean'))
+		->withDefault(true),
+	(new Setting('lazy_loading_iframes', 'boolean'))
+		->withDefault(true),
+	/**
+	 * Whether the number of content media elements loaded eagerly should
+	 * be customized.
+	 *
+	 * When switched off, WordPress's own heuristics apply. Starting in
+	 * WordPress 6.3, the first 3 content media elements are loaded eagerly
+	 * by default.
+	 *
+	 * @see \Syntatis\FeatureFlipper\Features\LazyLoading
+	 */
+	(new Setting('lazy_loading_threshold_enabled', 'boolean'))
+		->withDefault(false),
+	/**
+	 * The number of first content media elements to load eagerly.
+	 *
+	 * A value of 0 loads every content media element lazily. The value only
+	 * applies when `lazy_loading_threshold_enabled` is on.
+	 *
+	 * @see \Syntatis\FeatureFlipper\Features\LazyLoading
+	 */
+	(new Setting('lazy_loading_threshold', 'integer'))
+		->withDefault(3)
+		->apiSchema(['type' => 'integer', 'minimum' => 0, 'maximum' => 100]),
+
 	// Site: Metadata.
 	(new Setting('rsd_link', 'boolean'))
 		->withDefault(true),
