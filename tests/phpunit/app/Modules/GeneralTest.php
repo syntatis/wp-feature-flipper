@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace Syntatis\Tests\Modules;
 
-use Faker\Factory;
-use Faker\Generator;
 use SFFV\Codex\Foundation\Hooks\Hook;
 use Syntatis\FeatureFlipper\Helpers\Option;
 use Syntatis\FeatureFlipper\Modules\General;
@@ -16,7 +14,6 @@ class GeneralTest extends WPTestCase
 {
 	private Hook $hook;
 	private General $instance;
-	private static Generator $faker;
 
 	// phpcs:ignore PSR1.Methods.CamelCapsMethodName.NotCamelCaps -- WordPress convention.
 	public function set_up(): void
@@ -26,7 +23,6 @@ class GeneralTest extends WPTestCase
 		$this->hook = new Hook();
 		$this->instance = new General();
 		$this->instance->hook($this->hook);
-		$this->faker = Factory::create();
 	}
 
 	/** @testdox should default values */

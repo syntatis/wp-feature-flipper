@@ -244,6 +244,30 @@ return [
 	(new Setting('application_passwords', 'boolean'))
 		->withDefault(true),
 	/**
+	 * Controls outbound HTTP requests made by WordPress.
+	 *
+	 * When enabled, WordPress can make outbound HTTP requests as usual.
+	 * When disabled, the `WP_HTTP_BLOCK_EXTERNAL` constant is defined as
+	 * true to prevent requests to hosts that are not listed in the
+	 * accessible hosts option.
+	 *
+	 * @see \Syntatis\FeatureFlipper\Features\HttpExternalRequests
+	 */
+	(new Setting('http_external_requests', 'boolean'))
+		->withDefault(true),
+	/**
+	 * Hosts that remain accessible when outbound HTTP requests are blocked.
+	 *
+	 * The list is applied through the `WP_ACCESSIBLE_HOSTS` constant as a
+	 * comma-separated list. Wildcard entries such as `*.wordpress.org`
+	 * are supported.
+	 *
+	 * @see \Syntatis\FeatureFlipper\Features\HttpExternalRequests
+	 */
+	(new Setting('http_accessible_hosts', 'array'))
+		->withDefault([])
+		->apiSchema(['items' => ['type' => 'string']]),
+	/**
 	 * --------------------------------------------------------
 	 * Advanced
 	 * --------------------------------------------------------

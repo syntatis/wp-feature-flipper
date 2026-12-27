@@ -19,7 +19,7 @@ on:
     branches:
       - main
     paths:
-      - ".github/tests.json"
+      - ".github/matrix.json"
       - ".github/workflows/ci.yml"
       - "**.php"
       - "composer.json"
@@ -101,6 +101,8 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
           HEAD_REF: ${{ github.head_ref }}
         run: |
+          set -euo pipefail
+
           # Release branches (release/v*) use the full matrix. Regular pull
           # requests run a fast subset for quicker feedback.
           if [ "$EVENT_NAME" = "pull_request" ] && [[ ! "$HEAD_REF" =~ ^release/ ]]; then
@@ -112,9 +114,9 @@ jobs:
           fi
 
           echo "Running matrix mode: $MODE"
-          echo "php-versions=$(jq -c --arg m "$MODE" '.[$m].php' .github/tests.json)" >> "$GITHUB_OUTPUT"
-          echo "wp-versions=$(jq -c --arg m "$MODE" '.[$m].wp' .github/tests.json)" >> "$GITHUB_OUTPUT"
-          echo "exclude=$(jq -c --arg m "$MODE" '.[$m].exclude // []' .github/tests.json)" >> "$GITHUB_OUTPUT"
+          echo "php-versions=$(jq -c --arg m "$MODE" '.[$m].php' .github/matrix.json)" >> "$GITHUB_OUTPUT"
+          echo "wp-versions=$(jq -c --arg m "$MODE" '.[$m].wp' .github/matrix.json)" >> "$GITHUB_OUTPUT"
+          echo "exclude=$(jq -c --arg m "$MODE" '.[$m].exclude // []' .github/matrix.json)" >> "$GITHUB_OUTPUT"
 
   test:
     needs:

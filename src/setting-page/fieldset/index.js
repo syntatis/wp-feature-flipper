@@ -4,6 +4,7 @@ export { CommentsFieldset } from './CommentsFieldset';
 export { DashboardWidgetsFieldset } from './DashboardWidgetsFieldset';
 export { GutenbergFieldset } from './GutenbergFieldset';
 export { HeartbeatFieldset } from './HeartbeatFieldset';
+export { HttpExternalRequestsFieldset } from './HttpExternalRequestsFieldset';
 export { ImageQualityFieldset } from './ImageQualityFieldset';
 export { RadioGroupFieldset } from './RadioGroupFieldset';
 export { RevisionsFieldset } from './RevisionsFieldset';
