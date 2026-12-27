@@ -6,6 +6,7 @@ export { GutenbergFieldset } from './GutenbergFieldset';
 export { HeartbeatFieldset } from './HeartbeatFieldset';
 export { HttpExternalRequestsFieldset } from './HttpExternalRequestsFieldset';
 export { ImageQualityFieldset } from './ImageQualityFieldset';
+export { LazyLoadingFieldset } from './LazyLoadingFieldset';
 export { RadioGroupFieldset } from './RadioGroupFieldset';
 export { RevisionsFieldset } from './RevisionsFieldset';
 export { SwitchFieldset } from './SwitchFieldset';

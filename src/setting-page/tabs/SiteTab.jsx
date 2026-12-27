@@ -1,6 +1,6 @@
 import { __ } from '@wordpress/i18n';
 import { Fieldset, Form, useSettingsContext } from '../form';
-import { SwitchFieldset } from '../fieldset';
+import { LazyLoadingFieldset, SwitchFieldset } from '../fieldset';
 import { HelpContent } from '../components';
 
 export const SiteTab = () => {
@@ -116,6 +116,7 @@ export const SiteTab = () => {
 						'syntatis-feature-flipper'
 					) }
 				/>
+				<LazyLoadingFieldset />
 			</Fieldset>
 			<Fieldset
 				title="Metadata"
