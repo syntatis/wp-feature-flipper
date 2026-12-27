@@ -12,6 +12,8 @@ use Syntatis\FeatureFlipper\Helpers\Option;
 use Syntatis\FeatureFlipper\InlineData;
 use Syntatis\Tests\WPTestCase;
 
+use const PHP_VERSION_ID;
+
 /**
  * @group feature-trash-retention
  * @group module-general
@@ -29,7 +31,11 @@ class TrashRetentionTest extends WPTestCase
 
 		// Reset the state captured during the plugin bootstrap.
 		$reflection = new ReflectionProperty(TrashRetention::class, 'wasPredefined');
-		$reflection->setAccessible(true);
+
+		if (PHP_VERSION_ID < 80100) {
+			$reflection->setAccessible(true);
+		}
+
 		$reflection->setValue(null, false);
 	}
 

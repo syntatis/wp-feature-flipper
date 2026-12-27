@@ -15,6 +15,8 @@ use Syntatis\Tests\WPTestCase;
 use function define;
 use function defined;
 
+use const PHP_VERSION_ID;
+
 /**
  * @group feature-external-http-requests
  * @group module-security
@@ -48,7 +50,11 @@ class HttpExternalRequestsTest extends WPTestCase
 	{
 		foreach (['constantDefinedByPlugin', 'hostsDefinedByPlugin'] as $property) {
 			$reflection = new ReflectionProperty(HttpExternalRequests::class, $property);
-			$reflection->setAccessible(true);
+
+			if (PHP_VERSION_ID < 80100) {
+				$reflection->setAccessible(true);
+			}
+
 			$reflection->setValue(null, false);
 		}
 	}

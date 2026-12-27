@@ -17,6 +17,7 @@ use function implode;
 use function is_object;
 
 use const PHP_INT_MAX;
+use const PHP_VERSION_ID;
 
 /**
  * @group feature-autosave
@@ -45,7 +46,11 @@ class AutosaveTest extends WPTestCase
 
 		// Reset the state captured during the plugin bootstrap and hook registration.
 		$reflection = new ReflectionProperty(Autosave::class, 'wasPredefined');
-		$reflection->setAccessible(true);
+
+		if (PHP_VERSION_ID < 80100) {
+			$reflection->setAccessible(true);
+		}
+
 		$reflection->setValue(null, false);
 	}
 
