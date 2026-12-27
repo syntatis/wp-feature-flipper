@@ -7,7 +7,7 @@ namespace Syntatis\Tests\Features;
 use ReflectionProperty;
 use SFFV\Codex\Foundation\Hooks\Hook;
 use Syntatis\FeatureFlipper\Contracts\InlineDataProvider;
-use Syntatis\FeatureFlipper\Features\ExternalHttpRequests;
+use Syntatis\FeatureFlipper\Features\HttpExternalRequests;
 use Syntatis\FeatureFlipper\Helpers\Option;
 use Syntatis\FeatureFlipper\InlineData;
 use Syntatis\Tests\WPTestCase;
@@ -19,10 +19,10 @@ use function defined;
  * @group feature-external-http-requests
  * @group module-security
  */
-class ExternalHttpRequestsTest extends WPTestCase
+class HttpExternalRequestsTest extends WPTestCase
 {
 	private Hook $hook;
-	private ExternalHttpRequests $instance;
+	private HttpExternalRequests $instance;
 
 	// phpcs:ignore PSR1.Methods.CamelCapsMethodName.NotCamelCaps -- WordPress convention.
 	public function set_up(): void
@@ -30,7 +30,7 @@ class ExternalHttpRequestsTest extends WPTestCase
 		parent::set_up();
 
 		$this->hook = new Hook();
-		$this->instance = new ExternalHttpRequests();
+		$this->instance = new HttpExternalRequests();
 		$this->instance->hook($this->hook);
 
 		self::resetStaticState();
@@ -47,7 +47,7 @@ class ExternalHttpRequestsTest extends WPTestCase
 	private static function resetStaticState(): void
 	{
 		foreach (['constantDefinedByPlugin', 'hostsDefinedByPlugin'] as $property) {
-			$reflection = new ReflectionProperty(ExternalHttpRequests::class, $property);
+			$reflection = new ReflectionProperty(HttpExternalRequests::class, $property);
 			$reflection->setAccessible(true);
 			$reflection->setValue(null, false);
 		}
@@ -71,10 +71,10 @@ class ExternalHttpRequestsTest extends WPTestCase
 	{
 		$this->assertTrue(Option::isOn('http_external_requests'));
 		$this->assertSame([], Option::get('http_accessible_hosts'));
-		$this->assertTrue(ExternalHttpRequests::allowsExternalRequests());
-		$this->assertSame([], ExternalHttpRequests::effectiveHosts());
-		$this->assertFalse(ExternalHttpRequests::hasExplicitBlockConfig());
-		$this->assertFalse(ExternalHttpRequests::hasExplicitHostsConfig());
+		$this->assertTrue(HttpExternalRequests::allowsExternalRequests());
+		$this->assertSame([], HttpExternalRequests::effectiveHosts());
+		$this->assertFalse(HttpExternalRequests::hasExplicitBlockConfig());
+		$this->assertFalse(HttpExternalRequests::hasExplicitHostsConfig());
 	}
 
 	/** @testdox should use the updated request and hosts options */
@@ -83,15 +83,15 @@ class ExternalHttpRequestsTest extends WPTestCase
 		Option::update('http_external_requests', false);
 		Option::update('http_accessible_hosts', ['api.wordpress.org', '*.example.com']);
 
-		$this->assertFalse(ExternalHttpRequests::allowsExternalRequests());
+		$this->assertFalse(HttpExternalRequests::allowsExternalRequests());
 		$this->assertSame(
 			['api.wordpress.org', '*.example.com'],
-			ExternalHttpRequests::effectiveHosts(),
+			HttpExternalRequests::effectiveHosts(),
 		);
 
 		Option::update('http_external_requests', true);
 
-		$this->assertTrue(ExternalHttpRequests::allowsExternalRequests());
+		$this->assertTrue(HttpExternalRequests::allowsExternalRequests());
 	}
 
 	/** @testdox should sanitize hosts values when they are saved */
@@ -161,13 +161,13 @@ class ExternalHttpRequestsTest extends WPTestCase
 		$this->assertTrue(WP_HTTP_BLOCK_EXTERNAL);
 		$this->assertTrue(defined('WP_ACCESSIBLE_HOSTS'));
 		$this->assertSame('api.wordpress.org,*.example.com', WP_ACCESSIBLE_HOSTS);
-		$this->assertFalse(ExternalHttpRequests::allowsExternalRequests());
+		$this->assertFalse(HttpExternalRequests::allowsExternalRequests());
 		$this->assertSame(
 			['api.wordpress.org', '*.example.com'],
-			ExternalHttpRequests::effectiveHosts(),
+			HttpExternalRequests::effectiveHosts(),
 		);
-		$this->assertFalse(ExternalHttpRequests::hasExplicitBlockConfig());
-		$this->assertFalse(ExternalHttpRequests::hasExplicitHostsConfig());
+		$this->assertFalse(HttpExternalRequests::hasExplicitBlockConfig());
+		$this->assertFalse(HttpExternalRequests::hasExplicitHostsConfig());
 	}
 
 	/**
@@ -183,9 +183,9 @@ class ExternalHttpRequestsTest extends WPTestCase
 
 		$this->assertFalse(defined('WP_HTTP_BLOCK_EXTERNAL'));
 		$this->assertFalse(defined('WP_ACCESSIBLE_HOSTS'));
-		$this->assertTrue(ExternalHttpRequests::allowsExternalRequests());
-		$this->assertFalse(ExternalHttpRequests::hasExplicitBlockConfig());
-		$this->assertFalse(ExternalHttpRequests::hasExplicitHostsConfig());
+		$this->assertTrue(HttpExternalRequests::allowsExternalRequests());
+		$this->assertFalse(HttpExternalRequests::hasExplicitBlockConfig());
+		$this->assertFalse(HttpExternalRequests::hasExplicitHostsConfig());
 	}
 
 	/**
@@ -206,10 +206,10 @@ class ExternalHttpRequestsTest extends WPTestCase
 
 		$this->assertTrue(WP_HTTP_BLOCK_EXTERNAL);
 		$this->assertSame('api.wordpress.org', WP_ACCESSIBLE_HOSTS);
-		$this->assertFalse(ExternalHttpRequests::allowsExternalRequests());
-		$this->assertSame(['api.wordpress.org'], ExternalHttpRequests::effectiveHosts());
-		$this->assertTrue(ExternalHttpRequests::hasExplicitBlockConfig());
-		$this->assertTrue(ExternalHttpRequests::hasExplicitHostsConfig());
+		$this->assertFalse(HttpExternalRequests::allowsExternalRequests());
+		$this->assertSame(['api.wordpress.org'], HttpExternalRequests::effectiveHosts());
+		$this->assertTrue(HttpExternalRequests::hasExplicitBlockConfig());
+		$this->assertTrue(HttpExternalRequests::hasExplicitHostsConfig());
 
 		$_GET['tab'] = 'security';
 
@@ -241,8 +241,8 @@ class ExternalHttpRequestsTest extends WPTestCase
 		$this->instance->hook($this->hook);
 
 		$this->assertFalse(WP_HTTP_BLOCK_EXTERNAL);
-		$this->assertTrue(ExternalHttpRequests::allowsExternalRequests());
-		$this->assertTrue(ExternalHttpRequests::hasExplicitBlockConfig());
+		$this->assertTrue(HttpExternalRequests::allowsExternalRequests());
+		$this->assertTrue(HttpExternalRequests::hasExplicitBlockConfig());
 	}
 
 	/**
@@ -254,12 +254,12 @@ class ExternalHttpRequestsTest extends WPTestCase
 	{
 		$this->instance->hook($this->hook);
 
-		$this->assertFalse(ExternalHttpRequests::hasExplicitBlockConfig());
+		$this->assertFalse(HttpExternalRequests::hasExplicitBlockConfig());
 
 		define('WP_HTTP_BLOCK_EXTERNAL', true);
 
-		$this->assertTrue(ExternalHttpRequests::hasExplicitBlockConfig());
-		$this->assertFalse(ExternalHttpRequests::allowsExternalRequests());
+		$this->assertTrue(HttpExternalRequests::hasExplicitBlockConfig());
+		$this->assertFalse(HttpExternalRequests::allowsExternalRequests());
 
 		$_GET['tab'] = 'security';
 

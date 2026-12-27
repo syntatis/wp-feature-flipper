@@ -288,43 +288,43 @@ msgstr ""
 msgid "Unchecked widgets will be removed from the Dashboard."
 msgstr ""
 
-#: src/setting-page/fieldset/ExternalHttpRequestsFieldset.jsx:36
+#: src/setting-page/fieldset/HttpExternalRequestsFieldset.jsx:36
 msgid "External HTTP Requests"
 msgstr ""
 
-#: src/setting-page/fieldset/ExternalHttpRequestsFieldset.jsx:45
+#: src/setting-page/fieldset/HttpExternalRequestsFieldset.jsx:45
 msgid "This setting is currently locked because it is managed by the \"WP_HTTP_BLOCK_EXTERNAL\" constant."
 msgstr ""
 
-#: src/setting-page/fieldset/ExternalHttpRequestsFieldset.jsx:51
+#: src/setting-page/fieldset/HttpExternalRequestsFieldset.jsx:51
 msgid "To manage external HTTP requests here, remove or update the constant."
 msgstr ""
 
-#: src/setting-page/fieldset/ExternalHttpRequestsFieldset.jsx:60
+#: src/setting-page/fieldset/HttpExternalRequestsFieldset.jsx:60
 msgid "WordPress makes outbound HTTP requests to external services for updates, translations, Site Health checks, and other integrations."
 msgstr ""
 
-#: src/setting-page/fieldset/ExternalHttpRequestsFieldset.jsx:66
+#: src/setting-page/fieldset/HttpExternalRequestsFieldset.jsx:66
 msgid "Disabling external requests can improve security, but it may break WordPress features and plugins that rely on external services. Make sure any required hosts are added to the accessible hosts list before disabling it."
 msgstr ""
 
-#: src/setting-page/fieldset/ExternalHttpRequestsFieldset.jsx:83
+#: src/setting-page/fieldset/HttpExternalRequestsFieldset.jsx:83
 msgid "Allow external requests"
 msgstr ""
 
-#: src/setting-page/fieldset/ExternalHttpRequestsFieldset.jsx:87
+#: src/setting-page/fieldset/HttpExternalRequestsFieldset.jsx:87
 msgid "If switched off, WordPress will not be able to make outbound HTTP requests, except to hosts in the accessible hosts list."
 msgstr ""
 
-#: src/setting-page/fieldset/ExternalHttpRequestsFieldset.jsx:100
+#: src/setting-page/fieldset/HttpExternalRequestsFieldset.jsx:100
 msgid "Accessible Hosts"
 msgstr ""
 
-#: src/setting-page/fieldset/ExternalHttpRequestsFieldset.jsx:106
+#: src/setting-page/fieldset/HttpExternalRequestsFieldset.jsx:106
 msgid "This list is currently managed by the \"WP_ACCESSIBLE_HOSTS\" constant."
 msgstr ""
 
-#: src/setting-page/fieldset/ExternalHttpRequestsFieldset.jsx:110
+#: src/setting-page/fieldset/HttpExternalRequestsFieldset.jsx:110
 msgid "Enter one host per line. Wildcard entries, such as \"*.wordpress.org\", are supported."
 msgstr ""
 

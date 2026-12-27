@@ -1,6 +1,6 @@
 import { __ } from '@wordpress/i18n';
 import { Fieldset, Form } from '../form';
-import { ExternalHttpRequestsFieldset, SwitchFieldset } from '../fieldset';
+import { HttpExternalRequestsFieldset, SwitchFieldset } from '../fieldset';
 import { HelpContent } from '../components';
 
 const themeEditors = document.querySelector(
@@ -112,7 +112,7 @@ export const SecurityTab = () => {
 						</HelpContent>
 					}
 				/>
-				<ExternalHttpRequestsFieldset />
+				<HttpExternalRequestsFieldset />
 			</Fieldset>
 			<Fieldset
 				title={ __( 'Password', 'syntatis-feature-flipper' ) }

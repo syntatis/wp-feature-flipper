@@ -44,7 +44,7 @@ use const PHP_URL_HOST;
  *
  * @see https://developer.wordpress.org/advanced-administration/wordpress/wp-config/#block-external-url-requests
  */
-final class ExternalHttpRequests implements Hookable, InlineDataProvider
+final class HttpExternalRequests implements Hookable, InlineDataProvider
 {
 	/** Whether this plugin defined `WP_HTTP_BLOCK_EXTERNAL`. */
 	private static bool $constantDefinedByPlugin = false;

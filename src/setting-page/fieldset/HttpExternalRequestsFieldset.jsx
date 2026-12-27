@@ -6,7 +6,7 @@ import { useSettingsContext } from '../form';
 import { HelpContent, HelpTip } from '../components';
 import styles from './styles.module.scss';
 
-export const ExternalHttpRequestsFieldset = () => {
+export const HttpExternalRequestsFieldset = () => {
 	const { getOption, getOptionName, inputProps, labelProps, inlineData } =
 		useSettingsContext();
 

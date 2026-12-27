@@ -251,7 +251,7 @@ return [
 	 * true to prevent requests to hosts that are not listed in the
 	 * accessible hosts option.
 	 *
-	 * @see \Syntatis\FeatureFlipper\Features\ExternalHttpRequests
+	 * @see \Syntatis\FeatureFlipper\Features\HttpExternalRequests
 	 */
 	(new Setting('http_external_requests', 'boolean'))
 		->withDefault(true),
@@ -262,7 +262,7 @@ return [
 	 * comma-separated list. Wildcard entries such as `*.wordpress.org`
 	 * are supported.
 	 *
-	 * @see \Syntatis\FeatureFlipper\Features\ExternalHttpRequests
+	 * @see \Syntatis\FeatureFlipper\Features\HttpExternalRequests
 	 */
 	(new Setting('http_accessible_hosts', 'array'))
 		->withDefault([])
