@@ -46,3 +46,8 @@ wp-cli.local.yml
 # wp-env #
 #####################
 .wp-env*.override*
+
+# AI #
+#####################
+.mcp.json
+mcp.json
