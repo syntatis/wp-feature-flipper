@@ -27,6 +27,9 @@ on:
       - "phpstan.neon.dist"
       - "phpunit.xml.dist"
 
+permissions:
+  contents: read
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -95,12 +98,11 @@ jobs:
         id: matrix
         env:
           FULL_MATRIX: ${{ inputs.full-matrix }}
+          EVENT_NAME: ${{ github.event_name }}
+          HEAD_REF: ${{ github.head_ref }}
         run: |
           # Release branches (release/v*) use the full matrix. Regular pull
           # requests run a fast subset for quicker feedback.
-          EVENT_NAME="${{ github.event_name }}"
-          HEAD_REF="${{ github.head_ref }}"
-
           if [ "$EVENT_NAME" = "pull_request" ] && [[ ! "$HEAD_REF" =~ ^release/ ]]; then
             MODE="fast"
           elif [ "$FULL_MATRIX" = "false" ]; then

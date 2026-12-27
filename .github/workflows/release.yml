@@ -5,6 +5,9 @@ on:
   release:
     types: [released]
 
+permissions:
+  contents: read
+
 env:
   PLUGIN_SLUG: syntatis-feature-flipper
 
