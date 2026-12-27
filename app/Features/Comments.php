@@ -12,6 +12,9 @@ use WP_Admin_Bar;
 use WP_Block_Type_Registry;
 use WP_Comment;
 use WP_Comment_Query;
+use WP_Error;
+use WP_REST_Comments_Controller;
+use WP_REST_Request;
 
 use function in_array;
 use function is_array;
@@ -30,7 +33,8 @@ final class Comments implements Hookable
 
 	public function hook(Hook $hook): void
 	{
-		$hook->addFilter('rest_endpoints', [$this, 'filterRestEndpoints'], PHP_INT_MAX);
+		$hook->addFilter('rest_comment_query', [$this, 'filterRestCommentQuery'], PHP_INT_MAX);
+		$hook->addFilter('rest_request_before_callbacks', [$this, 'filterRestRequest'], PHP_INT_MAX, 3);
 		$hook->addFilter('xmlrpc_methods', [$this, 'filterXmlrpcMethods'], PHP_INT_MAX);
 
 		/**
@@ -191,16 +195,102 @@ final class Comments implements Hookable
 	}
 
 	/**
-	 * @param array<string,mixed> $endpoints
+	 * Restricts REST comment queries to post types excluded from the
+	 * Comments feature.
+	 *
+	 * The shared `/wp/v2/comments` routes remain registered so post types
+	 * that are excluded, such as the WooCommerce product reviews, keep
+	 * working. This filter prevents comments on any other post type
+	 * from being listed.
+	 *
+	 * @param array<string,mixed> $args Arguments for `WP_Comment_Query`.
 	 *
 	 * @return array<string,mixed>
 	 */
-	public function filterRestEndpoints(array $endpoints): array
+	public function filterRestCommentQuery(array $args): array
 	{
-		unset($endpoints['/wp/v2/comments']);
-		unset($endpoints['/wp/v2/comments/(?P<id>[\d]+)']);
+		$args['post_type'] = self::EXCLUDE_POST_TYPES;
 
-		return $endpoints;
+		return $args;
+	}
+
+	/**
+	 * Blocks REST comment requests for post types disabled by the feature.
+	 *
+	 * Requests to read, create, update, or delete comments on excluded
+	 * post types remain accessible. All other comment requests will
+	 * be rejected before the REST controller handles them.
+	 *
+	 * @param mixed                         $response
+	 * @param array<string,mixed>           $handler
+	 * @param WP_REST_Request<array<mixed>> $request
+	 *
+	 * @return mixed
+	 */
+	public function filterRestRequest($response, array $handler, WP_REST_Request $request)
+	{
+		if (is_wp_error($response)) {
+			return $response;
+		}
+
+		$callback = $handler['callback'] ?? null;
+
+		if (! is_array($callback) || ! isset($callback[0], $callback[1])) {
+			return $response;
+		}
+
+		if (! ($callback[0] instanceof WP_REST_Comments_Controller)) {
+			return $response;
+		}
+
+		if ($callback[1] === 'get_items') {
+			return $response;
+		}
+
+		$postIds = [];
+		$commentId = $request->get_param('id');
+
+		if (is_numeric($commentId)) {
+			$comment = get_comment((int) $commentId);
+
+			// phpcs:disable Squiz.NamingConventions.ValidVariableName.MemberNotCamelCaps -- WordPress core variable.
+			if ($comment instanceof WP_Comment && (int) $comment->comment_post_ID > 0) {
+				$postIds[] = (int) $comment->comment_post_ID;
+			}
+			// phpcs:enable
+		}
+
+		$post = $request->get_param('post');
+
+		if (is_numeric($post)) {
+			$postId = (int) $post;
+
+			if ($postId > 0) {
+				$postIds[] = $postId;
+			}
+		} elseif (is_array($post)) {
+			foreach ($post as $postId) {
+				if (! is_numeric($postId) || (int) $postId < 1) {
+					continue;
+				}
+
+				$postIds[] = (int) $postId;
+			}
+		}
+
+		foreach ($postIds as $postId) {
+			if (in_array(get_post_type($postId), self::EXCLUDE_POST_TYPES, true)) {
+				continue;
+			}
+
+			return new WP_Error(
+				'rest_comment_disabled',
+				__('Comments are disabled.', 'syntatis-feature-flipper'),
+				['status' => 403],
+			);
+		}
+
+		return $response;
 	}
 
 	/**
