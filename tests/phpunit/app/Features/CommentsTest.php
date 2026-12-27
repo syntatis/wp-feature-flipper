@@ -13,7 +13,9 @@ use Syntatis\Tests\WithAdminBar;
 use Syntatis\Tests\WPTestCase;
 use WP_Block_Type_Registry;
 use WP_Comment_Query;
+use WP_REST_Request;
 
+use function sprintf;
 use function version_compare;
 
 use const PHP_INT_MAX;
@@ -44,6 +46,7 @@ class CommentsTest extends WPTestCase
 			'product',
 			[
 				'public' => true,
+				'show_in_rest' => true,
 				'supports' => ['comments', 'trackbacks'],
 			],
 		);
@@ -65,7 +68,8 @@ class CommentsTest extends WPTestCase
 		// Reload the hooks.
 		$this->instance->hook($this->hook);
 
-		$this->assertSame(PHP_INT_MAX, $this->hook->hasFilter('rest_endpoints', [$this->instance, 'filterRestEndpoints']));
+		$this->assertSame(PHP_INT_MAX, $this->hook->hasFilter('rest_comment_query', [$this->instance, 'filterRestCommentQuery']));
+		$this->assertSame(PHP_INT_MAX, $this->hook->hasFilter('rest_request_before_callbacks', [$this->instance, 'filterRestRequest']));
 		$this->assertSame(PHP_INT_MAX, $this->hook->hasFilter('xmlrpc_methods', [$this->instance, 'filterXmlrpcMethods']));
 
 		$this->assertSame(PHP_INT_MAX, $this->hook->hasAction('admin_bar_menu', [$this->instance, 'removeAdminBarMenu']));
@@ -230,18 +234,130 @@ class CommentsTest extends WPTestCase
 		$this->assertArrayHasKey('wp.newPost', $methods);
 	}
 
-	/** @testdox should filter out comments-related rest endpoints */
-	public function testFilterRestEndpoints(): void
+	/** @testdox should keep the shared comment rest routes registered */
+	public function testRestRoutesRemainRegistered(): void
 	{
-		$endpoints = $this->instance->filterRestEndpoints([
-			'/wp/v2/comments' => [],
-			'/wp/v2/comments/(?P<id>[\d]+)' => [],
-			'/wp/v2/posts' => [],
+		$routes = rest_get_server()->get_routes();
+
+		$this->assertArrayHasKey('/wp/v2/comments', $routes);
+		$this->assertArrayHasKey('/wp/v2/comments/(?P<id>[\d]+)', $routes);
+	}
+
+	/** @testdox should restrict rest comment queries to the excluded post types */
+	public function testFilterRestCommentQuery(): void
+	{
+		$args = $this->instance->filterRestCommentQuery(['post__in' => [123]]);
+
+		$this->assertSame(['post__in' => [123], 'post_type' => ['product']], $args);
+	}
+
+	/** @testdox should list product comments through the rest api */
+	public function testRestListProductComments(): void
+	{
+		$productId = self::factory()->post->create(['post_type' => 'product']);
+		$postId = self::factory()->post->create(['post_type' => 'post']);
+		$productCommentId = self::factory()->comment->create([
+			'comment_post_ID' => $productId,
+			'comment_content' => 'Product review',
+			'comment_approved' => 1,
+		]);
+		$postCommentId = self::factory()->comment->create([
+			'comment_post_ID' => $postId,
+			'comment_content' => 'Post comment',
+			'comment_approved' => 1,
 		]);
 
-		$this->assertArrayNotHasKey('/wp/v2/comments', $endpoints);
-		$this->assertArrayNotHasKey('/wp/v2/comments/(?P<id>[\d]+)', $endpoints);
-		$this->assertArrayHasKey('/wp/v2/posts', $endpoints);
+		$request = new WP_REST_Request('GET', '/wp/v2/comments');
+		$request->set_query_params(['post' => [$productId]]);
+		$response = rest_do_request($request);
+
+		$this->assertSame(200, $response->get_status());
+		$this->assertSame([$productCommentId], wp_list_pluck($response->get_data(), 'id'));
+
+		// Comments on disabled post types are not listed.
+		$request = new WP_REST_Request('GET', '/wp/v2/comments');
+		$request->set_query_params(['post' => [$postId]]);
+		$response = rest_do_request($request);
+
+		$this->assertSame(200, $response->get_status());
+		$this->assertSame([], $response->get_data());
+
+		// Without a post filter, comments on disabled post types are excluded.
+		$request = new WP_REST_Request('GET', '/wp/v2/comments');
+		$response = rest_do_request($request);
+		$commentIds = wp_list_pluck($response->get_data(), 'id');
+
+		$this->assertSame(200, $response->get_status());
+		$this->assertContains($productCommentId, $commentIds);
+		$this->assertNotContains($postCommentId, $commentIds);
+	}
+
+	/** @testdox should allow product reviews to be created through the rest api */
+	public function testRestCreateProductReview(): void
+	{
+		wp_set_current_user(self::factory()->user->create(['role' => 'administrator']));
+		$productId = self::factory()->post->create(['post_type' => 'product']);
+
+		$request = new WP_REST_Request('POST', '/wp/v2/comments');
+		$request->set_body_params([
+			'post' => $productId,
+			'content' => 'A product review.',
+		]);
+		$response = rest_do_request($request);
+
+		$this->assertSame(201, $response->get_status());
+		$this->assertSame($productId, $response->get_data()['post']);
+	}
+
+	/** @testdox should allow product review updates and deletes through the rest api */
+	public function testRestUpdateAndDeleteProductReview(): void
+	{
+		wp_set_current_user(self::factory()->user->create(['role' => 'administrator']));
+		$productId = self::factory()->post->create(['post_type' => 'product']);
+		$commentId = self::factory()->comment->create([
+			'comment_post_ID' => $productId,
+			'comment_content' => 'Product review',
+			'comment_approved' => 1,
+		]);
+
+		$request = new WP_REST_Request('PUT', sprintf('/wp/v2/comments/%d', $commentId));
+		$request->set_body_params(['content' => 'Updated product review.']);
+		$response = rest_do_request($request);
+
+		$this->assertSame(200, $response->get_status());
+
+		$request = new WP_REST_Request('DELETE', sprintf('/wp/v2/comments/%d', $commentId));
+		$request->set_param('force', true);
+		$response = rest_do_request($request);
+
+		$this->assertSame(200, $response->get_status());
+	}
+
+	/** @testdox should block rest comment requests on disabled post types */
+	public function testRestBlockCommentsOnDisabledPostTypes(): void
+	{
+		wp_set_current_user(self::factory()->user->create(['role' => 'administrator']));
+		$postId = self::factory()->post->create(['post_type' => 'post']);
+		$commentId = self::factory()->comment->create([
+			'comment_post_ID' => $postId,
+			'comment_content' => 'Post comment',
+			'comment_approved' => 1,
+		]);
+
+		$request = new WP_REST_Request('POST', '/wp/v2/comments');
+		$request->set_body_params([
+			'post' => $postId,
+			'content' => 'Blocked comment.',
+		]);
+		$response = rest_do_request($request);
+
+		$this->assertSame(403, $response->get_status());
+		$this->assertSame('rest_comment_disabled', $response->get_data()['code']);
+
+		$response = rest_do_request(new WP_REST_Request('GET', sprintf('/wp/v2/comments/%d', $commentId)));
+
+		$this->assertSame(403, $response->get_status());
+		$this->assertSame('rest_comment_disabled', $response->get_data()['code']);
 	}
 
 	/** @testdox should return empty array if the comments feature is disabled */
