@@ -1,12 +1,17 @@
 .field {
 	display: inline-block;
-	width: max-content;
+	width: fit-content;
 }
 
 .label {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
+	gap: 1rem;
+
+	@media screen and (max-width: 782px) {
+		justify-content: flex-start;
+	}
 }
 
 .details {
