@@ -11,7 +11,7 @@ declare(strict_types=1);
  * Plugin Name:       Feature Flipper
  * Plugin URI:        https://github.com/syntatis/wp-feature-flipper
  * Description:       Disable Comments, Gutenberg, Emojis, and other features you might not need in WordPress®
- * Version:           2.2.0
+ * Version:           3.0.0
  * Requires at least: 6.6
  * Requires PHP:      7.4
  * Author:            Thoriq Firdaus
@@ -38,7 +38,7 @@ if (! defined('ABSPATH')) {
  * It provides a clear understanding of the impact of changes between
  * versions.
  */
-const PLUGIN_VERSION = '2.2.0';
+const PLUGIN_VERSION = '3.0.0';
 
 /**
  * Define the directory path to the plugin file.
