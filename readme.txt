@@ -139,6 +139,19 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 == Changelog ==
 
+= 3.0.0 =
+
+* Added External HTTP Requests controls and configurable native lazy loading.
+* Added abilities for MCP clients to list, inspect, and update features.
+* Fixed bugs related to options to disable autosave, configure the Big Image threshold, manage Trash retention, and disable admin view transitions.
+* Fixed automatic updates, comment REST routes for product reviews, and sitemap compatibility with third-party plugins.
+* Improved validation of filtered values, settings UI, and code quality.
+* Improved compatibility with WordPress 7.2; minimum supported version is now 6.6.
+
+= 2.2.0 =
+
+* Improved compatibility with WordPress 7.1.
+
 = 2.1.0 =
 
 * Tested compatibility for WordPress 7.0.
