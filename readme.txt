@@ -3,7 +3,7 @@
 Contributors: tfirdaus
 Tags: tweaks, comments, updates, admin, security
 Requires at least: 6.6
-Tested up to: 7.1
+Tested up to: 7.2
 Stable tag: 3.0.0
 Requires PHP: 7.4
 License: GPLv3
