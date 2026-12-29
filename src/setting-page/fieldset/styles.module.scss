@@ -8,6 +8,7 @@
 	align-items: center;
 	justify-content: space-between;
 	gap: 1rem;
+	position: relative;
 
 	@media screen and (max-width: 782px) {
 		justify-content: flex-start;
