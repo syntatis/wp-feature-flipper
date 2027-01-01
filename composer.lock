@@ -4,66 +4,8 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "f045abbffcef7d2dbe1fd7354c7193a5",
+    "content-hash": "d5cf1c7b1680cc6d47e9bf55078865fd",
     "packages": [
-        {
-            "name": "adbario/php-dot-notation",
-            "version": "3.6.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/adbario/php-dot-notation.git",
-                "reference": "b59a609293b22fdb8a7d9fcb4b9b283176463d40"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/adbario/php-dot-notation/zipball/b59a609293b22fdb8a7d9fcb4b9b283176463d40",
-                "reference": "b59a609293b22fdb8a7d9fcb4b9b283176463d40",
-                "shasum": ""
-            },
-            "require": {
-                "ext-json": "*",
-                "php": "^7.4 || ^8.0"
-            },
-            "require-dev": {
-                "dealerdirect/phpcodesniffer-composer-installer": "^1.0",
-                "phpcompatibility/php-compatibility": "^9.3",
-                "phpstan/phpstan": "^2.1",
-                "phpstan/phpstan-phpunit": "^2",
-                "phpunit/phpunit": "^9.5",
-                "squizlabs/php_codesniffer": "^3.7"
-            },
-            "type": "library",
-            "autoload": {
-                "files": [
-                    "src/helpers.php"
-                ],
-                "psr-4": {
-                    "Adbar\\": "src"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Riku Särkinen",
-                    "email": "riku@adbar.io"
-                }
-            ],
-            "description": "PHP dot notation access to arrays",
-            "homepage": "https://github.com/adbario/php-dot-notation",
-            "keywords": [
-                "ArrayAccess",
-                "dotnotation"
-            ],
-            "support": {
-                "issues": "https://github.com/adbario/php-dot-notation/issues",
-                "source": "https://github.com/adbario/php-dot-notation/tree/3.6.0"
-            },
-            "time": "2026-11-13T07:38:00+00:00",
-            "published-time": "2026-11-13T14:18:49+00:00"
-        },
         {
             "name": "jaybizzle/crawler-detect",
             "version": "v1.4.3",
@@ -386,20 +328,19 @@
         },
         {
             "name": "syntatis/codex",
-            "version": "v0.5.0",
+            "version": "v0.6.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/syntatis/codex.git",
-                "reference": "ec3a44181ad17919735d1318cafed34299ea1542"
+                "reference": "3f1da84ecc133cd3f4f022d296a2b8f887fb19e1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/syntatis/codex/zipball/ec3a44181ad17919735d1318cafed34299ea1542",
-                "reference": "ec3a44181ad17919735d1318cafed34299ea1542",
+                "url": "https://api.github.com/repos/syntatis/codex/zipball/3f1da84ecc133cd3f4f022d296a2b8f887fb19e1",
+                "reference": "3f1da84ecc133cd3f4f022d296a2b8f887fb19e1",
                 "shasum": ""
             },
             "require": {
-                "adbario/php-dot-notation": "^3.5",
                 "php": "^7.4 || ^8.0",
                 "pimple/pimple": "^3.6"
             },
@@ -407,15 +348,15 @@
                 "dealerdirect/phpcodesniffer-composer-installer": "^1.2",
                 "phpcompatibility/php-compatibility": "^9.3",
                 "phpstan/extension-installer": "^1.4",
-                "phpstan/phpstan": "^2.2",
+                "phpstan/phpstan": "^2.4",
                 "phpstan/phpstan-phpunit": "^2.1",
-                "phpstan/phpstan-strict-rules": "^2.0",
+                "phpstan/phpstan-strict-rules": "^2.1",
                 "phpunit/phpunit": "^9.6",
                 "roots/wordpress": "^7.1",
                 "symfony/var-dumper": "^5.4",
                 "syntatis/coding-standard": "^2.1",
                 "szepeviktor/phpstan-wordpress": "^2.0",
-                "wp-phpunit/wp-phpunit": "^7.1",
+                "wp-phpunit/wp-phpunit": "^7.2",
                 "yoast/phpunit-polyfills": "^4.0"
             },
             "type": "library",
@@ -449,10 +390,10 @@
             ],
             "support": {
                 "issues": "https://github.com/syntatis/codex/issues",
-                "source": "https://github.com/syntatis/codex/tree/v0.5.0"
+                "source": "https://github.com/syntatis/codex/tree/v0.6.0"
             },
-            "time": "2026-12-27T02:44:10+00:00",
-            "published-time": "2026-12-27T02:45:56+00:00"
+            "time": "2027-01-01T14:53:34+00:00",
+            "published-time": "2027-01-01T15:05:47+00:00"
         },
         {
             "name": "syntatis/codex-settings-provider",
@@ -524,6 +465,64 @@
         }
     ],
     "packages-dev": [
+        {
+            "name": "adbario/php-dot-notation",
+            "version": "3.6.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/adbario/php-dot-notation.git",
+                "reference": "b59a609293b22fdb8a7d9fcb4b9b283176463d40"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/adbario/php-dot-notation/zipball/b59a609293b22fdb8a7d9fcb4b9b283176463d40",
+                "reference": "b59a609293b22fdb8a7d9fcb4b9b283176463d40",
+                "shasum": ""
+            },
+            "require": {
+                "ext-json": "*",
+                "php": "^7.4 || ^8.0"
+            },
+            "require-dev": {
+                "dealerdirect/phpcodesniffer-composer-installer": "^1.0",
+                "phpcompatibility/php-compatibility": "^9.3",
+                "phpstan/phpstan": "^2.1",
+                "phpstan/phpstan-phpunit": "^2",
+                "phpunit/phpunit": "^9.5",
+                "squizlabs/php_codesniffer": "^3.7"
+            },
+            "type": "library",
+            "autoload": {
+                "files": [
+                    "src/helpers.php"
+                ],
+                "psr-4": {
+                    "Adbar\\": "src"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Riku Särkinen",
+                    "email": "riku@adbar.io"
+                }
+            ],
+            "description": "PHP dot notation access to arrays",
+            "homepage": "https://github.com/adbario/php-dot-notation",
+            "keywords": [
+                "ArrayAccess",
+                "dotnotation"
+            ],
+            "support": {
+                "issues": "https://github.com/adbario/php-dot-notation/issues",
+                "source": "https://github.com/adbario/php-dot-notation/tree/3.6.0"
+            },
+            "time": "2026-11-13T07:38:00+00:00",
+            "published-time": "2026-11-13T14:18:49+00:00"
+        },
         {
             "name": "antecedent/patchwork",
             "version": "2.2.6",
@@ -2075,16 +2074,16 @@
         },
         {
             "name": "php-stubs/woocommerce-stubs",
-            "version": "v11.3.1",
+            "version": "v11.4.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/php-stubs/woocommerce-stubs.git",
-                "reference": "80c661dc71012c7d82ebcb8098a11ef4b0f01bf3"
+                "reference": "13e8bcc531962c7c85173f8d97757910b475b3b5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/php-stubs/woocommerce-stubs/zipball/80c661dc71012c7d82ebcb8098a11ef4b0f01bf3",
-                "reference": "80c661dc71012c7d82ebcb8098a11ef4b0f01bf3",
+                "url": "https://api.github.com/repos/php-stubs/woocommerce-stubs/zipball/13e8bcc531962c7c85173f8d97757910b475b3b5",
+                "reference": "13e8bcc531962c7c85173f8d97757910b475b3b5",
                 "shasum": ""
             },
             "require": {
@@ -2113,10 +2112,10 @@
             ],
             "support": {
                 "issues": "https://github.com/php-stubs/woocommerce-stubs/issues",
-                "source": "https://github.com/php-stubs/woocommerce-stubs/tree/v11.3.1"
+                "source": "https://github.com/php-stubs/woocommerce-stubs/tree/v11.4.2"
             },
-            "time": "2026-11-19T22:34:55+00:00",
-            "published-time": "2026-11-19T22:54:59+00:00"
+            "time": "2026-12-30T13:40:18+00:00",
+            "published-time": "2026-12-30T13:44:03+00:00"
         },
         {
             "name": "php-stubs/wordpress-stubs",
@@ -4642,16 +4641,16 @@
         },
         {
             "name": "squizlabs/php_codesniffer",
-            "version": "3.13.6",
+            "version": "3.13.7",
             "source": {
                 "type": "git",
                 "url": "https://github.com/PHPCSStandards/PHP_CodeSniffer.git",
-                "reference": "4c378e1a528ea066890fc2397cbdd2f94eb2fc91"
+                "reference": "d655d7de448273a19d999ed0a5101877848a513e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/PHPCSStandards/PHP_CodeSniffer/zipball/4c378e1a528ea066890fc2397cbdd2f94eb2fc91",
-                "reference": "4c378e1a528ea066890fc2397cbdd2f94eb2fc91",
+                "url": "https://api.github.com/repos/PHPCSStandards/PHP_CodeSniffer/zipball/d655d7de448273a19d999ed0a5101877848a513e",
+                "reference": "d655d7de448273a19d999ed0a5101877848a513e",
                 "shasum": ""
             },
             "require": {
@@ -4717,8 +4716,8 @@
                     "type": "thanks_dev"
                 }
             ],
-            "time": "2026-08-06T00:17:32+00:00",
-            "published-time": "2026-08-06T01:05:02+00:00"
+            "time": "2026-12-31T10:07:41+00:00",
+            "published-time": "2026-12-31T10:15:47+00:00"
         },
         {
             "name": "symfony/console",
