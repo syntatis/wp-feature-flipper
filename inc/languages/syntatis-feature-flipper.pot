@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2027-01-01T16:05:30+00:00\n"
+"POT-Creation-Date: 2027-01-01T16:27:47+00:00\n"
 "Project-Id-Version: Feature Flipper 3.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-feature-flipper\n"
 "X-Domain: syntatis-feature-flipper\n"
@@ -1215,35 +1215,19 @@ msgid "In WordPress, the \"environment type\" identifies the setup of a site at 
 msgstr ""
 
 #: src/setting-page/tabs/AdminTab.jsx:135
-msgid "Local:"
+msgid "<strong>Local:</strong> For development and testing on a local computer."
 msgstr ""
 
-#: src/setting-page/tabs/AdminTab.jsx:140
-msgid "For development and testing on a local computer."
+#: src/setting-page/tabs/AdminTab.jsx:144
+msgid "<strong>Development:</strong> For testing the site, usually on a remote server, before moving to staging."
 msgstr ""
 
-#: src/setting-page/tabs/AdminTab.jsx:147
-msgid "Development:"
+#: src/setting-page/tabs/AdminTab.jsx:153
+msgid "<strong>Staging:</strong> A copy of the live site for safely testing changes."
 msgstr ""
 
-#: src/setting-page/tabs/AdminTab.jsx:152
-msgid "For testing the site, usually on a remote server, before moving to staging."
-msgstr ""
-
-#: src/setting-page/tabs/AdminTab.jsx:159
-msgid "Staging:"
-msgstr ""
-
-#: src/setting-page/tabs/AdminTab.jsx:164
-msgid "A copy of the live site for safely testing changes."
-msgstr ""
-
-#: src/setting-page/tabs/AdminTab.jsx:171
-msgid "Production:"
-msgstr ""
-
-#: src/setting-page/tabs/AdminTab.jsx:176
-msgid "The live site that users visit, where stability and security are crucial."
+#: src/setting-page/tabs/AdminTab.jsx:162
+msgid "<strong>Production:</strong> The live site that users visit, where stability and security are crucial."
 msgstr ""
 
 #: src/setting-page/tabs/AdvancedTab.jsx:17
