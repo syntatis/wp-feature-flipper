@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "d5cf1c7b1680cc6d47e9bf55078865fd",
+    "content-hash": "7f3483669bab27fe09aa9e0b61b17d1e",
     "packages": [
         {
             "name": "jaybizzle/crawler-detect",
@@ -1571,16 +1571,16 @@
         },
         {
             "name": "johnbillion/wp-compat",
-            "version": "2.0.1",
+            "version": "3.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/johnbillion/wp-compat.git",
-                "reference": "b2e32bd91716a98bc6fc527c525b979652a4a567"
+                "reference": "d5128c20d83809334c262aaafd5ae3dbd1b10cfa"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/johnbillion/wp-compat/zipball/b2e32bd91716a98bc6fc527c525b979652a4a567",
-                "reference": "b2e32bd91716a98bc6fc527c525b979652a4a567",
+                "url": "https://api.github.com/repos/johnbillion/wp-compat/zipball/d5128c20d83809334c262aaafd5ae3dbd1b10cfa",
+                "reference": "d5128c20d83809334c262aaafd5ae3dbd1b10cfa",
                 "shasum": ""
             },
             "require": {
@@ -1642,8 +1642,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-08-29T17:12:02+00:00",
-            "published-time": "2026-08-29T17:14:04+00:00"
+            "time": "2026-12-16T22:24:21+00:00",
+            "published-time": "2026-12-16T22:25:35+00:00"
         },
         {
             "name": "mck89/peast",
