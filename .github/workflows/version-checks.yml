@@ -6,9 +6,10 @@ on:
     branches:
       - main
     paths:
-      - ".github/workflows/versions-checks.yml"
+      - ".github/workflows/version-checks.yml"
       - ".github/consistent-versions.yml"
       - ".github/consistent-versions.release.yml"
+      - "composer.json"
       - "inc/languages/syntatis-feature-flipper.pot"
       - "package-lock.json"
       - "package.json"
