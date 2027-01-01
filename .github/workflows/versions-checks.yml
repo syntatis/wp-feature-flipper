@@ -1,4 +1,4 @@
-name: Versions
+name: Version Checks
 
 on:
   workflow_dispatch:
@@ -6,9 +6,9 @@ on:
     branches:
       - main
     paths:
-      - ".github/workflows/versions.yml"
-      - ".github/consistent-versions.yaml"
-      - ".github/consistent-versions.release.yaml"
+      - ".github/workflows/versions-checks.yml"
+      - ".github/consistent-versions.yml"
+      - ".github/consistent-versions.release.yml"
       - "inc/languages/syntatis-feature-flipper.pot"
       - "package-lock.json"
       - "package.json"
@@ -47,8 +47,8 @@ jobs:
           composer require --working-dir=/tmp/consistent-versions szepeviktor/consistent-versions --no-interaction --no-progress
 
       - name: Check version consistency
-        run: /tmp/consistent-versions/vendor/bin/consistent-versions check .github/consistent-versions.yaml
+        run: /tmp/consistent-versions/vendor/bin/consistent-versions check .github/consistent-versions.yml
 
       - name: Check release tag
         if: ${{ github.event_name == 'release' }}
-        run: /tmp/consistent-versions/vendor/bin/consistent-versions check .github/consistent-versions.release.yaml
+        run: /tmp/consistent-versions/vendor/bin/consistent-versions check .github/consistent-versions.release.yml
