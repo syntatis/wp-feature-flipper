@@ -1,4 +1,4 @@
-# Copyright (C) 2026 Thoriq Firdaus
+# Copyright (C) 2027 Thoriq Firdaus
 # This file is distributed under the GPL-3.0.
 msgid ""
 msgstr ""
@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-29T14:39:56+00:00\n"
+"POT-Creation-Date: 2027-01-01T16:05:30+00:00\n"
 "Project-Id-Version: Feature Flipper 3.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-feature-flipper\n"
 "X-Domain: syntatis-feature-flipper\n"
@@ -27,7 +27,7 @@ msgstr ""
 
 #. Description of the plugin
 #: syntatis-feature-flipper.php:13
-msgid "Disable Comments, Gutenberg, Emojis, and other features you might not need in WordPress®"
+msgid "Disable Comments, Gutenberg, Emojis, and other features you might not need in WordPress®. Now, with MCP support"
 msgstr ""
 
 #. Author of the plugin
