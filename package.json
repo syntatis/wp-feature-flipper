@@ -43,7 +43,7 @@
 		"start": "wp-scripts start --output-path=dist/assets",
 		"build": "cross-env NODE_ENV=production wp-scripts build --output-path=dist/assets",
 		"format": "wp-scripts format",
-		"lint:css": "wp-scripts lint-style src",
+		"lint:css": "wp-scripts lint-style \"src/**/*.scss\"",
 		"lint:js": "wp-scripts lint-js src",
 		"wp-env": "wp-env",
 		"wp-env:destroy": "wp-env destroy",
