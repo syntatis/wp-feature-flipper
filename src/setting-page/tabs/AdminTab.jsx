@@ -1,4 +1,5 @@
 import { __ } from '@wordpress/i18n';
+import { createInterpolateElement } from '@wordpress/element';
 import { Fieldset, Form, useSettingsContext } from '../form';
 import {
 	AdminBarFieldset,
@@ -45,7 +46,7 @@ export const AdminTab = () => {
 							'syntatis-feature-flipper'
 						) }
 					/>
-				)}
+				) }
 				{ compareVersions( inlineData.$wp.version, '7.0' ) >= 0 && (
 					<SwitchFieldset
 						name="admin_view_transitions"
@@ -131,51 +132,39 @@ export const AdminTab = () => {
 							</p>
 							<ul>
 								<li>
-									<strong>
-										{ __(
-											'Local:',
+									{ createInterpolateElement(
+										__(
+											'<strong>Local:</strong> For development and testing on a local computer.',
 											'syntatis-feature-flipper'
-										) }{ ' ' }
-									</strong>
-									{ __(
-										'For development and testing on a local computer.',
-										'syntatis-feature-flipper'
+										),
+										{ strong: <strong /> }
 									) }
 								</li>
 								<li>
-									<strong>
-										{ __(
-											'Development:',
+									{ createInterpolateElement(
+										__(
+											'<strong>Development:</strong> For testing the site, usually on a remote server, before moving to staging.',
 											'syntatis-feature-flipper'
-										) }{ ' ' }
-									</strong>
-									{ __(
-										'For testing the site, usually on a remote server, before moving to staging.',
-										'syntatis-feature-flipper'
+										),
+										{ strong: <strong /> }
 									) }
 								</li>
 								<li>
-									<strong>
-										{ __(
-											'Staging:',
+									{ createInterpolateElement(
+										__(
+											'<strong>Staging:</strong> A copy of the live site for safely testing changes.',
 											'syntatis-feature-flipper'
-										) }{ ' ' }
-									</strong>
-									{ __(
-										'A copy of the live site for safely testing changes.',
-										'syntatis-feature-flipper'
+										),
+										{ strong: <strong /> }
 									) }
 								</li>
 								<li>
-									<strong>
-										{ __(
-											'Production:',
+									{ createInterpolateElement(
+										__(
+											'<strong>Production:</strong> The live site that users visit, where stability and security are crucial.',
 											'syntatis-feature-flipper'
-										) }{ ' ' }
-									</strong>
-									{ __(
-										'The live site that users visit, where stability and security are crucial.',
-										'syntatis-feature-flipper'
+										),
+										{ strong: <strong /> }
 									) }
 								</li>
 							</ul>

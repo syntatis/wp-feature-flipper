@@ -91,6 +91,11 @@ jobs:
 
           echo "Version updated successfully from ${{ steps.old.outputs.version }} to $EXPECTED_VERSION"
 
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: ".nvmrc"
+
       - name: Rebuild NPM package.lock
         run: npm update --package-lock-only
 
@@ -105,8 +110,11 @@ jobs:
           branch: release/v${{ steps.new.outputs.version }}
           title: "Bump \"Stable tag\" version to ${{ steps.new.outputs.version }}"
           add-paths: |
-            syntatis-feature-flipper.php
+            inc/languages/syntatis-feature-flipper.pot
+            package-lock.json
+            package.json
             readme.txt
+            syntatis-feature-flipper.php
           body: |
             This PR updates the version of the plugin from ${{ steps.old.outputs.version }} to ${{ steps.new.outputs.version }}.
           labels: |
