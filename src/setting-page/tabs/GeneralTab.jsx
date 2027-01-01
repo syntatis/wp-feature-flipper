@@ -43,11 +43,11 @@ export const GeneralTab = () => {
 							? __(
 									'If switched off, the block-based widgets will be disabled and the classic widgets will be used.',
 									'syntatis-feature-flipper'
-							  )
+								)
 							: __(
 									'The current theme in-use does not support block-based widgets.',
 									'syntatis-feature-flipper'
-							  )
+								)
 					}
 				/>
 				<CommentsFieldset />
