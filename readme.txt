@@ -17,7 +17,7 @@ This plugin gives you the ability to manage core WordPress features like Comment
 
 It also includes additional utility features, like showing your site's environment type in the admin bar, enabling maintenance or private mode, or using random URLs for media pages, which you can enable or disable as needed.
 
-When the WordPress Abilities API is available, the plugin registers abilities for listing, inspecting, and updating its features. These abilities can be used with the official WordPress MCP Adapter so MCP-compatible AI assistants can manage supported settings when the connected user has the `manage_options` capability.
+When the [WordPress Abilities API](https://developer.wordpress.org/apis/abilities-api/) is available, the plugin registers abilities for listing, inspecting, and updating its features. These abilities can be used with the [WordPress MCP Adapter](https://wordpress.org/plugins/mcp-adapter/) so MCP-compatible AI assistants can manage supported settings when the connected user has the permissions and capabilities.
 
 ### Features
 
