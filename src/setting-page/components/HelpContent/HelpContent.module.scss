@@ -1,15 +1,16 @@
 .root {
-  p:first-child {
-	margin-top: 0;
-  }
 
-  p:last-child {
-	margin-bottom: 0;
-  }
+	p:first-child {
+		margin-top: 0;
+	}
+
+	p:last-child {
+		margin-bottom: 0;
+	}
 }
 
 .readmore {
-  display: flex;
-  align-items: center;
-  gap: 0.05rem;
+	display: flex;
+	align-items: center;
+	gap: 0.05rem;
 }

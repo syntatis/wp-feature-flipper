@@ -1,5 +1,7 @@
 :global(#wpadminbar) {
+
 	:global(#wp-admin-bar-syntatis-feature-flipper-environment-type) {
+
 		> [role="menuitem"] {
 			padding: 0;
 		}
@@ -41,7 +43,7 @@
 	color: var(--kubrick-gray-700) !important;
 	font-size: 13px !important;
 	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif !important;
-	line-height: 1.4em !important;
+	line-height: 1.4 !important;
 
 	p:only-child {
 		margin: 0;
