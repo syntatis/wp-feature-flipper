@@ -102,6 +102,16 @@ For advanced users, you may configure these following features, but do it carefu
 * **Cron**: Disable WP-Cron and use a real cron job.
 * **Heartbeat**: Adjust or disable the Heartbeat API to reduce resource usage.
 
+### MCP
+
+When the WordPress Abilities API is available, the plugin registers abilities that can be used with the official [WordPress MCP Adapter](https://wordpress.org/plugins/mcp-adapter/), so MCP-compatible AI assistants can inspect and manage the plugin settings:
+
+* `syntatis-feature-flipper/list`: Lists the features with their state, supported options, and whether they can be modified.
+* `syntatis-feature-flipper/get`: Retrieves the current configuration of a feature, including its options, defaults, and locked state.
+* `syntatis-feature-flipper/update`: Updates one or more options of a feature, including enabling or disabling it.
+
+Using the abilities requires the `manage_options` capability. Options defined by a constant remain read-only, and attempts to change them return an error. The MCP Adapter is optional; the plugin continues to work normally when the adapter is not installed or the Abilities API is unavailable.
+
 == Installation ==
 
 = Installation from within WordPress =
