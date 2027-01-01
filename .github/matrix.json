@@ -16,6 +16,10 @@
 		],
 		"exclude": [
 			{
+				"php-version": "8.5",
+				"wp-version": "wordpress-6.6.12"
+			},
+			{
 				"php-version": "8.6",
 				"wp-version": "wordpress-6.6.12"
 			}
@@ -31,6 +35,10 @@
 			"wordpress-6.6.12"
 		],
 		"exclude": [
+			{
+				"php-version": "8.5",
+				"wp-version": "wordpress-6.6.12"
+			},
 			{
 				"php-version": "8.6",
 				"wp-version": "wordpress-6.6.12"
