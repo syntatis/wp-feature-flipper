@@ -47,7 +47,7 @@
 		"fakerphp/faker": "^1.24",
 		"filp/whoops": "^2.18",
 		"johnbillion/wp-compat": "^2.0",
-		"php-stubs/woocommerce-stubs": "^11.0",
+		"php-stubs/woocommerce-stubs": "^11.4",
 		"php-stubs/wordpress-tests-stubs": "^7.1",
 		"phpcompatibility/phpcompatibility-wp": "^2.1",
 		"phpstan/extension-installer": "^1.4",
