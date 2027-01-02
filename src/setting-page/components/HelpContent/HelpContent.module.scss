@@ -12,5 +12,10 @@
 .readmore {
 	display: flex;
 	align-items: center;
-	gap: 0.05rem;
+	gap: 0.3rem;
+
+	svg {
+		fill: currentcolor;
+		flex-shrink: 0;
+	}
 }
