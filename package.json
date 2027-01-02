@@ -23,7 +23,7 @@
 		"npm": ">=10"
 	},
 	"dependencies": {
-		"@syntatis/kubrick": "^0.3.0",
+		"@syntatis/kubrick": "^0.4.0",
 		"@wordpress/api-fetch": "^8.4.1",
 		"@wordpress/dom-ready": "^5.4.1",
 		"@wordpress/element": "^8.8.0",
