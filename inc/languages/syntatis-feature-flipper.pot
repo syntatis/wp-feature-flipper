@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2027-01-01T16:27:47+00:00\n"
+"POT-Creation-Date: 2027-01-02T03:48:56+00:00\n"
 "Project-Id-Version: Feature Flipper 3.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-feature-flipper\n"
 "X-Domain: syntatis-feature-flipper\n"
@@ -215,7 +215,7 @@ msgid "Controls which widgets are shown on the WordPress dashboard."
 msgstr ""
 
 #: app/Abilities/FeatureMetadata.php:112
-#: src/setting-page/tabs/AdminTab.jsx:70
+#: src/setting-page/tabs/AdminTab.jsx:71
 msgid "Footer Text"
 msgstr ""
 
@@ -224,7 +224,7 @@ msgid "Controls the footer text shown in the WordPress admin area."
 msgstr ""
 
 #: app/Abilities/FeatureMetadata.php:120
-#: src/setting-page/tabs/AdminTab.jsx:53
+#: src/setting-page/tabs/AdminTab.jsx:54
 msgid "View Transitions"
 msgstr ""
 
@@ -234,7 +234,7 @@ msgstr ""
 
 #: app/Abilities/FeatureMetadata.php:128
 #: src/setting-page/fieldset/AdminBarFieldset.jsx:21
-#: src/setting-page/tabs/AdminTab.jsx:89
+#: src/setting-page/tabs/AdminTab.jsx:90
 msgid "Admin Bar"
 msgstr ""
 
@@ -1150,83 +1150,83 @@ msgstr ""
 msgid "Advanced"
 msgstr ""
 
-#: src/setting-page/tabs/AdminTab.jsx:28
+#: src/setting-page/tabs/AdminTab.jsx:29
 msgid "This option will only remove the update notice that appear at the top of the admin area.It does not prevent the updates itself. To disable the updates, you can switch them off from the \"Advanced › Updates\" option."
 msgstr ""
 
-#: src/setting-page/tabs/AdminTab.jsx:35
+#: src/setting-page/tabs/AdminTab.jsx:36
 msgid "Update Nags"
 msgstr ""
 
-#: src/setting-page/tabs/AdminTab.jsx:39
+#: src/setting-page/tabs/AdminTab.jsx:40
 msgid "Enable update notification message"
 msgstr ""
 
-#: src/setting-page/tabs/AdminTab.jsx:43
+#: src/setting-page/tabs/AdminTab.jsx:44
 msgid "If switched off, notification message will not be shown when update is available."
 msgstr ""
 
-#: src/setting-page/tabs/AdminTab.jsx:57
+#: src/setting-page/tabs/AdminTab.jsx:58
 msgid "Enable animated page transitions"
 msgstr ""
 
-#: src/setting-page/tabs/AdminTab.jsx:61
+#: src/setting-page/tabs/AdminTab.jsx:62
 msgid "If switched off, the animated transition between admin page is disabled, and navigation falls back to standard page loads."
 msgstr ""
 
-#: src/setting-page/tabs/AdminTab.jsx:71
+#: src/setting-page/tabs/AdminTab.jsx:72
 msgid "Show the footer text"
 msgstr ""
 
-#: src/setting-page/tabs/AdminTab.jsx:75
+#: src/setting-page/tabs/AdminTab.jsx:76
 msgid "If switched off, the footer text in the admin area will be removed."
 msgstr ""
 
-#: src/setting-page/tabs/AdminTab.jsx:90
+#: src/setting-page/tabs/AdminTab.jsx:91
 msgid "Options to customize the Admin Bar area"
 msgstr ""
 
-#: src/setting-page/tabs/AdminTab.jsx:99
+#: src/setting-page/tabs/AdminTab.jsx:100
 msgid "Howdy Text"
 msgstr ""
 
-#: src/setting-page/tabs/AdminTab.jsx:100
+#: src/setting-page/tabs/AdminTab.jsx:101
 msgid "Show the \"Howdy\" text"
 msgstr ""
 
-#: src/setting-page/tabs/AdminTab.jsx:104
+#: src/setting-page/tabs/AdminTab.jsx:105
 msgid "If switched off, the \"Howdy\" text in the Account menu in the admin bar will be removed."
 msgstr ""
 
-#: src/setting-page/tabs/AdminTab.jsx:112
+#: src/setting-page/tabs/AdminTab.jsx:113
 msgid "Environment Type"
 msgstr ""
 
-#: src/setting-page/tabs/AdminTab.jsx:116
+#: src/setting-page/tabs/AdminTab.jsx:117
 msgid "Show the current environment type"
 msgstr ""
 
-#: src/setting-page/tabs/AdminTab.jsx:120
+#: src/setting-page/tabs/AdminTab.jsx:121
 msgid "If switched off, the current environment type of the site will not be shown in the Admin Bar."
 msgstr ""
 
-#: src/setting-page/tabs/AdminTab.jsx:127
+#: src/setting-page/tabs/AdminTab.jsx:128
 msgid "In WordPress, the \"environment type\" identifies the setup of a site at different stages. These types include:"
 msgstr ""
 
-#: src/setting-page/tabs/AdminTab.jsx:135
+#: src/setting-page/tabs/AdminTab.jsx:136
 msgid "<strong>Local:</strong> For development and testing on a local computer."
 msgstr ""
 
-#: src/setting-page/tabs/AdminTab.jsx:144
+#: src/setting-page/tabs/AdminTab.jsx:145
 msgid "<strong>Development:</strong> For testing the site, usually on a remote server, before moving to staging."
 msgstr ""
 
-#: src/setting-page/tabs/AdminTab.jsx:153
+#: src/setting-page/tabs/AdminTab.jsx:154
 msgid "<strong>Staging:</strong> A copy of the live site for safely testing changes."
 msgstr ""
 
-#: src/setting-page/tabs/AdminTab.jsx:162
+#: src/setting-page/tabs/AdminTab.jsx:163
 msgid "<strong>Production:</strong> The live site that users visit, where stability and security are crucial."
 msgstr ""
 
