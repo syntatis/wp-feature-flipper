@@ -1,6 +1,5 @@
 import { __ } from '@wordpress/i18n';
 import styles from './HelpContent.module.scss';
-import { Link } from '@syntatis/kubrick';
 import { external, Icon } from '@wordpress/icons';
 
 export const HelpContent = ( { children, readmore } ) => {
@@ -9,14 +8,22 @@ export const HelpContent = ( { children, readmore } ) => {
 			{ children }
 			{ readmore && (
 				<p>
-					<Link
+					{ /*
+					 * A plain anchor on purpose. The content is rendered in a
+					 * tooltip, and React context still flows through the portal,
+					 * so any focusable react-aria component here (like kubrick's
+					 * `Link`) also attaches the tooltip's trigger ref. That makes
+					 * the tooltip position itself relative to this link.
+					 */ }
+					<a
 						className={ styles.readmore }
 						href={ readmore }
 						target="_blank"
-						suffix={ <Icon icon={ external } /> }
+						rel="noopener noreferrer"
 					>
 						{ __( 'Read more', 'syntatis-feature-flipper' ) }
-					</Link>
+						<Icon icon={ external } size={ 18 } />
+					</a>
 				</p>
 			) }
 		</div>

@@ -26,6 +26,12 @@ on:
       - "phpcs.xml.dist"
       - "phpstan.neon.dist"
       - "phpunit.xml.dist"
+      - "src/**"
+      - "package.json"
+      - "package-lock.json"
+      - "webpack.config.js"
+      - ".nvmrc"
+      - ".stylelintrc.json"
 
 permissions:
   contents: read
@@ -46,9 +52,10 @@ jobs:
       - name: Check spelling
         uses: crate-ci/typos@v1.53.0
 
-  lint:
+  lint-php:
     runs-on: ubuntu-latest
-    name: Lint
+    name: Lint PHP
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
@@ -61,12 +68,35 @@ jobs:
       - name: Install PHP dependencies
         uses: ramsey/composer-install@v4
 
-      - name: Check code styles
+      - name: Check PHP code styles
         run: composer lint
 
-  analyze:
+  lint-assets:
     runs-on: ubuntu-latest
-    name: Analyze
+    name: Lint Assets
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          cache: "npm"
+          node-version: "24.x"
+
+      - name: Install Node.js dependencies
+        run: npm ci
+
+      - name: Check JavaScript code styles
+        run: npm run lint:js
+
+      - name: Check stylesheet code styles
+        run: npm run lint:css
+
+  analyze-php:
+    runs-on: ubuntu-latest
+    name: Analyze PHP
 
     steps:
       - name: Checkout code
@@ -120,10 +150,11 @@ jobs:
 
   test:
     needs:
-      - "typo"
-      - "lint"
-      - "analyze"
       - "matrix"
+      - "typo"
+      - "lint-php"
+      - "lint-assets"
+      - "analyze-php"
     runs-on: ubuntu-latest
     name: Test
 
